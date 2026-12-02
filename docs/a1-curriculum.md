@@ -51,3 +51,12 @@ Dört dersin her birinde kelime/dil yapısı, konuşma üretimi, kısa okuma-anl
 - **Ailemi ve çevremi anlatıyorum:** temel sıfatlar ve önceki yapıların bütünleştirilmesi.
 
 Dört dersin her birinde kelime ve dil yapısı, konuşma görevi, kısa okuma-anlama, metin üzerinden dinleme çalışması, tek doğru yanıtlı kontrol sorusu ve yazma görevi bulunur. Dinleme metinleri henüz ses kaydı değildir; gerçek ses üretimi ve telaffuz kalite kontrolü ayrı yayın öncesi işidir. İçerik CEFR A1 referanslı taslaktır ve Türkçe ana dili uzmanı tarafından ayrıca incelenmelidir.
+
+
+## Ünite 3 içerik durumu
+- **Bir günüm nasıl geçiyor?:** günlük fiiller, zaman bölümleri ve geniş zamana giriş.
+- **Saat kaç?:** tam/buçuk saatler, temel saat söyleme ve -de/-da ile zaman belirtme.
+- **Günlük rutinimi anlatıyorum:** geniş zamanın olumlu, olumsuz ve soru biçimleri; sıklık zarfları.
+- **Hafta içi ve hafta sonu:** gün adları, haftalık rutinler ve “ama” ile basit karşılaştırma.
+
+Dört dersin her birinde kelime ve dil yapısı, konuşma görevi, kısa okuma-anlama, metin üzerinden dinleme çalışması, tek doğru yanıtlı kontrol sorusu ve yazma görevi bulunur. Dinleme metinleri henüz ses kaydı değildir. İçerik CEFR A1 referanslı taslaktır; Türkçe ana dili uzmanı incelemesi ve gerçek ses kayıtları yayın öncesi gereklidir.
