@@ -156,3 +156,19 @@ test('A1 Unit 1 lessons include explicit reading and transcript-based listening 
   assert.match(lessons, /Biz İtalya’danız/);
   assert.match(workspace, /Ders içeriği hazır/);
 });
+
+
+test('A1 Unit 2 contains four complete lessons and is reachable from the curriculum', () => {
+  const lessons = readFileSync('src/unit-two-lessons.js', 'utf8');
+  const workspace = readFileSync('src/workspace.jsx', 'utf8');
+  for (const term of ['Ailem', 'Bu kim? Bu ne?', 'Sahip olduklarımız', 'Ailemi ve çevremi anlatıyorum', 'objective:', 'sections:', 'check:', 'writing:', 'iyelik eki', 'bu, şu, o', 'var ve yok', 'küçük bir ev']) {
+    assert.ok(lessons.toLocaleLowerCase('tr-TR').includes(term.toLocaleLowerCase('tr-TR')), `Unit 2 content is missing: ${term}`);
+  }
+  assert.equal((lessons.match(/id: 'a1-u2-l[1-4]'/g) || []).length, 4);
+  assert.equal((lessons.match(/title: 'Dinleme çalışması · metin'/g) || []).length, 4);
+  assert.equal((lessons.match(/title: 'Okuma ve anlama'/g) || []).length, 4);
+  assert.equal((lessons.match(/ses dosyası henüz yok/g) || []).length, 4);
+  assert.match(workspace, /A1_UNIT_02_LESSONS\[lessonIndex\]/);
+  assert.match(workspace, /page==='unitTwoLesson'\?unitTwoLessonPage\(\)/);
+  assert.match(workspace, /unitNumber="02"/);
+});

@@ -38,7 +38,16 @@
 - CEFR eşlemesi uzman incelemesi ve kapsamlı seviye haritalaması tamamlanana kadar “CEFR referanslı taslak” olarak sunulmalı.
 
 ## Bu iterasyonun kapsamı
-Öğrenci alanında altı üniteli A1 yol haritası, ders listeleri, kazanımlar ve ünite içeriği gösterimi eklendi. Yalnızca üçüncü ünitenin üçüncü dersi ayrıntılı etkileşimli örnek olarak hazır. Diğer 23 dersin içerikleri henüz yazılmadı; ilerleme değerleri demo verisidir.
+Öğrenci alanında altı üniteli A1 yol haritası, ders listeleri, kazanımlar ve ünite içeriği gösterimi bulunur. Ünite 1 ve Ünite 2'nin dört dersi ayrı ayrı ayrıntılı içerik ve etkileşimli anlama kontrolüyle hazırlanmıştır. Ünite 3'ün üçüncü dersi mevcut örnek derstir. Kalan derslerin içerikleri henüz tamamlanmamıştır; ilerleme değerleri demo verisidir.
 
 ## Ünite 1 içerik durumu
 Dört dersin her birinde kelime/dil yapısı, konuşma üretimi, kısa okuma-anlama, metin üzerinden dinleme çalışması, çoktan seçmeli anlama kontrolü ve yazma görevi bulunur. Dinleme bölümleri gerçek ses kaydı değildir; metin başka biri tarafından okunmalı veya cihazın erişilebilir metin okuma özelliği kullanılmalıdır. Ses dosyaları yayın öncesi ayrıca kaydedilip kalite kontrolünden geçirilmelidir.
+
+
+## Ünite 2 içerik durumu
+- **Ailem:** aile üyeleri, temel iyelik biçimleri ve aile tanıtımı.
+- **Bu kim? Bu ne?:** bu/şu/o gösterme sözcükleri ile kim/ne soruları.
+- **Sahip olduklarımız:** var/yok, iyelik ve var mı? soru kalıbı.
+- **Ailemi ve çevremi anlatıyorum:** temel sıfatlar ve önceki yapıların bütünleştirilmesi.
+
+Dört dersin her birinde kelime ve dil yapısı, konuşma görevi, kısa okuma-anlama, metin üzerinden dinleme çalışması, tek doğru yanıtlı kontrol sorusu ve yazma görevi bulunur. Dinleme metinleri henüz ses kaydı değildir; gerçek ses üretimi ve telaffuz kalite kontrolü ayrı yayın öncesi işidir. İçerik CEFR A1 referanslı taslaktır ve Türkçe ana dili uzmanı tarafından ayrıca incelenmelidir.
