@@ -145,3 +145,15 @@ test('A1 Unit 1 contains four complete self-paced lessons with practice and asse
   assert.match(workspace, /page==='unitOneLesson'\?unitOneLessonPage\(\)/);
   assert.match(workspace, /Ders içeriği hazır/);
 });
+
+
+test('A1 Unit 1 lessons include explicit reading and transcript-based listening practice with honest audio limits', () => {
+  const lessons = readFileSync('src/unit-one-lessons.js', 'utf8');
+  const workspace = readFileSync('src/workspace.jsx', 'utf8');
+  assert.equal((lessons.match(/title: 'Dinleme çalışması · metin'/g) || []).length, 4);
+  assert.equal((lessons.match(/title: 'Okuma ve anlama'/g) || []).length, 4);
+  assert.equal((lessons.match(/ses dosyası henüz yok/g) || []).length, 4);
+  assert.match(lessons, /Biz İtalyanız/);
+  assert.doesNotMatch(lessons, /Biz İtalya'danız/);
+  assert.match(workspace, /Ders içeriği hazır/);
+});

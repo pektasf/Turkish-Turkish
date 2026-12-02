@@ -39,3 +39,6 @@
 
 ## Bu iterasyonun kapsamı
 Öğrenci alanında altı üniteli A1 yol haritası, ders listeleri, kazanımlar ve ünite içeriği gösterimi eklendi. Yalnızca üçüncü ünitenin üçüncü dersi ayrıntılı etkileşimli örnek olarak hazır. Diğer 23 dersin içerikleri henüz yazılmadı; ilerleme değerleri demo verisidir.
+
+## Ünite 1 içerik durumu
+Dört dersin her birinde kelime/dil yapısı, konuşma üretimi, kısa okuma-anlama, metin üzerinden dinleme çalışması, çoktan seçmeli anlama kontrolü ve yazma görevi bulunur. Dinleme bölümleri gerçek ses kaydı değildir; metin başka biri tarafından okunmalı veya cihazın erişilebilir metin okuma özelliği kullanılmalıdır. Ses dosyaları yayın öncesi ayrıca kaydedilip kalite kontrolünden geçirilmelidir.
