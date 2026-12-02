@@ -1,0 +1,22 @@
+:root {
+  /* Turkish Academy — approved visual identity */
+  --color-primary: #173d35;
+  --color-primary-soft: #315e50;
+  --color-background: #f8f6f0;
+  --color-surface: #ffffff;
+  --color-surface-muted: #ede9df;
+  --color-highlight: #c58b54;
+  --color-ink: #20312d;
+  --color-muted: #718078;
+  --color-border: #e6e2d9;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', Arial, sans-serif;
+  --font-ui: 'Manrope', 'DM Sans', sans-serif;
+
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --shadow-card: 0 14px 36px rgb(32 49 45 / 8%);
+  --content-width: 1480px;
+  --page-gutter: clamp(20px, 6.1vw, 88px);
+}
