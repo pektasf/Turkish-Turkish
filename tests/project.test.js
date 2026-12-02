@@ -25,3 +25,12 @@ test('homepage includes the core learning areas', () => {
     assert.ok(app.toLocaleLowerCase('tr-TR').includes(term.toLocaleLowerCase('tr-TR')));
   }
 });
+test('approved Turkish Academy design tokens are present', () => {
+  const tokens = readFileSync('src/design-tokens.css', 'utf8');
+  for (const value of ['#173d35', '#315e50', '#ede9df', '#f8f6f0', '#c58b54']) {
+    assert.ok(tokens.includes(value), `Missing approved brand token: ${value}`);
+  }
+  const styles = readFileSync('src/styles.css', 'utf8');
+  assert.match(styles, /design-tokens\.css/);
+  assert.match(styles, /--ink:var\(--color-ink\)/);
+});
