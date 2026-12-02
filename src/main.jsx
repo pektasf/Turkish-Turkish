@@ -22,7 +22,22 @@ const benefits = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isPlatform, setIsPlatform] = useState(() => window.location.hash === '#platform');
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const syncRoute = () => setIsPlatform(window.location.hash === '#platform');
+    window.addEventListener('hashchange', syncRoute);
+    return () => window.removeEventListener('hashchange', syncRoute);
+  }, []);
+
+  const backToHome = () => {
+    window.location.hash = '';
+    setIsPlatform(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (isPlatform) return <Workspace onBack={backToHome} />;
 
   return (
     <div className="site-shell">
@@ -34,12 +49,13 @@ function App() {
         <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label="Ana menü">
           <a href="#program" onClick={closeMenu}>Program</a>
           <a href="#yontem" onClick={closeMenu}>Öğrenme yöntemi</a>
-          <a href="#hakkinda" onClick={closeMenu}>Hakkımızda</a>\n          <a href="#platform" onClick={closeMenu}>Platformu keşfet</a>
+          <a href="#hakkinda" onClick={closeMenu}>Hakkımızda</a>
+          <a href="#platform" onClick={closeMenu}>Platformu keşfet</a>
           <a className="mobile-nav-cta" href="#platform" onClick={closeMenu}>Platform ön izlemesi <ArrowRight size={16} /></a>
         </nav>
         <div className="header-actions">
-          <a className="header-login" href="#kayit">Giriş yap</a>
-          <a className="button button-dark button-small" href="#kayit">Öğrenmeye başla <ArrowRight size={15} /></a>
+          <a className="header-login" href="#platform">Giriş yap</a>
+          <a className="button button-dark button-small" href="#platform">Ön izlemeyi aç <ArrowRight size={15} /></a>
         </div>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'} aria-expanded={menuOpen}>
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -114,8 +130,8 @@ function App() {
         </section>
 
         <section className="closing-section" id="kayit">
-          <div className="closing-copy"><div className="eyebrow"><span className="eyebrow-line" /> İLK ADIMINI AT</div><h2>Türkçe yolculuğun<br /><em>burada başlıyor.</em></h2><p>Öğrenme alanımız hazırlanıyor. Çok yakında kendi hesabınla ilerleyebileceğin bir deneyim seni bekliyor.</p></div>
-          <div className="closing-action"><div className="closing-icon"><Sparkles size={24} /></div><h3>Yeni şeyler öğrenmeye hazır mısın?</h3><p>Kayıt ve seviye belirleme alanı yakında açılacak.</p><span className="coming-soon"><span /> ÇOK YAKINDA</span></div>
+          <div className="closing-copy"><div className="eyebrow"><span className="eyebrow-line" /> İLK ADIMINI AT</div><h2>Türkçe yolculuğun<br /><em>burada başlıyor.</em></h2><p>Öğrenci, öğretmen ve yönetici çalışma alanlarını incele; öğrenme deneyiminin nasıl ilerleyeceğini keşfet.</p></div>
+          <div className="closing-action"><div className="closing-icon"><Sparkles size={24} /></div><h3>Öğrenme alanını keşfet</h3><p>İç sayfaların ön izlemesini açarak öğrenci, öğretmen ve yönetici ekranlarını incele.</p><a className="button button-accent" href="#platform">Platformu aç <ArrowRight size={16}/></a></div>
         </section>
       </main>
 
