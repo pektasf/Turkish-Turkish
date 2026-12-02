@@ -41,7 +41,7 @@ test('role-based workspace pages are wired into the public app', () => {
   const styles = readFileSync('src/workspace.css', 'utf8');
   assert.match(app, /import Workspace from '\.\/workspace\.jsx'/);
   assert.match(app, /window\.location\.hash === '#platform'/);
-  for (const term of ['Genel bakış', 'Derslerim', 'Öğrenciler', 'Müfredat', 'Roller ve erişim', 'Örnek veriler']) {
+  for (const term of ['Genel bakış', 'Derslerim', 'Öğrenciler', 'Müfredat', 'Roller ve erişim', 'ÖRNEK VERİLER']) {
     assert.ok(workspace.includes(term), `Workspace is missing: ${term}`);
   }
   assert.match(workspace, /aria-label="Öğrenci ara"/);
