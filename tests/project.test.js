@@ -98,3 +98,14 @@ test('UX information architecture defines role-specific flows and honest prototy
     assert.ok(ux.toLocaleLowerCase('tr-TR').includes(term.toLocaleLowerCase('tr-TR')), `UX specification is missing: ${term}`);
   }
 });
+
+
+test('student workspace separates community and optional teacher services from self-paced learning', () => {
+  const workspace = readFileSync('src/workspace.jsx', 'utf8');
+  const styles = readFileSync('src/workspace.css', 'utf8');
+  for (const term of ['Topluluk', 'Öğretmen desteği', 'teacherSupportPage', 'communityPage', 'öğretmen desteği zorunlu değil', 'satın alma ve rezervasyon bu prototipte etkin değildir']) {
+    assert.ok(workspace.toLocaleLowerCase('tr-TR').includes(term.toLocaleLowerCase('tr-TR')), `Student experience is missing: ${term}`);
+  }
+  assert.match(styles, /\.wa-support-grid/);
+  assert.match(styles, /@media\(max-width:760px\)/);
+});
