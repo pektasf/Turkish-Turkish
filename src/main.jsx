@@ -1,67 +1,128 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowRight, BookOpen, CheckCircle2, Globe2, Headphones, Menu, MessageCircle, Sparkles } from 'lucide-react';
+import {
+  ArrowRight, BookOpen, Check, ChevronDown, Globe2, Headphones,
+  Menu, MessageCircle, Mic2, PenLine, Play, Sparkles, X
+} from 'lucide-react';
 import './styles.css';
 
-const features = [
-  { icon: BookOpen, title: 'Seviyene uygun dersler', text: 'A1’den ileri seviyelere uzanan, adım adım ilerleyen öğrenme programı.' },
-  { icon: Headphones, title: 'Dört beceri, tek yerde', text: 'Dinleme, konuşma, okuma ve yazmayı birlikte geliştiren etkinlikler.' },
-  { icon: CheckCircle2, title: 'Gelişimini takip et', text: 'Sınavlar, alıştırmalar ve kişisel ilerleme kayıtların.' },
+const skills = [
+  { icon: Headphones, name: 'Dinleme', detail: 'Türkçenin sesine ve ritmine alış.' },
+  { icon: MessageCircle, name: 'Konuşma', detail: 'Günlük hayatta kendini ifade et.' },
+  { icon: BookOpen, name: 'Okuma', detail: 'Metinlerle kelime dünyanı genişlet.' },
+  { icon: PenLine, name: 'Yazma', detail: 'Düşüncelerini Türkçe anlat.' },
+];
+
+const benefits = [
+  { number: '01', title: 'Sana uygun bir başlangıç', text: 'Seviyeni ve hedeflerini merkeze alan, adım adım ilerleyen bir öğrenme deneyimi.' },
+  { number: '02', title: 'Dört beceri, bir bütün', text: 'Dinleme, konuşma, okuma ve yazmayı birbirinden koparmadan geliştir.' },
+  { number: '03', title: 'Gerçek hayata yakın', text: 'Günlük ifadeler, anlamlı alıştırmalar ve iletişim odaklı öğrenme.' },
 ];
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <div className="site-shell">
       <header className="topbar">
-        <a className="brand" href="#" aria-label="Türkçe Akademi ana sayfa">
-          <span className="brand-mark"><BookOpen size={21} strokeWidth={1.8} /></span>
-          <span>türkçe<span className="brand-light">akademi</span></span>
+        <a className="brand" href="#" aria-label="Türkçe Akademi ana sayfa" onClick={closeMenu}>
+          <span className="brand-symbol"><BookOpen size={21} strokeWidth={1.8} /></span>
+          <span className="brand-name">Türkçe<span>Akademi</span></span>
         </a>
-        <nav className="desktop-nav" aria-label="Ana menü">
-          <a href="#program">Program</a><a href="#yontem">Öğrenme yöntemi</a><a href="#hakkinda">Hakkımızda</a>
+        <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label="Ana menü">
+          <a href="#program" onClick={closeMenu}>Program</a>
+          <a href="#yontem" onClick={closeMenu}>Öğrenme yöntemi</a>
+          <a href="#hakkinda" onClick={closeMenu}>Hakkımızda</a>
+          <a className="mobile-nav-cta" href="#kayit" onClick={closeMenu}>Yakında aramıza katıl <ArrowRight size={16} /></a>
         </nav>
-        <div className="nav-actions">
-          <a className="login-link" href="#kayit">Giriş yap</a>
-          <a className="small-cta" href="#kayit">Hemen başla <ArrowRight size={15} /></a>
+        <div className="header-actions">
+          <a className="header-login" href="#kayit">Giriş yap</a>
+          <a className="button button-dark button-small" href="#kayit">Öğrenmeye başla <ArrowRight size={15} /></a>
         </div>
-        <button className="mobile-menu" aria-label="Menüyü aç"><Menu size={22} /></button>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'} aria-expanded={menuOpen}>
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </header>
 
       <main>
         <section className="hero">
-          <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-dot" /> TÜRKÇE ÖĞRENME PLATFORMU</div>
-            <h1>Yeni bir dil,<br /><em>yeni bir dünya.</em></h1>
-            <p className="hero-text">Türkçeyi kendi hızında, gerçek yaşamın içinden ve güvenle öğren. İlk kelimenden akıcı sohbetlere uzanan yolculuğuna başla.</p>
-            <div className="hero-actions">
-              <a className="primary-cta" href="#kayit">Öğrenmeye başla <ArrowRight size={17} /></a>
-              <a className="text-cta" href="#program">Programı keşfet</a>
+          <div className="hero-content">
+            <div className="eyebrow"><span className="eyebrow-line" /> TÜRKÇE ÖĞRENME DENEYİMİ</div>
+            <h1>Bir dil öğren.<br /><em>Yeni bir dünyaya</em><br />kapı aç.</h1>
+            <p className="hero-description">Türkçeyi ezberleyerek değil, yaşayarak öğren. Kendi hedeflerine uygun bir yolculukla ilk kelimenden özgüvenli sohbetlere ilerle.</p>
+            <div className="hero-buttons">
+              <a className="button button-accent" href="#kayit">Yolculuğa başla <ArrowRight size={17} /></a>
+              <a className="button button-play" href="#yontem"><span><Play size={13} fill="currentColor" /></span> Nasıl öğrenirsin?</a>
             </div>
-            <div className="hero-note"><Globe2 size={16} /> Dünyanın her yerinden öğrenebilirsin</div>
+            <div className="hero-footnote"><Globe2 size={16} /> Nerede olursan ol, Türkçe seninle.</div>
           </div>
-          <div className="hero-art" aria-label="Türkçe öğrenme temalı illüstrasyon">
-            <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-            <div className="art-card card-back"><span>MERHABA</span><small>Merhaba, nasılsın?</small></div>
-            <div className="art-book"><div className="book-spine" /><div className="book-page"><span className="book-kicker">İLK ADIM</span><strong>Merhaba!</strong><i /><i /><i className="short-line" /><div className="book-stamp">TR</div></div></div>
-            <div className="floating-chip chip-top"><MessageCircle size={15} /> Günlük konuşmalar</div>
-            <div className="floating-chip chip-bottom"><Sparkles size={15} /> Adım adım ilerle</div>
-            <span className="art-star star-a">✳</span><span className="art-star star-b">✦</span>
+
+          <div className="learning-visual" aria-label="Türkçe öğrenme alanını temsil eden görsel">
+            <div className="visual-glow" />
+            <div className="visual-topline"><span className="live-dot" /> ÖĞRENME YOLCULUĞUN</div>
+            <div className="lesson-card">
+              <div className="lesson-card-top"><span className="lesson-label">BUGÜNÜN KELİMESİ</span><span className="language-pill">TR <ChevronDown size={12} /></span></div>
+              <div className="word-title">Merhaba<span>.</span></div>
+              <div className="word-pronunciation">/ mer-ha-ba / <span>•</span> hello</div>
+              <div className="word-divider" />
+              <div className="example-row"><span className="example-icon"><MessageCircle size={17} /></span><div><small>GÜNLÜK KULLANIM</small><p>Merhaba, nasılsın?</p></div><span className="sound-icon"><Headphones size={17} /></span></div>
+              <div className="lesson-footer"><span><Sparkles size={14} /> Küçük adımlar, kalıcı öğrenme</span><span className="card-check"><Check size={14} /></span></div>
+            </div>
+            <div className="floating-note note-one"><span className="note-icon"><Mic2 size={16} /></span><span><b>Konuşmaya hazır</b><small>Her gün biraz daha</small></span></div>
+            <div className="floating-note note-two"><span className="note-icon note-icon-light"><BookOpen size={16} /></span><span><b>Yeni bir kelime</b><small>Kelime dağarcığını büyüt</small></span></div>
+            <div className="visual-decoration decoration-one">✳</div>
+            <div className="visual-decoration decoration-two">✦</div>
+          </div>
+          <div className="hero-side-label">ÖĞREN · KEŞFET · KONUŞ</div>
+        </section>
+
+        <section className="skill-strip" id="program">
+          <div className="skill-intro"><span className="eyebrow">DİLİN DÖRT ANAHTARI</span><p>Türkçeyi her yönüyle keşfet.</p></div>
+          {skills.map(({ icon: Icon, name, detail }, index) => (
+            <article className="skill-item" key={name}>
+              <span className="skill-icon"><Icon size={19} /></span>
+              <div><h3>{name}</h3><p>{detail}</p></div>
+              <span className="skill-index">0{index + 1}</span>
+            </article>
+          ))}
+        </section>
+
+        <section className="method-section section" id="yontem">
+          <div className="section-heading">
+            <div><div className="eyebrow">ÖĞRENMEYE YENİ BİR BAKIŞ</div><h2>Türkçe, hayatın<br /><em>içinde öğrenilir.</em></h2></div>
+            <p>Bir dili bilmek, yalnızca kurallarını öğrenmek değildir. Kendini anlatabilmek, anlayabilmek ve yeni bağlar kurabilmektir.</p>
+          </div>
+          <div className="benefit-grid">
+            {benefits.map((item) => (
+              <article className="benefit-card" key={item.number}>
+                <span className="benefit-number">{item.number}</span>
+                <div className="benefit-mark"><Check size={17} /></div>
+                <h3>{item.title}</h3><p>{item.text}</p>
+                <span className="benefit-arrow"><ArrowRight size={17} /></span>
+              </article>
+            ))}
           </div>
         </section>
 
-        <section className="trust-row" id="hakkinda">
-          <span>ÖĞRENME YOLCULUĞUNDA</span><b>NET HEDEFLER</b><i /> <b>GERÇEK HAYAT</b><i /> <b>KALICI GELİŞİM</b>
+        <section className="quote-band" id="hakkinda">
+          <div className="quote-mark">“</div>
+          <p>Her yeni kelime, dünyayı biraz daha<br /><em>anlamanın başka bir yolu.</em></p>
+          <span>TÜRKÇE AKADEMİ</span>
+          <div className="quote-orbit" />
         </section>
 
-        <section className="features section" id="yontem">
-          <div className="section-heading"><div><div className="eyebrow">NASIL ÖĞRENİRSİN?</div><h2>Öğrenmek, <em>birlikte</em> daha kolay.</h2></div><p>İhtiyaçlarına göre şekillenen içeriklerle Türkçeyi yalnızca öğrenme, günlük hayatında kullan.</p></div>
-          <div className="feature-grid">{features.map(({ icon: Icon, title, text }, index) => <article className="feature-card" key={title}><div className="feature-icon"><Icon size={22} /></div><span className="feature-number">0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+        <section className="closing-section" id="kayit">
+          <div className="closing-copy"><div className="eyebrow"><span className="eyebrow-line" /> İLK ADIMINI AT</div><h2>Türkçe yolculuğun<br /><em>burada başlıyor.</em></h2><p>Öğrenme alanımız hazırlanıyor. Çok yakında kendi hesabınla ilerleyebileceğin bir deneyim seni bekliyor.</p></div>
+          <div className="closing-action"><div className="closing-icon"><Sparkles size={24} /></div><h3>Yeni şeyler öğrenmeye hazır mısın?</h3><p>Kayıt ve seviye belirleme alanı yakında açılacak.</p><span className="coming-soon"><span /> ÇOK YAKINDA</span></div>
         </section>
-
-        <section className="start-banner" id="program"><div><div className="eyebrow">İLK DERSİN SENİ BEKLİYOR</div><h2>Türkçe yolculuğuna<br /><em>bugün başla.</em></h2></div><a className="light-cta" href="#kayit">Yakında burada <ArrowRight size={17} /></a></section>
-        <section className="signup-placeholder" id="kayit"><span className="eyebrow">ÇOK YAKINDA</span><h2>Öğrenme alanın hazırlanıyor.</h2><p>Kayıt, seviye belirleme ve ders modülleri ilk sürümün sonraki aşamalarında eklenecek.</p></section>
       </main>
-      <footer><a className="brand footer-brand" href="#"><span className="brand-mark"><BookOpen size={18} /></span><span>türkçe<span className="brand-light">akademi</span></span></a><span>© 2026 Türkçe Akademi · Öğrenmenin yeni yolu.</span></footer>
+
+      <footer className="footer">
+        <a className="brand" href="#"><span className="brand-symbol"><BookOpen size={19} /></span><span className="brand-name">Türkçe<span>Akademi</span></span></a>
+        <span className="footer-note">© 2026 Türkçe Akademi. Öğrenmenin yeni yolu.</span>
+        <a className="back-top" href="#">Yukarı dön ↑</a>
+      </footer>
     </div>
   );
 }
