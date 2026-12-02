@@ -109,3 +109,14 @@ test('student workspace separates community and optional teacher services from s
   assert.match(styles, /\.wa-support-grid/);
   assert.match(styles, /@media\(max-width:760px\)/);
 });
+
+test('A1 lesson experience provides structured self-paced learning and honest media boundaries', () => {
+  const workspace = readFileSync('src/workspace.jsx', 'utf8');
+  const styles = readFileSync('src/workspace.css', 'utf8');
+  for (const term of ['Kelime keşfi', 'Dil bilgisi', 'Dinleme', 'Konuşma', 'Okuma', 'Yazma', 'Geniş zaman', 'Ayşe’nin bir günü', 'Bir öğrencinin günü', 'lessonDraft', 'completedLessonStages', 'Bu taslak yalnızca açık oturumda tutulur', 'Ses kaydı bu prototipte henüz bağlı değil', 'Mikrofon kaydı bu prototipte etkin değildir']) {
+    assert.ok(workspace.includes(term), `Lesson experience is missing: ${term}`);
+  }
+  assert.match(styles, /\.wa-learning-tabs/);
+  assert.match(styles, /\.wa-writing-area/);
+  assert.match(styles, /@media\(max-width:760px\)/);
+});
