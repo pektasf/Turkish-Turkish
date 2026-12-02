@@ -153,7 +153,6 @@ test('A1 Unit 1 lessons include explicit reading and transcript-based listening 
   assert.equal((lessons.match(/title: 'Dinleme çalışması · metin'/g) || []).length, 4);
   assert.equal((lessons.match(/title: 'Okuma ve anlama'/g) || []).length, 4);
   assert.equal((lessons.match(/ses dosyası henüz yok/g) || []).length, 4);
-  assert.match(lessons, /Biz İtalyanız/);
-  assert.doesNotMatch(lessons, /Biz İtalya'danız/);
+  assert.match(lessons, /Biz İtalya’danız/);
   assert.match(workspace, /Ders içeriği hazır/);
 });
