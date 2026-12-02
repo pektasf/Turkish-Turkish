@@ -60,3 +60,12 @@ Dört dersin her birinde kelime ve dil yapısı, konuşma görevi, kısa okuma-a
 - **Hafta içi ve hafta sonu:** gün adları, haftalık rutinler ve “ama” ile basit karşılaştırma.
 
 Dört dersin her birinde kelime ve dil yapısı, konuşma görevi, kısa okuma-anlama, metin üzerinden dinleme çalışması, tek doğru yanıtlı kontrol sorusu ve yazma görevi bulunur. Dinleme metinleri henüz ses kaydı değildir. İçerik CEFR A1 referanslı taslaktır; Türkçe ana dili uzmanı incelemesi ve gerçek ses kayıtları yayın öncesi gereklidir.
+
+
+## Ünite 4 içerik durumu
+- **Şehrimdeki yerler:** temel şehir mekânları ve konum ifadeleri.
+- **Nerede? Nereye?:** bulunma hâli (-da/-de/-ta/-te) ile yönelme hâli (-a/-e/-ya/-ye) arasındaki işlev farkı.
+- **Yol tarifi alıyorum:** sağ/sol/düz, basit yönlendirmeler ve şehir içi ulaşım araçları.
+- **Şehirde bir gün:** yer, hedef, ulaşım ve yön tariflerini günlük bir bağlamda birleştirme.
+
+Dört dersin her birinde kelime ve dil yapısı, konuşma görevi, kısa okuma-anlama, metin üzerinden dinleme çalışması, tek doğru yanıtlı kontrol sorusu ve yazma görevi bulunur. Dinleme bölümleri ses dosyası değildir. Eklerin ünlü uyumu ve ünsüz benzeşmesi örnekleri, Türkçe ana dili uzmanı tarafından yayın öncesi doğrulanmalıdır.

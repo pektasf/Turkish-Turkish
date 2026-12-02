@@ -188,3 +188,19 @@ test('A1 Unit 3 contains four complete lessons and is reachable from the curricu
   assert.match(workspace, /page==='unitThreeLesson'\?unitThreeLessonPage\(\)/);
   assert.match(workspace, /unitNumber="03"/);
 });
+
+
+test('A1 Unit 4 contains four complete city-life lessons and is reachable from the curriculum', () => {
+  const lessons = readFileSync('src/unit-four-lessons.js', 'utf8');
+  const workspace = readFileSync('src/workspace.jsx', 'utf8');
+  for (const term of ['Şehrimdeki yerler', 'Nerede? Nereye?', 'Yol tarifi alıyorum', 'Şehirde bir gün', 'bulunma hâli', 'yönelme hâli', 'sağa dön', 'sola dön', 'otobüs', 'check:', 'writing:']) {
+    assert.ok(lessons.toLocaleLowerCase('tr-TR').includes(term.toLocaleLowerCase('tr-TR')), `Unit 4 content is missing: ${term}`);
+  }
+  assert.equal((lessons.match(/id: 'a1-u4-l[1-4]'/g) || []).length, 4);
+  assert.equal((lessons.match(/title: 'Dinleme çalışması · metin'/g) || []).length, 4);
+  assert.equal((lessons.match(/title: 'Okuma ve anlama'/g) || []).length, 4);
+  assert.equal((lessons.match(/Ses dosyası henüz yok/g) || []).length, 4);
+  assert.match(workspace, /A1_UNIT_04_LESSONS\\[lessonIndex\\]/);
+  assert.match(workspace, /page==='unitFourLesson'\\?unitFourLessonPage\\(\\)/);
+  assert.match(workspace, /unitNumber="04"/);
+});
