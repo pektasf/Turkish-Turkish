@@ -200,7 +200,7 @@ test('A1 Unit 4 contains four complete city-life lessons and is reachable from t
   assert.equal((lessons.match(/title: 'Dinleme çalışması · metin'/g) || []).length, 4);
   assert.equal((lessons.match(/title: 'Okuma ve anlama'/g) || []).length, 4);
   assert.equal((lessons.match(/Ses dosyası henüz yok/g) || []).length, 4);
-  assert.match(workspace, /A1_UNIT_04_LESSONS\\[lessonIndex\\]/);
-  assert.match(workspace, /page==='unitFourLesson'\\?unitFourLessonPage\\(\\)/);
+  assert.ok(workspace.includes('A1_UNIT_04_LESSONS[lessonIndex]'));
+  assert.ok(workspace.includes("page==='unitFourLesson'?unitFourLessonPage():"));
   assert.match(workspace, /unitNumber="04"/);
 });
