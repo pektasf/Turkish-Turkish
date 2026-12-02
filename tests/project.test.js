@@ -120,3 +120,16 @@ test('A1 lesson experience provides structured self-paced learning and honest me
   assert.match(styles, /\.wa-writing-area/);
   assert.match(styles, /@media\(max-width:760px\)/);
 });
+
+test('A1 curriculum defines a coherent six-unit, 24-lesson learning path', () => {
+  const curriculum = readFileSync('src/curriculum.js', 'utf8');
+  const workspace = readFileSync('src/workspace.jsx', 'utf8');
+  for (const term of ['Merhaba! Tanışalım', 'Ailem', 'Günlük rutinimi anlatıyorum', 'Yol tarifi alıyorum', 'Kafede sipariş veriyorum', 'A1 öğrenme yolculuğum', 'outcomes:', 'vocabulary:', 'grammar:', 'task:', 'assessment:']) {
+    assert.ok(curriculum.includes(term), `A1 curriculum is missing: ${term}`);
+  }
+  assert.match(curriculum, /number: '06'/);
+  assert.match(workspace, /A1_CURRICULUM\.map/);
+  assert.match(workspace, /6\}.*Ünite/s);
+  assert.match(workspace, /CEFR A1 tanımlayıcılarıyla uyumlu/);
+  assert.match(workspace, /örnek veridir/);
+});
