@@ -34,3 +34,17 @@ test('approved Turkish Academy design tokens are present', () => {
   assert.match(styles, /design-tokens\.css/);
   assert.match(styles, /--ink:var\(--color-ink\)/);
 });
+
+test('role-based workspace pages are wired into the public app', () => {
+  const app = readFileSync('src/main.jsx', 'utf8');
+  const workspace = readFileSync('src/workspace.jsx', 'utf8');
+  const styles = readFileSync('src/workspace.css', 'utf8');
+  assert.match(app, /import Workspace from '\.\/workspace\.jsx'/);
+  assert.match(app, /window\.location\.hash === '#platform'/);
+  for (const term of ['Genel bakış', 'Derslerim', 'Öğrenciler', 'Müfredat', 'Roller ve erişim', 'Örnek veriler']) {
+    assert.ok(workspace.includes(term), `Workspace is missing: ${term}`);
+  }
+  assert.match(workspace, /aria-label="Öğrenci ara"/);
+  assert.match(styles, /@media\(max-width:760px\)/);
+  assert.match(styles, /:focus-visible/);
+});
