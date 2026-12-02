@@ -62,3 +62,21 @@ test('public site does not imply active account registration in the prototype', 
   const app = readFileSync('src/main.jsx', 'utf8');
   assert.match(app, /hesap ve kayıt işlemleri henüz aktif değildir/);
 });
+
+
+test('technical architecture keeps learning, community and teacher services separate', () => {
+  const architecture = readFileSync('docs/technical-architecture.md', 'utf8');
+  for (const term of ['## 1. Ürün sınırları', '## 3. Alan modeli', '## 4. Kritik iş kuralları', '## 5. Güvenlik modeli', '## 7. Uygulama sırası']) {
+    assert.ok(architecture.includes(term), `Architecture document is missing: ${term}`);
+  }
+  for (const term of ['entitlements', 'session_ledger', 'RLS', 'service-role', 'resmî/akredite sertifika']) {
+    assert.ok(architecture.toLocaleLowerCase('tr-TR').includes(term.toLocaleLowerCase('tr-TR')), `Architecture policy is missing: ${term}`);
+  }
+});
+
+test('quality process requires tests before implementation and release', () => {
+  const plan = readFileSync('docs/inside-pages-plan.md', 'utf8');
+  assert.match(plan, /Test senaryoları → Uygulama/);
+  assert.match(plan, /Zorunlu kalite kapıları ve test disiplini/);
+  assert.match(plan, /Başarısız veya bekleyen GitHub Actions çalışması başarılı olarak raporlanmaz/);
+});
