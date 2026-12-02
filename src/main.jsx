@@ -3,7 +3,7 @@ import Workspace from './workspace.jsx';
 import { createRoot } from 'react-dom/client';
 import {
   ArrowRight, BookOpen, Check, ChevronDown, Globe2, Headphones,
-  Menu, MessageCircle, Mic2, PenLine, Play, Sparkles, X
+  Menu, MessageCircle, Mic2, PenLine, Play, Sparkles, Users, X
 } from 'lucide-react';
 import './styles.css';
 
