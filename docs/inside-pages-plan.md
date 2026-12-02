@@ -1,7 +1,8 @@
 # Türkçe Okulu — İç Sayfalar Ürün ve UX Planı
 
 ## 1. Ürün ilkeleri
-- Ürün, sosyal medya hesabı değil; kendi topluluğu, eğitim programları ve öğretmen kadrosu olan küçük bir online Türkçe okuludur.
+- Ürün, resmî/akredite bir sertifika kurumu değil; Türkçe dersi veren, kendi öğrenme programları ve öğrenci topluluğu olan uluslararası bir online Türkçe okuludur.
+- Okul, resmî diploma, akredite yeterlilik veya devletçe tanınan Türkçe sertifikası vermez. Pazarlama ve arayüz metinlerinde bu yönde iddia kullanılmaz.
 - Marka adı, logo, renkler, alan adı ve iletişim bilgileri yönetim ayarlarından değiştirilebilir olmalıdır. “Türkçe Akademi” yalnızca geçici ürün adıdır.
 - Üç ana çalışma alanı: öğrenci/üye, öğretmen, okul yöneticisi.
 - Ürünün ana eğitim modeli kendi kendine öğrenmedir: öğrenci yapılandırılmış müfredatı, dersleri, alıştırmaları ve ölçme araçlarını kendi hızında kullanabilir. Öğretmen desteği temel öğrenme akışının zorunlu parçası değil, ihtiyaca göre ayrıca satın alınabilen/atanabilen bir hizmettir.
@@ -35,7 +36,7 @@
 9. Kelime defterim — kelime kartları, anlam, örnek cümle, ses ve tekrar durumu.
 10. Ödevlerim — bekleyen, gönderilen ve değerlendirilen çalışmalar; öğretmen geri bildirimi.
 11. Etkinlikler — konuşma kulübü, canlı ders, atölye ve okul buluşmaları.
-12. Gelişimim — CEFR seviyesi, dört beceri, sınavlar, devamlılık ve öğretmen değerlendirmesi.
+12. Gelişimim — CEFR referanslı tahmini seviye, dört beceri, alıştırma sonuçları, devamlılık ve varsa öğretmen geri bildirimi. Bu göstergeler öğrenme rehberidir; resmî yeterlilik veya sertifika değildir.
 13. Profil ve ayarlar — profil, dil tercihi, gizlilik, bildirimler ve topluluk tercihleri.
 
 ### C. Öğretmen alanı
@@ -146,7 +147,8 @@
 - Kabul: satın alınan ürün/hizmetin kapsamı açıkça görünür; program erişimi ile öğretmen desteği birbirine karışmaz; iptal/sona erme hakları doğru kapatılır.
 
 ### Faz 5 — Ölçekleme
-- B2–C1 kapsamını genişletme, gelişmiş raporlama, sesli pratik, sertifika.
+- B2–C1 kapsamını genişletme, gelişmiş raporlama ve sesli pratik.
+- Öğrencinin tamamladığı programları ve öğrenme ilerlemesini gösteren indirilebilir gelişim özeti; resmî sertifika veya akredite yeterlilik belgesi olarak sunulmaz.
 - Çok dilli arayüz, farklı öğretmenler ve okul markası/alan adı yönetimi.
 - İhtiyaç doğrulanırsa mobil uygulama ve canlı ders entegrasyonu.
 
@@ -227,3 +229,13 @@
 - Yazma ve konuşma için otomatik değerlendirme tek başına kesin yeterlilik kararı vermez; rubrik, öz değerlendirme veya ayrıca satın alınmış öğretmen değerlendirmesi kullanılabilir.
 - Seviye ilerleme ekranı sonuçları, ölçüm tarihi, kullanılan değerlendirme türü ve kapsamıyla birlikte gösterir.
 - Resmî yeterlilik belgesine ihtiyaç duyan öğrenciler, yetkili sınav ve belgelendirme kurumlarına yönlendirilir. Kurum ortaklığı/akreditasyon ancak gerçekten sağlandığında duyurulur.
+
+
+## 12. Resmî statü ve sertifika sınırı
+- Okulun hizmeti Türkçe dersi, yapılandırılmış öğrenme programları, öğretmen desteği ve öğrenci topluluğudur.
+- Okul resmî eğitim kurumu/akreditasyon kuruluşu gibi konumlandırılmaz; resmî sertifika, diploma veya devletçe tanınan dil yeterlilik belgesi verdiği iddia edilmez.
+- CEFR A1–C1 seviyeleri müfredatın ve öğrenme hedeflerinin düzenlenmesi için referans çerçevesidir. Seviye tamamlandı ifadesi, okul içi programın/öğrenme hedeflerinin tamamlanmasını anlatır; resmî CEFR belgelendirmesi anlamına gelmez.
+- Platformda öğrencinin tamamladığı dersler, alıştırma sonuçları ve öğretmen geri bildirimleri gösterilebilir. İstenirse “öğrenme ilerleme özeti” veya “program katılım/tamamlama kaydı” hazırlanabilir; üzerinde bunun resmî yeterlilik belgesi olmadığı açıkça belirtilir.
+- Öğrencinin kendi kendine öğrenme programı, öğretmen hizmeti satın almadan da kullanılabilir. Tekil canlı ders ve çoklu seans paketleri ayrıca satın alınabilir; satın alma öncesinde süre, format, öğretmen, seans sayısı, rezervasyon, iptal ve iade koşulları açıklanır.
+- Ülke ve dil toplulukları talep ve moderasyon kapasitesi oluştuğunda açılır. Başlangıçta öğrencinin ülke/şehir, ana dil ve saat dilimi profilde tutulabilir; her ülke için boş grup açılmaz.
+- İlk sürümün ticari doğrulaması tek bir başlangıç pazarı ve A1 programı üzerinden yapılır. Yeni ülke, arayüz dili ve seviye; gerçek talep, içerik kalitesi ve operasyon kapasitesi doğrulandıkça eklenir.
