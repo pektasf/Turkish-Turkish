@@ -15,9 +15,9 @@ const skills = [
 ];
 
 const benefits = [
-  { number: '01', title: 'Sana uygun bir başlangıç', text: 'Seviyeni ve hedeflerini merkeze alan, adım adım ilerleyen bir öğrenme deneyimi.' },
-  { number: '02', title: 'Dört beceri, bir bütün', text: 'Dinleme, konuşma, okuma ve yazmayı birbirinden koparmadan geliştir.' },
-  { number: '03', title: 'Gerçek hayata yakın', text: 'Günlük ifadeler, anlamlı alıştırmalar ve iletişim odaklı öğrenme.' },
+  { number: '01', title: 'Kendi hızında öğren', text: 'Yapılandırılmış dersler ve alıştırmalarla istediğin zaman, kendi temponda ilerle.' },
+  { number: '02', title: 'Dört beceriyi birlikte geliştir', text: 'Dinleme, konuşma, okuma ve yazmayı gerçek yaşam konuları üzerinden çalış.' },
+  { number: '03', title: 'İhtiyaç duyduğunda öğretmenle çalış', text: 'Tekil ders veya ders paketi alarak öğrenme yolculuğuna öğretmen desteği ekle.' },
 ];
 
 function App() {
@@ -67,7 +67,7 @@ function App() {
           <div className="hero-content">
             <div className="eyebrow"><span className="eyebrow-line" /> TÜRKÇE ÖĞRENME DENEYİMİ</div>
             <h1>Bir dil öğren.<br /><em>Yeni bir dünyaya</em><br />kapı aç.</h1>
-            <p className="hero-description">Türkçeyi ezberleyerek değil, yaşayarak öğren. Kendi hedeflerine uygun bir yolculukla ilk kelimenden özgüvenli sohbetlere ilerle.</p>
+            <p className="hero-description">Türkçeyi kendi hızında öğren, dünyanın dört bir yanından öğrencilerle pratik yap. İhtiyaç duyduğunda öğretmenlerden ayrıca ders ve destek al.</p>
             <div className="hero-buttons">
               <a className="button button-accent" href="#platform">Platformu keşfet <ArrowRight size={17} /></a>
               <a className="button button-play" href="#yontem"><span><Play size={13} fill="currentColor" /></span> Nasıl öğrenirsin?</a>
@@ -122,6 +122,18 @@ function App() {
           </div>
         </section>
 
+        <section className="section" id="topluluk">
+          <div className="section-heading">
+            <div><div className="eyebrow">BİR OKULDAN DAHA FAZLASI</div><h2>Birlikte öğren,<br /><em>birlikte konuş.</em></h2></div>
+            <p>Farklı ülkelerden Türkçe öğrenenlerle tanış, seviyene uygun alanlarda pratik yap ve öğrenme deneyimini paylaş.</p>
+          </div>
+          <div className="benefit-grid">
+            <article className="benefit-card"><span className="benefit-number">01</span><div className="benefit-mark"><Globe2 size={17} /></div><h3>Global öğrenci topluluğu</h3><p>Ülke ve şehir bilgisine göre öğrencileri bir araya getiren, talep oluştukça büyüyen topluluklar.</p></article>
+            <article className="benefit-card"><span className="benefit-number">02</span><div className="benefit-mark"><BookOpen size={17} /></div><h3>Ücretsiz katılım</h3><p>Topluluğa katıl, açık kaynakları keşfet ve Türkçe pratiğini günlük hayatının parçası yap.</p></article>
+            <article className="benefit-card"><span className="benefit-number">03</span><div className="benefit-mark"><Users size={17} /></div><h3>İsteğe bağlı öğretmen dersleri</h3><p>İhtiyacına göre tek ders veya çoklu ders paketi seç. Öğretmen desteği ayrı sunulur.</p></article>
+          </div>
+        </section>
+
         <section className="quote-band" id="hakkinda">
           <div className="quote-mark">“</div>
           <p>Her yeni kelime, dünyayı biraz daha<br /><em>anlamanın başka bir yolu.</em></p>
@@ -131,13 +143,13 @@ function App() {
 
         <section className="closing-section" id="kayit">
           <div className="closing-copy"><div className="eyebrow"><span className="eyebrow-line" /> İLK ADIMINI AT</div><h2>Türkçe yolculuğun<br /><em>burada başlıyor.</em></h2><p>Öğrenci, öğretmen ve yönetici çalışma alanlarını incele; öğrenme deneyiminin nasıl ilerleyeceğini keşfet.</p></div>
-          <div className="closing-action"><div className="closing-icon"><Sparkles size={24} /></div><h3>Öğrenme alanını keşfet</h3><p>İç sayfaların ön izlemesini açarak öğrenci, öğretmen ve yönetici ekranlarını incele.</p><a className="button button-accent" href="#platform">Platformu aç <ArrowRight size={16}/></a></div>
+          <div className="closing-action"><div className="closing-icon"><Sparkles size={24} /></div><h3>Öğrenme alanını keşfet</h3><p>Öğrenci, öğretmen ve yönetici çalışma alanlarının tasarım ön izlemesini incele. Bu sürümde hesap ve kayıt işlemleri henüz aktif değildir.</p><a className="button button-accent" href="#platform">Platformu aç <ArrowRight size={16}/></a></div>
         </section>
       </main>
 
       <footer className="footer">
         <a className="brand" href="#"><span className="brand-symbol"><BookOpen size={19} /></span><span className="brand-name">Türkçe<span>Akademi</span></span></a>
-        <span className="footer-note">© 2026 Türkçe Akademi. Öğrenmenin yeni yolu.</span>
+        <span className="footer-note">Türkçe dersi ve öğrenci topluluğu. Resmî sertifika veya diploma verilmez.</span>
         <a className="back-top" href="#">Yukarı dön ↑</a>
       </footer>
     </div>
