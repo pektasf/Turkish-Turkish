@@ -209,3 +209,21 @@
 - Paket seans bakiyesi; satın alma, rezervasyon, tamamlanma, iptal, iade ve yönetici düzeltmesi gibi olaylarla denetlenebilir biçimde güncellenir.
 - Ders tamamlandığında öğretmen kısa ders özeti, işlenen konular ve önerilen sonraki adımları kaydedebilir.
 - Paketlerin kullanılabilirlik süresi, iptal için son zaman ve katılmama (no-show) koşulları satın alma öncesinde görünür olmalıdır. Bu koşullar ticari/hukuki inceleme sonrası kesinleştirilir.
+
+
+## 12. Sertifika, seviye ve eğitim iddiaları politikası
+
+### Yetki sınırı ve ürün konumlandırması
+- Okul, öğrencileri CEFR A1–C1 hedefleri doğrultusunda eğitir ve bu seviyelerdeki dil becerilerini geliştirmeyi amaçlar.
+- Okulun kendi ölçme araçlarıyla belirlediği sonuçlar, okul içi öğrenme değerlendirmesi ve ilerleme göstergesidir; resmî dil yeterlilik belgesi, akredite sınav sonucu veya uluslararası geçerliliği olan sertifika olarak sunulamaz.
+- Yetkili/akredite kurum statüsü ve gerekli yasal dayanak doğrulanmadıkça “resmî sertifika”, “uluslararası geçerli sertifika”, “CEFR sertifikası” veya eşdeğer iddialar kullanılmaz.
+- Öğrenciye tamamladığı kurs/modüller için katılım veya tamamlama kaydı sunulması düşünülürse bunun resmî yeterlilik belgesi olmadığı açıkça belirtilir; bu özellik hukuki inceleme ve ürün kararı olmadan vaat edilmez.
+- Öğrenci, okulun ölçme sonuçlarını dış kurumların sınavlarıyla eşdeğer kabul etmemesi gerektiğini açıkça görebilmelidir.
+
+### Seviye hedefleri ve değerlendirme
+- CEFR A1–C1 seviyeleri müfredat tasarımı ve öğrenme hedeflerini tanımlamak için referans çerçevesi olarak kullanılır; okulun öğrenciyi bu seviyeye resmî olarak belgelendirdiği anlamına gelmez.
+- Platform “A2 sertifikası kazandın” yerine “A2 öğrenme hedefleri tamamlandı” veya “A2 düzeyindeki görevlerde şu performansı gösterdin” gibi ölçülü ifadeler kullanır.
+- Dört beceri (okuma, dinleme, yazma, konuşma) ayrı değerlendirilir. Otomatik testler yalnızca güvenilir şekilde puanlanabilen beceri ve soru türlerinde sonuç üretir.
+- Yazma ve konuşma için otomatik değerlendirme tek başına kesin yeterlilik kararı vermez; rubrik, öz değerlendirme veya ayrıca satın alınmış öğretmen değerlendirmesi kullanılabilir.
+- Seviye ilerleme ekranı sonuçları, ölçüm tarihi, kullanılan değerlendirme türü ve kapsamıyla birlikte gösterir.
+- Resmî yeterlilik belgesine ihtiyaç duyan öğrenciler, yetkili sınav ve belgelendirme kurumlarına yönlendirilir. Kurum ortaklığı/akreditasyon ancak gerçekten sağlandığında duyurulur.
