@@ -16,7 +16,7 @@
 
 ### A. Herkese açık okul sitesi
 1. Ana sayfa — okulun yaklaşımı, öğretim yöntemi, topluluk ve program tanıtımı.
-2. Programlar — A1–C1 kendi kendine öğrenme programları ana ürün; isteğe bağlı öğretmen değerlendirmesi, grup destek oturumları, konuşma kulübü ve birebir ders ek hizmetler.
+2. Programlar — A1–C1 kendi kendine öğrenme programları ana ürün; ek olarak tekil canlı ders,  paket ders (ör. 5/10 derslik birebir paket), grup dersi, öğretmen değerlendirmesi ve konuşma kulübü.
 3. Öğretmenler — tanıtım, uzmanlık, öğretim yaklaşımı.
 4. Ücretsiz kaynaklar — örnek ders, kelime listeleri, kısa videolar, mini alıştırmalar.
 5. Seviye belirleme — tanıtıcı/yerleştirme testi; sonuçlar kesin öğretmen değerlendirmesi olarak sunulmaz.
@@ -29,7 +29,7 @@
 3. Seviye grupları — A1, A2, B1, B2, C1 için ayrı akışlar, görevler, tartışmalar ve etkinlikler.
 4. Paylaşımlar — metin, görsel, bağlantı ve ileride ses/video gönderileri; yorum, beğeni ve raporlama.
 5. Öğrenme programlarım — satın alınan/atanan kendi kendine öğrenme programları, kişisel öğrenme planı, ders sırası ve materyaller.
-6. Öğretmen desteğim — satın alınmış veya ayrıca atanmış yazı/konuşma değerlendirmeleri, soru-cevap oturumları, grup klinikleri ve birebir görüşmeler.
+6. Öğretmen desteğim — satın alınmış değerlendirmeler, tekil dersler ve paket ders bakiyesi; ders rezervasyonu, öğretmen takvimi, yaklaşan/geçmiş oturumlar, iptal/erteleme koşulları ve geri bildirim.
 7. Ders çalışma alanı — hedefler, kelime, dil bilgisi, dinleme, konuşma, okuma, yazma ve kendi hızında tamamlanan alıştırmalar.
 8. Kaynak kütüphanesi — seviyeye/konuya/beceriye göre filtrelenmiş PDF, ses, video ve çalışma sayfaları.
 9. Kelime defterim — kelime kartları, anlam, örnek cümle, ses ve tekrar durumu.
@@ -45,7 +45,7 @@
 4. Sınıflar ve gruplar — atanmış sınıflar, seviye grupları, katılımcılar ve sınıf duyuruları.
 5. Müfredat — CEFR A1–C1, kendi kendine öğrenmeye uygun seviye/ünite/ders hiyerarşisi ve öğrenme hedefleri.
 6. İçerik ve değerlendirme tasarımı — hedef, kelime listesi, dil bilgisi, dört beceri etkinliği, otomatik kontrol edilebilir alıştırmalar ve öğretmen değerlendirmesi gereken görevler.
-7. Öğretmen desteği operasyonu — satın alınmış değerlendirmeler, yazılı/sözlü geri bildirim, grup destek oturumları, birebir randevular ve hizmet kapasitesi.
+7. Öğretmen operasyonu — satın alınmış değerlendirmeler, tekil dersler ve paket dersler; öğretmen uygunluğu, takvim, rezervasyonlar, ders tamamlama, paket seans bakiyesi ve kapasite.
 8. Topluluk moderasyonu — öğretmenin yetkili olduğu sınıf/seviye alanlarında soruları yanıtlama, içerik düzenleme ve raporları inceleme.
 9. Etkinlikler — konuşma kulübü ve canlı ders planlama.
 10. Raporlar — öğrenci gelişimi, katılım ve beceri bazlı ilerleme.
@@ -77,7 +77,7 @@
 - Ziyaretçi: okul sitesini keşfet → ücretsiz hesap oluştur → öğrenme hedefi ve ana dil profili → seviye belirleme → ücretsiz öğrenme örneği ve topluluğa katılım.
 - Ücretsiz üye: kendi hızında açık dersleri dene → günlük pratik ve topluluk → ilerleme/eksiklerini gör → ücretli kendi kendine öğrenme programını incele.
 - Ücretli kendi kendine öğrenen: programı etkinleştir → seviye/ünite bazlı kişisel öğrenme planı → içerik ve pratikleri tamamla → otomatik ölçme ve gelişim takibi → ihtiyaç duyarsa öğretmen desteği satın al.
-- Öğretmen desteği alan öğrenen: destek türü ve kapsamını seç/satın al → çalışma veya randevu gönder → öğretmen değerlendirmesi/oturumu → geri bildirim ve sonraki adım.
+- Öğretmen desteği alan öğrenen: destek türünü seç → tekil ders veya ders paketi satın al → öğretmen/uygun saat seçerek rezervasyon yap → canlı derse katıl → ders notu ve sonraki adımları gör. Paket bakiyesi her tamamlanan/kurallara göre iptal edilen seans için güncellenir.
 - Öğretmen: kendisine atanmış destek talepleri → değerlendirme/oturum → rubrik ve geri bildirim → tamamlandı durumu.
 - Yönetici: üyelik ve program kayıtları → öğretmen ve sınıf ataması → içerik/topluluk moderasyonu → marka ve erişim politikası.
 
@@ -133,10 +133,11 @@
 - Kabul: öğrenci öğretmen müdahalesi olmadan programa başlayabilir, modülleri tamamlayabilir, sonuçlarını görebilir ve ilerlemesini kaydedebilir.
 
 ### Faz 3B — Öğretmen desteği MVP
-- İlk ek hizmetler: yazılı çalışma değerlendirmesi, konuşma kaydı geri bildirimi, planlı grup soru-cevap/konuşma oturumu ve sınırlı birebir seans.
-- Hizmet kapsamı, teslim süresi, kontenjan, öğretmen kapasitesi ve tamamlanma durumu yönetimi.
-- Öğretmen kuyruğu, rubrik, geri bildirim ve öğrenci geçmişi.
-- Kabul: yalnızca ilgili hizmete hakkı olan öğrenci talep oluşturabilir; öğretmen atanmış işi tamamlar ve geri bildirim öğrenci hesabında saklanır.
+- İlk ek hizmetler: yazılı çalışma değerlendirmesi, konuşma kaydı geri bildirimi, planlı grup soru-cevap/konuşma oturumu, tekil birebir ders ve sınırlı sayıda seans içeren paket ders.
+- Paket tanımı: seans sayısı, her seansın süresi, birebir/grup türü, geçerlilik süresi, kullanılabilir öğretmenler ve dahil olan materyal/geri bildirim açıkça belirtilir.
+- Öğrenci takvimi, öğretmen müsaitliği, rezervasyon, ders bağlantısı, katılım durumu, iptal/erteleme ve kalan seans bakiyesi.
+- Öğretmen takvimi ve kapasitesi, ders notları, öğrenci geçmişi ve seans tamamlanma kaydı.
+- Kabul: öğrenci satın aldığı paketteki seansları kurallara uygun rezerve edebilir; tamamlanan seans bakiyeden düşer; iptal/no-show politikası tutarlı uygulanır; öğretmen ve öğrenci aynı rezervasyon durumunu görür.
 
 ### Faz 4 — Ticari paketler ve erişim operasyonu
 - Ücretsiz topluluk, ücretli kendi kendine öğrenme programı ve isteğe bağlı öğretmen desteği paketleri.
@@ -174,13 +175,15 @@
 ### Ürün ve gelir katmanları
 1. **Ücretsiz üyelik:** genel topluluk, uygun seviye grupları, açık kaynaklar, örnek dersler ve başlangıç değerlendirmesi.
 2. **Ücretli kendi kendine öğrenme:** A1–C1 seviyelerinde yapılandırılmış programlar, ders anlatımları, etkileşimli alıştırmalar, kelime çalışmaları, dinleme/okuma içerikleri, yazma/konuşma görevleri, otomatik geri bildirim ve ilerleme takibi.
-3. **Öğretmen desteği — ayrı satın alınabilir:** yazılı ödev değerlendirmesi, konuşma kaydı değerlendirmesi, grup destek oturumları, konuşma kulübü ve birebir ders/randevu. Her hizmetin kapsamı, süresi, teslim zamanı ve kontenjanı önceden açıklanır.
+3. **Öğretmen desteği — ayrı satın alınabilir:** yazılı ödev değerlendirmesi, konuşma kaydı değerlendirmesi, grup destek oturumları, konuşma kulübü, tekil birebir ders ve paket ders (ör. 5 veya 10 seans). Her ürünün ders süresi, seans sayısı, öğretmen/format, geçerlilik, rezervasyon ve iptal koşulları satın almadan önce açıkça gösterilir.
 4. **İleride kurumsal paketler:** şirketler, üniversiteler veya kurumlar için çoklu öğrenci erişimi ve raporlama; ancak gerçek talep doğrulandıktan sonra.
 
 ### Paketleme ve fiyatlandırma ilkeleri
 - Ücretsiz topluluk üyeliği, ücretli eğitim satın almaya zorlayan yapay bir deneme duvarına dönüştürülmemelidir.
 - Ücretli kendi kendine öğrenme programı, öğretmenle canlı ders olmadan da somut öğrenme çıktısı üretmelidir.
-- Öğretmen desteği paketleri açıkça sınırlandırılmalıdır: kaç değerlendirme, kaç dakika/oturum, hangi geri bildirim türü ve hangi teslim süresi.
+- Öğretmen destek ürünleri açıkça sınırlandırılmalıdır: kaç ders/seans, seans süresi, birebir veya grup formatı, hangi öğretmen/uzmanlık, hangi geri bildirim ve materyaller, paket geçerlilik süresi, rezervasyon/iptal/erteleme ve no-show koşulları.
+- Paket derslerde seans bakiyesi, rezervasyon ve gerçekleşen ders kayıtları ayrı tutulmalıdır; aynı seans iki kez düşülmemeli, tamamlanmayan veya iptal edilen dersler tanımlı politikaya göre işlenmelidir.
+- Öğretmen takvimi ve müsaitliği satın alma öncesinde kontrol edilmelidir. Satışa sunulan paket kapasiteyle desteklenemiyorsa satın alınabilir görünmemelidir.
 - Öğretmen kapasitesi ve hizmet maliyeti hesaplanmadan sınırsız öğretmen desteği vaat edilmemelidir.
 - Fiyatlar, pazar araştırması ve pilot kullanıcılarla doğrulanmadan belirlenmemelidir. Ülke bazlı fiyatlandırma, ödeme yöntemleri ve vergilendirme daha sonraki ticari doğrulama aşamasında ele alınır.
 - Ücretsiz/ücretli durum, kurs erişimi ve öğretmen hizmeti ayrı entitlement kayıtlarıyla yönetilir; tek bir “premium” bayrağına indirgenmez.
@@ -195,3 +198,14 @@
 - Önce tek bir başlangıç programı (A1) ve sınırlı sayıda öğretmen destek hizmetiyle pilot yapılır.
 - Pilot, öğrencilerin modülleri tamamlayıp tamamlamadığını, hangi noktada zorlandığını, öğretmen desteğine ne kadar talep olduğunu ve ücretli dönüşümü ölçer.
 - Yeni seviye, dil arayüzü, ülke topluluğu veya destek hizmeti; talep ve operasyon kapasitesi kanıtlandıkça eklenir.
+
+
+### Paket ders ürününün işleyişi
+- Öğrenci kendi kendine öğrenme programı almadan da öğretmenle tekil ders veya paket ders satın alabilir; iki ürün birbirine zorunlu bağlanmaz.
+- İlk paket seçenekleri pilotta sınırlı tutulur (ör. 5 ve 10 seans); fiyat, seans süresi ve geçerlilik öğrenci talebi ve öğretmen kapasitesi doğrulandıktan sonra belirlenir.
+- Ders formatı (birebir/mini grup), dil seviyesi, ders amacı (genel Türkçe, konuşma pratiği, sınav/iş/akademik Türkçe) ve öğretmen uzmanlığı ürün kataloğunda açıkça tanımlanır.
+- Öğrenci uygun öğretmeni ve açık takvim saatini seçerek seanslarını rezerve eder. İlk sürümde öğretmen eşleştirmesi yönetici tarafından da yapılabilir.
+- Her rezervasyon için saat dilimi, ders bağlantısı/konumu, durum, iptal ve erteleme geçmişi tutulur. Zamanlar öğrenci ve öğretmenin yerel saatinde doğru gösterilir.
+- Paket seans bakiyesi; satın alma, rezervasyon, tamamlanma, iptal, iade ve yönetici düzeltmesi gibi olaylarla denetlenebilir biçimde güncellenir.
+- Ders tamamlandığında öğretmen kısa ders özeti, işlenen konular ve önerilen sonraki adımları kaydedebilir.
+- Paketlerin kullanılabilirlik süresi, iptal için son zaman ve katılmama (no-show) koşulları satın alma öncesinde görünür olmalıdır. Bu koşullar ticari/hukuki inceleme sonrası kesinleştirilir.
