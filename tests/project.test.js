@@ -80,3 +80,21 @@ test('quality process requires tests before implementation and release', () => {
   assert.match(plan, /Zorunlu kalite kapıları ve test disiplini/);
   assert.match(plan, /Başarısız veya bekleyen GitHub Actions çalışması başarılı olarak raporlanmaz/);
 });
+
+
+test('UX information architecture defines role-specific flows and honest prototype boundaries', () => {
+  const ux = readFileSync('docs/ux-information-architecture.md', 'utf8');
+  for (const term of [
+    '## 2. Bilgi mimarisi ve gezinme',
+    '## 3. Ana sayfa şablonları',
+    '## 4. Ders ve öğrenme deneyimi',
+    '## 5. Öğretmen desteği ve ticari ayrım',
+    '## 8. Prototipte dürüstlük',
+    '## 10. Kabul kriterleri',
+    'Kaldığın yerden devam et',
+    'Paket seans bakiyesi',
+    'resmî sertifika'
+  ]) {
+    assert.ok(ux.toLocaleLowerCase('tr-TR').includes(term.toLocaleLowerCase('tr-TR')), `UX specification is missing: ${term}`);
+  }
+});
