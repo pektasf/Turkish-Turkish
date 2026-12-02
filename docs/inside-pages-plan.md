@@ -4,7 +4,8 @@
 - Ürün, sosyal medya hesabı değil; kendi topluluğu, eğitim programları ve öğretmen kadrosu olan küçük bir online Türkçe okuludur.
 - Marka adı, logo, renkler, alan adı ve iletişim bilgileri yönetim ayarlarından değiştirilebilir olmalıdır. “Türkçe Akademi” yalnızca geçici ürün adıdır.
 - Üç ana çalışma alanı: öğrenci/üye, öğretmen, okul yöneticisi.
-- Ücretsiz topluluk üyeliği ile ücretli eğitim erişimi birbirinden ayrılır. Ücretsiz üyelik, topluluğa ve açık kaynaklara erişim sağlar; ücretli kayıt ilgili kurs, sınıf, öğretmen ve özel materyal erişimini açar.
+- Ürünün ana eğitim modeli kendi kendine öğrenmedir: öğrenci yapılandırılmış müfredatı, dersleri, alıştırmaları ve ölçme araçlarını kendi hızında kullanabilir. Öğretmen desteği temel öğrenme akışının zorunlu parçası değil, ihtiyaca göre ayrıca satın alınabilen/atanabilen bir hizmettir.
+- Ücretsiz topluluk üyeliği, ücretsiz öğrenme içerikleri ve ücretli kendi kendine öğrenme programları birbirinden ayrılır. Öğretmen desteği de ayrıca tanımlanmış bir hizmet/ek paket olabilir. Ücretli içerik erişimi otomatik olarak öğretmenle birebir destek hakkı vermez.
 - Topluluk iki katmanlıdır: okulun herkese açık üye topluluğu ve CEFR seviyelerine göre A1, A2, B1, B2, C1 grupları. Üyeler uygun oldukları seviyelere katılır.
 - Öğrenci ana ekranı topluluk akışını, yaklaşan etkinlikleri ve devam edilecek öğrenme görevini dengeli biçimde gösterir.
 - Demo verisi açıkça örnek olarak işaretlenir. Backend olmadan kayıt, yetkilendirme veya kalıcı veri işlemi taklit edilmez.
@@ -15,7 +16,7 @@
 
 ### A. Herkese açık okul sitesi
 1. Ana sayfa — okulun yaklaşımı, öğretim yöntemi, topluluk ve program tanıtımı.
-2. Programlar — A1–C1, birebir ders, grup dersi, konuşma kulübü ve özel programlar.
+2. Programlar — A1–C1 kendi kendine öğrenme programları ana ürün; isteğe bağlı öğretmen değerlendirmesi, grup destek oturumları, konuşma kulübü ve birebir ders ek hizmetler.
 3. Öğretmenler — tanıtım, uzmanlık, öğretim yaklaşımı.
 4. Ücretsiz kaynaklar — örnek ders, kelime listeleri, kısa videolar, mini alıştırmalar.
 5. Seviye belirleme — tanıtıcı/yerleştirme testi; sonuçlar kesin öğretmen değerlendirmesi olarak sunulmaz.
@@ -27,23 +28,24 @@
 2. Genel topluluk — tüm üyelerin katılabildiği tanışma, kültür, günlük pratik ve soru-cevap alanı.
 3. Seviye grupları — A1, A2, B1, B2, C1 için ayrı akışlar, görevler, tartışmalar ve etkinlikler.
 4. Paylaşımlar — metin, görsel, bağlantı ve ileride ses/video gönderileri; yorum, beğeni ve raporlama.
-5. Derslerim — yalnızca üye olunan/atanan programlar, ders takvimi ve ders materyalleri.
-6. Ders çalışma alanı — hedefler, kelime, dil bilgisi, dinleme, konuşma, okuma, yazma ve alıştırmalar.
-7. Kaynak kütüphanesi — seviyeye/konuya/beceriye göre filtrelenmiş PDF, ses, video ve çalışma sayfaları.
-8. Kelime defterim — kelime kartları, anlam, örnek cümle, ses ve tekrar durumu.
-9. Ödevlerim — bekleyen, gönderilen ve değerlendirilen çalışmalar; öğretmen geri bildirimi.
-10. Etkinlikler — konuşma kulübü, canlı ders, atölye ve okul buluşmaları.
-11. Gelişimim — CEFR seviyesi, dört beceri, sınavlar, devamlılık ve öğretmen değerlendirmesi.
-12. Profil ve ayarlar — profil, dil tercihi, gizlilik, bildirimler ve topluluk tercihleri.
+5. Öğrenme programlarım — satın alınan/atanan kendi kendine öğrenme programları, kişisel öğrenme planı, ders sırası ve materyaller.
+6. Öğretmen desteğim — satın alınmış veya ayrıca atanmış yazı/konuşma değerlendirmeleri, soru-cevap oturumları, grup klinikleri ve birebir görüşmeler.
+7. Ders çalışma alanı — hedefler, kelime, dil bilgisi, dinleme, konuşma, okuma, yazma ve kendi hızında tamamlanan alıştırmalar.
+8. Kaynak kütüphanesi — seviyeye/konuya/beceriye göre filtrelenmiş PDF, ses, video ve çalışma sayfaları.
+9. Kelime defterim — kelime kartları, anlam, örnek cümle, ses ve tekrar durumu.
+10. Ödevlerim — bekleyen, gönderilen ve değerlendirilen çalışmalar; öğretmen geri bildirimi.
+11. Etkinlikler — konuşma kulübü, canlı ders, atölye ve okul buluşmaları.
+12. Gelişimim — CEFR seviyesi, dört beceri, sınavlar, devamlılık ve öğretmen değerlendirmesi.
+13. Profil ve ayarlar — profil, dil tercihi, gizlilik, bildirimler ve topluluk tercihleri.
 
 ### C. Öğretmen alanı
-1. Genel bakış — bugünkü dersler, bekleyen ödevler, yeni topluluk soruları ve takip gerektiren öğrenciler.
-2. Öğrenciler — arama, seviye/program filtreleri ve öğrenci detayları.
+1. Genel bakış — değerlendirme bekleyen çalışmalar, planlı destek oturumları, öğrenci soruları ve takip gerektiren öğrenenler.
+2. Öğrenciler — öğretmen desteği satın almış/atanmış öğrenenler, arama, seviye/program filtreleri ve öğrenci detayları.
 3. Öğrenci detayı — seviye tespit özeti, beceri profili, devam, ödevler, öğretmen notları ve bireysel plan.
 4. Sınıflar ve gruplar — atanmış sınıflar, seviye grupları, katılımcılar ve sınıf duyuruları.
-5. Müfredat — CEFR A1–C1, seviye/ünite/ders hiyerarşisi ve ders planları.
-6. Ders içerikleri — hedef, kelime listesi, dil bilgisi, dört beceri etkinliği ve materyaller.
-7. Ödevler ve değerlendirme — teslim kuyruğu, rubrik, geri bildirim ve durum.
+5. Müfredat — CEFR A1–C1, kendi kendine öğrenmeye uygun seviye/ünite/ders hiyerarşisi ve öğrenme hedefleri.
+6. İçerik ve değerlendirme tasarımı — hedef, kelime listesi, dil bilgisi, dört beceri etkinliği, otomatik kontrol edilebilir alıştırmalar ve öğretmen değerlendirmesi gereken görevler.
+7. Öğretmen desteği operasyonu — satın alınmış değerlendirmeler, yazılı/sözlü geri bildirim, grup destek oturumları, birebir randevular ve hizmet kapasitesi.
 8. Topluluk moderasyonu — öğretmenin yetkili olduğu sınıf/seviye alanlarında soruları yanıtlama, içerik düzenleme ve raporları inceleme.
 9. Etkinlikler — konuşma kulübü ve canlı ders planlama.
 10. Raporlar — öğrenci gelişimi, katılım ve beceri bazlı ilerleme.
@@ -62,19 +64,21 @@
 
 ## 3. Üyelik ve erişim modeli
 - Ziyaretçi: herkese açık sayfalar ve açık kaynaklar.
-- Ücretsiz üye: profil, genel topluluk, uygun seviye toplulukları, ücretsiz etkinlikler ve açık kaynaklar.
-- Ücretli öğrenci: ücretsiz üye haklarına ek olarak satın aldığı/atanmış program, özel ders materyalleri, ödevler, değerlendirmeler ve öğretmen desteği.
+- Ücretsiz üye: profil, genel topluluk, uygun seviye toplulukları, ücretsiz etkinlikler, açık kaynaklar ve örnek öğrenme modülleri.
+- Ücretli kendi kendine öğrenen: satın aldığı/atanmış program, yapılandırılmış müfredat, ders içerikleri, alıştırmalar, otomatik değerlendirmeler, öğrenme takibi ve program materyalleri. Öğretmen desteği bu pakete dahil olmak zorunda değildir.
+- Öğretmen destek hizmeti alan öğrenen: kendi kendine öğrenme haklarına ek olarak yalnızca satın aldığı/atanmış hizmet kapsamındaki yazılı değerlendirme, konuşma geri bildirimi, grup oturumu veya birebir görüşmelere erişir.
 - Öğretmen: atanmış sınıflar/öğrenciler, ders ve materyal yönetimi, değerlendirme ve sınırlı moderasyon.
 - Yönetici: okulun tüm yapılandırma ve yönetim yetkileri.
 - Üyelik statüsü ile rol ayrı kavramlardır. Bir üyenin ücretsiz/ücretli olması, kendisine öğretmen veya yönetici yetkisi kazandırmaz.
-- Ücretli üyelik/ödeme entegrasyonu ilk sürümün dışında tutulur; ilk etapta yönetici tarafından manuel program erişimi verilebilir.
+- Program erişimi, öğretmen desteği ve topluluk üyeliği ayrı haklar/entitlements olarak modellenir. Ödeme entegrasyonu ilk sürümün dışında tutulur; ilk etapta yönetici manuel erişim ve hizmet ataması yapabilir.
 - Sunucu tarafı yetkilendirme ve veritabanı Row Level Security zorunludur. İstemci tarafındaki menü gizlemek güvenlik kontrolü sayılmaz.
 
 ## 4. Ana kullanıcı akışları
-- Ziyaretçi: okul sitesini keşfet → ücretsiz hesap oluştur → ilgi/öğrenme hedefi formu → seviye testi → genel topluluğa katıl.
-- Ücretsiz üye: günlük pratik → genel/seviye gruplarında etkileşim → açık kaynakları kullan → programları incele → ücretli programa başvur.
-- Ücretli öğrenci: program kaydı → öğretmen/sınıf ataması → kişisel plan → ders → pratik ve ödev → geri bildirim → gelişim takibi.
-- Öğretmen: sınıf/öğrenci listesi → beceri ihtiyacını incele → ders/ödev/etkinlik ata → değerlendir → geri bildirim ver.
+- Ziyaretçi: okul sitesini keşfet → ücretsiz hesap oluştur → öğrenme hedefi ve ana dil profili → seviye belirleme → ücretsiz öğrenme örneği ve topluluğa katılım.
+- Ücretsiz üye: kendi hızında açık dersleri dene → günlük pratik ve topluluk → ilerleme/eksiklerini gör → ücretli kendi kendine öğrenme programını incele.
+- Ücretli kendi kendine öğrenen: programı etkinleştir → seviye/ünite bazlı kişisel öğrenme planı → içerik ve pratikleri tamamla → otomatik ölçme ve gelişim takibi → ihtiyaç duyarsa öğretmen desteği satın al.
+- Öğretmen desteği alan öğrenen: destek türü ve kapsamını seç/satın al → çalışma veya randevu gönder → öğretmen değerlendirmesi/oturumu → geri bildirim ve sonraki adım.
+- Öğretmen: kendisine atanmış destek talepleri → değerlendirme/oturum → rubrik ve geri bildirim → tamamlandı durumu.
 - Yönetici: üyelik ve program kayıtları → öğretmen ve sınıf ataması → içerik/topluluk moderasyonu → marka ve erişim politikası.
 
 ## 5. Topluluk güvenliği ve kalite
@@ -100,7 +104,7 @@
 - Supabase anon/publishable key istemcide kullanılabilir; service_role anahtarı hiçbir zaman tarayıcıya veya GitHub Pages bundle'ına konmamalıdır.
 - Her kullanıcıya güvenli varsayılan rol atanır; rol/üyelik/program erişimi sunucu politikalarıyla doğrulanır.
 - Dosya depolama için özel bucket ve kullanıcı/program bazlı erişim politikaları gerekir.
-- Ödeme entegrasyonu, topluluk mesajlaşması ve video barındırma ihtiyaç doğrulandıktan sonra eklenir.
+- Ödeme entegrasyonu, topluluk mesajlaşması ve video barındırma ihtiyaç doğrulandıktan sonra eklenir. Öğrenme içeriği erişimi ile öğretmen hizmeti satın alımı ayrı ürün kalemleri olarak tasarlanır.
 
 ## 8. Güncellenmiş geliştirme yol haritası
 ### Faz 0 — Ürün ve tasarım temeli
@@ -122,17 +126,23 @@
 - Raporlama, moderasyon ve topluluk kuralları.
 - Kabul: ücretsiz üye güvenli biçimde topluluğa katılır ve seviye alanında etkileşir.
 
-### Faz 3 — Eğitim MVP
-- A1 programı, sınıflar, dersler, materyal kütüphanesi.
-- Ödev, teslim, öğretmen geri bildirimi ve gelişim görünümü.
-- Takvim ve konuşma kulübü etkinlikleri.
-- Kabul: öğretmen öğrenciye ders/ödev atayabilir; öğrenci teslim edip geri bildirim alabilir.
+### Faz 3 — Kendi kendine öğrenme MVP
+- A1 kendi kendine öğrenme programı: modüller, dersler, açıklamalar, örnekler ve dört beceri alıştırmaları.
+- Otomatik kontrol edilebilen alıştırmalar, seviye kontrol noktaları, öğrenme geçmişi ve kişisel ilerleme.
+- Öğrencinin kaldığı yerden devam etmesi, içerik tamamlama ve öğrenme hatırlatmaları.
+- Kabul: öğrenci öğretmen müdahalesi olmadan programa başlayabilir, modülleri tamamlayabilir, sonuçlarını görebilir ve ilerlemesini kaydedebilir.
 
-### Faz 4 — Ücretli program operasyonu
-- Program başvurusu, ücretli öğrenci statüsü, manuel erişim verme.
-- Birebir/grup programları, kontenjan, öğretmen atama ve kayıt takibi.
-- Ödeme sağlayıcısı ancak işleyiş ve talep doğrulandıktan sonra.
-- Kabul: ücretli program erişimi doğru öğrenciye açılır ve iptal/sona erme durumunda kapanır.
+### Faz 3B — Öğretmen desteği MVP
+- İlk ek hizmetler: yazılı çalışma değerlendirmesi, konuşma kaydı geri bildirimi, planlı grup soru-cevap/konuşma oturumu ve sınırlı birebir seans.
+- Hizmet kapsamı, teslim süresi, kontenjan, öğretmen kapasitesi ve tamamlanma durumu yönetimi.
+- Öğretmen kuyruğu, rubrik, geri bildirim ve öğrenci geçmişi.
+- Kabul: yalnızca ilgili hizmete hakkı olan öğrenci talep oluşturabilir; öğretmen atanmış işi tamamlar ve geri bildirim öğrenci hesabında saklanır.
+
+### Faz 4 — Ticari paketler ve erişim operasyonu
+- Ücretsiz topluluk, ücretli kendi kendine öğrenme programı ve isteğe bağlı öğretmen desteği paketleri.
+- Program erişimi ve öğretmen hizmeti için ayrı satın alma/atama, kontenjan, teslim süresi ve iptal kuralları.
+- Önce manuel ödeme/erişim operasyonu; ödeme sağlayıcısı işleyiş ve talep doğrulandıktan sonra.
+- Kabul: satın alınan ürün/hizmetin kapsamı açıkça görünür; program erişimi ile öğretmen desteği birbirine karışmaz; iptal/sona erme hakları doğru kapatılır.
 
 ### Faz 5 — Ölçekleme
 - B2–C1 kapsamını genişletme, gelişmiş raporlama, sesli pratik, sertifika.
@@ -152,3 +162,36 @@
 - Demo verisi açıkça etiketlenir.
 - Mobil kırılım, klavye odağı ve form etiketleri kontrol edilir.
 - Yetki ve veri izolasyonu backend testleriyle doğrulanmadan gerçek kullanıcı kabulüne açılmaz.
+
+
+## 11. Eğitim ve iş modeli kararı — kendi kendine öğrenme öncelikli
+
+### Ürün konumlandırması
+- Okulun temel ürünü, öğrencinin öğretmen olmadan da ilerleyebileceği yapılandırılmış Türkçe öğrenme deneyimidir.
+- Öğretmen desteği temel programı tamamlayan, ihtiyaca göre seçilen ayrı bir hizmettir; ürünün çalışması için her öğrenciye öğretmen atanması gerekmez.
+- Bu model, kendi hızında öğrenmek isteyen uluslararası öğrencileri kapsarken daha fazla rehberlik isteyenlere ücretli destek seçeneği sunar.
+
+### Ürün ve gelir katmanları
+1. **Ücretsiz üyelik:** genel topluluk, uygun seviye grupları, açık kaynaklar, örnek dersler ve başlangıç değerlendirmesi.
+2. **Ücretli kendi kendine öğrenme:** A1–C1 seviyelerinde yapılandırılmış programlar, ders anlatımları, etkileşimli alıştırmalar, kelime çalışmaları, dinleme/okuma içerikleri, yazma/konuşma görevleri, otomatik geri bildirim ve ilerleme takibi.
+3. **Öğretmen desteği — ayrı satın alınabilir:** yazılı ödev değerlendirmesi, konuşma kaydı değerlendirmesi, grup destek oturumları, konuşma kulübü ve birebir ders/randevu. Her hizmetin kapsamı, süresi, teslim zamanı ve kontenjanı önceden açıklanır.
+4. **İleride kurumsal paketler:** şirketler, üniversiteler veya kurumlar için çoklu öğrenci erişimi ve raporlama; ancak gerçek talep doğrulandıktan sonra.
+
+### Paketleme ve fiyatlandırma ilkeleri
+- Ücretsiz topluluk üyeliği, ücretli eğitim satın almaya zorlayan yapay bir deneme duvarına dönüştürülmemelidir.
+- Ücretli kendi kendine öğrenme programı, öğretmenle canlı ders olmadan da somut öğrenme çıktısı üretmelidir.
+- Öğretmen desteği paketleri açıkça sınırlandırılmalıdır: kaç değerlendirme, kaç dakika/oturum, hangi geri bildirim türü ve hangi teslim süresi.
+- Öğretmen kapasitesi ve hizmet maliyeti hesaplanmadan sınırsız öğretmen desteği vaat edilmemelidir.
+- Fiyatlar, pazar araştırması ve pilot kullanıcılarla doğrulanmadan belirlenmemelidir. Ülke bazlı fiyatlandırma, ödeme yöntemleri ve vergilendirme daha sonraki ticari doğrulama aşamasında ele alınır.
+- Ücretsiz/ücretli durum, kurs erişimi ve öğretmen hizmeti ayrı entitlement kayıtlarıyla yönetilir; tek bir “premium” bayrağına indirgenmez.
+
+### Öğrenme deneyimi gereksinimleri
+- Her modülün öğrenme hedefi, tahmini süresi, ön koşulu, içerik türü ve tamamlanma ölçütü bulunur.
+- Dört beceri (okuma, dinleme, yazma, konuşma) dengeli biçimde yer alır; otomatik değerlendirilemeyen beceriler için öz değerlendirme veya isteğe bağlı öğretmen geri bildirimi sunulur.
+- Otomatik puanlama yalnızca güvenilir biçimde kontrol edilebilen soru türlerinde kullanılır. Açık uçlu yazma/konuşma yanıtları otomatik olarak kesin/doğru kabul edilmez.
+- Öğrenci kendi hızında ilerler; tekrar, kaldığı yerden devam etme, kelime tekrarı ve ilerleme geçmişi temel özelliklerdir.
+
+### İlk ticari doğrulama
+- Önce tek bir başlangıç programı (A1) ve sınırlı sayıda öğretmen destek hizmetiyle pilot yapılır.
+- Pilot, öğrencilerin modülleri tamamlayıp tamamlamadığını, hangi noktada zorlandığını, öğretmen desteğine ne kadar talep olduğunu ve ücretli dönüşümü ölçer.
+- Yeni seviye, dil arayüzü, ülke topluluğu veya destek hizmeti; talep ve operasyon kapasitesi kanıtlandıkça eklenir.
