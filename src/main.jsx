@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import Workspace from './workspace.jsx';
 import { createRoot } from 'react-dom/client';
 import {
   ArrowRight, BookOpen, Check, ChevronDown, Globe2, Headphones,
@@ -33,8 +34,8 @@ function App() {
         <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label="Ana menü">
           <a href="#program" onClick={closeMenu}>Program</a>
           <a href="#yontem" onClick={closeMenu}>Öğrenme yöntemi</a>
-          <a href="#hakkinda" onClick={closeMenu}>Hakkımızda</a>
-          <a className="mobile-nav-cta" href="#kayit" onClick={closeMenu}>Yakında aramıza katıl <ArrowRight size={16} /></a>
+          <a href="#hakkinda" onClick={closeMenu}>Hakkımızda</a>\n          <a href="#platform" onClick={closeMenu}>Platformu keşfet</a>
+          <a className="mobile-nav-cta" href="#platform" onClick={closeMenu}>Platform ön izlemesi <ArrowRight size={16} /></a>
         </nav>
         <div className="header-actions">
           <a className="header-login" href="#kayit">Giriş yap</a>
@@ -52,7 +53,7 @@ function App() {
             <h1>Bir dil öğren.<br /><em>Yeni bir dünyaya</em><br />kapı aç.</h1>
             <p className="hero-description">Türkçeyi ezberleyerek değil, yaşayarak öğren. Kendi hedeflerine uygun bir yolculukla ilk kelimenden özgüvenli sohbetlere ilerle.</p>
             <div className="hero-buttons">
-              <a className="button button-accent" href="#kayit">Yolculuğa başla <ArrowRight size={17} /></a>
+              <a className="button button-accent" href="#platform">Platformu keşfet <ArrowRight size={17} /></a>
               <a className="button button-play" href="#yontem"><span><Play size={13} fill="currentColor" /></span> Nasıl öğrenirsin?</a>
             </div>
             <div className="hero-footnote"><Globe2 size={16} /> Nerede olursan ol, Türkçe seninle.</div>
