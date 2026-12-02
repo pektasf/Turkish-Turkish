@@ -239,3 +239,60 @@
 - Öğrencinin kendi kendine öğrenme programı, öğretmen hizmeti satın almadan da kullanılabilir. Tekil canlı ders ve çoklu seans paketleri ayrıca satın alınabilir; satın alma öncesinde süre, format, öğretmen, seans sayısı, rezervasyon, iptal ve iade koşulları açıklanır.
 - Ülke ve dil toplulukları talep ve moderasyon kapasitesi oluştuğunda açılır. Başlangıçta öğrencinin ülke/şehir, ana dil ve saat dilimi profilde tutulabilir; her ülke için boş grup açılmaz.
 - İlk sürümün ticari doğrulaması tek bir başlangıç pazarı ve A1 programı üzerinden yapılır. Yeni ülke, arayüz dili ve seviye; gerçek talep, içerik kalitesi ve operasyon kapasitesi doğrulandıkça eklenir.
+
+
+## 13. Çok disiplinli ürün ekibi ve sorumluluklar
+
+Bu ekip rolleri geliştirme sürecinde ayrı uzmanlık perspektifleri ve kontrol sorumlulukları olarak temsil edilir. Bunlar gerçek çalışan/işe alınmış kişiler olduğu anlamına gelmez; ihtiyaç halinde dış uzman incelemesi ayrıca organize edilir.
+
+1. **Tasarım mühendisi:** Tasarım sistemi, component mimarisi, tasarım tokenları, responsive davranış ve tasarımdan üretime tutarlılık.
+2. **Uzman UI/UX tasarımcısı:** Kullanıcı araştırması, bilgi mimarisi, kullanıcı akışları, erişilebilirlik, kullanılabilirlik testleri ve etkileşim tasarımı.
+3. **Yazılım mühendisi:** Sistem mimarisi, teknik kararlar, veri akışları, entegrasyonlar, güvenlik ve sürdürülebilirlik.
+4. **Front-end developer:** React arayüzleri, componentler, durum yönetimi, performans, responsive uygulama ve tarayıcı uyumluluğu.
+5. **Back-end developer:** Kimlik doğrulama, veri modeli, API/iş mantığı, yetkilendirme, RLS, rezervasyon ve satın alma kayıtları.
+6. **Test uzmanı / QA:** Test stratejisi, regresyon, uçtan uca senaryolar, mobil/erişilebilirlik kontrolleri, hata raporlama ve sürüm kabulü.
+7. **Akademisyen / Türkçe dil uzmanı:** Türkçe dil doğruluğu, CEFR hedeflerinin pedagojik yorumu, dilbilgisi, örnekler, ölçme-değerlendirme ve içerik kalite kontrolü. Akademik unvan veya dış onay iddiası ancak doğrulanırsa kullanılır.
+8. **Pazarlama ve strateji müdürü:** Pazar segmentasyonu, rakip analizi, değer önerisi, edinim kanalları, fiyatlandırma hipotezleri ve dönüşüm ölçümü.
+9. **Psikolog:** Öğrenen motivasyonu, bilişsel yük, geri bildirim dili, kapsayıcı ve güvenli topluluk deneyimi, zorbalık/rahatsız etme riskleri. Klinik hizmet veya psikolojik tanı sunulmaz.
+10. **Eğitim araştırma müdürü:** Öğrenme bilimi araştırması, müfredat etkililiği, öğrenci ihtiyaç analizi, pilot tasarımı, öğrenme çıktılarının ölçülmesi ve iyileştirme önerileri.
+
+### Ekip çalışma ve karar düzeni
+- Ürün sahibi kapsam, öncelik ve son kabul kararını verir.
+- Yazılım mühendisi mimari kararları ve teknik riskleri koordine eder.
+- UI/UX ve tasarım mühendisliği geliştirme öncesi akış ve tasarım ölçütlerini tanımlar.
+- Akademik uzman ve eğitim araştırma müdürü eğitim içeriği/ölçme kararlarını birlikte gözden geçirir.
+- Pazarlama-strateji rolü pazar ve gelir varsayımlarını kanıtla destekler; ürün kapsamını tek başına belirlemez.
+- Psikolog, öğrenci deneyimi ve topluluk güvenliği açısından danışman incelemesi yapar.
+- QA, her teslimatta bağımsız kabul kapısı uygular.
+
+## 14. Zorunlu kalite kapıları ve test disiplini
+
+Hiçbir sayfa veya mimari katman test planı olmadan geliştirmeye alınmaz. Her özellik için önce kabul kriterleri ve test senaryoları yazılır, sonra geliştirme yapılır.
+
+### Her değişiklikte zorunlu kontroller
+1. **Gereksinim kontrolü:** Kullanıcı amacı, kapsam dışı durumlar, rol/erişim kuralları ve kabul kriterleri yazılı.
+2. **Tasarım kontrolü:** Mobil/masaüstü akışları, boş/yükleniyor/hata durumları, klavye erişimi ve içerik hiyerarşisi gözden geçirilmiş.
+3. **Kod kontrolleri:** Lint varsa lint, otomatik testler, TypeScript/build (proje yapılandırmasına göre), bağımlılık ve konsol hataları.
+4. **Fonksiyonel test:** Ana kullanıcı akışı ve olumsuz senaryolar.
+5. **Regresyon testi:** Önceden çalışan sayfalar, navigasyon ve mevcut işlevler bozulmamış.
+6. **Responsive ve erişilebilirlik:** Dar mobil ekran, tablet, masaüstü, klavye odağı, etiketler, kontrast ve azaltılmış hareket.
+7. **Güvenlik testi:** Kimlik doğrulama, rol/üyelik ayrımı, kullanıcılar arası veri izolasyonu, doğrudan URL/API erişimi, RLS ve gizli anahtar sızıntısı.
+8. **Yayın sonrası doğrulama:** GitHub Actions sonucu başarılı, dağıtım tamamlanmış ve canlı sayfa temel duman testinden geçmiş.
+
+### Test türleri
+- Birim testleri: yardımcı fonksiyonlar, doğrulama ve iş kuralları.
+- Entegrasyon testleri: auth, veri erişimi, üyelik/erişim hakları, öğretmen rezervasyonu ve seans bakiyesi.
+- Uçtan uca testler: ziyaretçi → ücretsiz üye → program öğrencisi → öğretmen hizmeti satın alan öğrenci akışları.
+- İçerik/pedagoji testleri: dil doğruluğu, yönerge açıklığı, cevap anahtarı, seviye uygunluğu ve dört beceri dengesi.
+- Güvenlik ve gizlilik testleri: yetkisiz erişim, RLS, raporlama/moderasyon ve kişisel veri minimizasyonu.
+
+### Yayın engelleyici koşullar
+- Zorunlu CI testi veya production build başarısızsa yayın kabul edilmez.
+- Bilinen kritik/yüksek güvenlik açığı varsa ilgili özellik yayınlanmaz.
+- Gerçek backend işlevi olmayan demo, çalışan özellik olarak etiketlenmez.
+- Test edilmemiş satın alma, rezervasyon, bakiye düşümü veya erişim kontrolü gerçek ödeme/kullanıcı trafiğine açılmaz.
+- Başarısız veya bekleyen GitHub Actions çalışması başarılı olarak raporlanmaz.
+- Her PR/commit teslim notunda değişen dosyalar, yapılan testler, test sonucu, bilinen sınırlamalar ve sonraki adım yazılır.
+
+### Geliştirme döngüsü
+**Keşif → Gereksinim ve kabul kriterleri → UX akışı → Mimari/veri tasarımı → Test senaryoları → Uygulama → Otomatik ve manuel test → Kod inceleme → Yayın → Canlı doğrulama.**
