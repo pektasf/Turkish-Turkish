@@ -48,3 +48,17 @@ test('role-based workspace pages are wired into the public app', () => {
   assert.match(styles, /@media\(max-width:760px\)/);
   assert.match(styles, /:focus-visible/);
 });
+
+
+test('public positioning explains self-paced learning and optional teacher lessons', () => {
+  const app = readFileSync('src/main.jsx', 'utf8');
+  assert.match(app, /Kendi hızında öğren/);
+  assert.match(app, /ders paketi/i);
+  assert.match(app, /Global öğrenci topluluğu/);
+  assert.match(app, /Resmî sertifika veya diploma verilmez/);
+});
+
+test('public site does not imply active account registration in the prototype', () => {
+  const app = readFileSync('src/main.jsx', 'utf8');
+  assert.match(app, /hesap ve kayıt işlemleri henüz aktif değildir/);
+});
