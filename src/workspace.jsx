@@ -73,7 +73,7 @@ export default function Workspace({onBack}) {
   const changeRole=(next)=>{setRole(next);setPage('overview');setMobileOpen(false);setSelectedStudent(null);};
 
   const studentOverview=()=> <div className="wa-page-content">
-    <div className="wa-welcome"><div><span className="wa-eyebrow">2 ARALIK 2026 · SALI</span><h2>Merhaba, Amira <span>✳</span></h2><p>Bugün Türkçen için küçük bir adım daha atalım.</p></div><div className="wa-streak"><span>✦</span><div><strong>4 gün</strong><small>öğrenme serisi</small></div></div></div>
+    <div className="wa-welcome"><div><span className="wa-eyebrow">2 ARALIK 2026 · ÇARŞAMBA</span><h2>Merhaba, Amira <span>✳</span></h2><p>Bugün Türkçen için küçük bir adım daha atalım.</p></div><div className="wa-streak"><span>✦</span><div><strong>4 gün</strong><small>öğrenme serisi</small></div></div></div>
     <div className="wa-stat-grid">
       <StatCard label="Genel ilerleme" value="%72" detail="Bu seviyede" icon={Target}/>
       <StatCard label="Tamamlanan ders" value="18" detail="24 dersin içinden" icon={BookOpen}/>
