@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import './workspace.css';
 import { A1_CURRICULUM } from './curriculum.js';
+import { A1_UNIT_01_LESSONS } from './unit-one-lessons.js';
 
 const studentNav = [
   ['overview','Genel bakış',LayoutDashboard],
@@ -47,6 +48,27 @@ const assignments = [
   {title:'Geçmiş zaman alıştırması',course:'A2 · Ünite 1',due:'8 Aralık',status:'Geri bildirim hazır'},
 ];
 
+
+function UnitOneLesson({lesson,onBack,onComplete}) {
+  const [choice,setChoice]=useState('');
+  const [checked,setChecked]=useState(false);
+  const [draft,setDraft]=useState('');
+  const [showHint,setShowHint]=useState(false);
+  return <div className="wa-page-content wa-unit-lesson-page">
+    <button className="wa-back-link" onClick={onBack}><ArrowLeft size={15}/> A1 · Ünite 1'e dön</button>
+    <SectionTitle eyebrow={`A1 · ÜNİTE 1 · ${lesson.duration}`} title={lesson.title} description={lesson.objective} action={<Tag tone="green">Ders içeriği hazır</Tag>}/>
+    <div className="wa-unit-lesson-layout">
+      <main className="wa-unit-lesson-main">
+        {lesson.sections.map((section,index)=><section className="wa-panel wa-unit-content-card" key={section.title}><span className="wa-eyebrow">BÖLÜM {String(index+1).padStart(2,'0')}</span><h3>{section.title}</h3><p>{section.intro}</p><ul>{section.items.map(item=><li key={item}>{item}</li>)}</ul></section>)}
+        <section className="wa-panel wa-unit-content-card"><span className="wa-eyebrow">ANLAMA KONTROLÜ</span><h3>{lesson.check.question}</h3><div className="wa-unit-answers">{lesson.check.options.map(option=><label className={`wa-quiz-option ${choice===option?'selected':''}`} key={option}><input type="radio" name={lesson.id} checked={choice===option} onChange={()=>{setChoice(option);setChecked(false)}}/>{option}</label>)}</div><button className="wa-secondary" disabled={!choice} onClick={()=>setChecked(true)}>Yanıtı kontrol et</button>{checked&&<p className={`wa-quiz-result ${choice===lesson.check.answer?'correct':'incorrect'}`}>{choice===lesson.check.answer?'Doğru! ':'Henüz değil. '}{lesson.check.explanation}</p>}</section>
+        <section className="wa-panel wa-unit-content-card"><span className="wa-eyebrow">YAZMA VE ÜRETİM</span><h3>Kendi cümlelerini oluştur</h3><p>{lesson.writing}</p><textarea className="wa-writing-area" rows={5} value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Cevabını buraya yaz…"/><div className="wa-writing-meta"><span>{draft.trim()?draft.trim().split(/\\s+/).length:0} kelime</span><span>Taslak bu oturumda tutulur.</span></div><button className="wa-text-button" onClick={()=>setShowHint(!showHint)}>{showHint?'Örnek ipucunu gizle':'Yazma ipucunu göster'}</button>{showHint&&<p className="wa-learning-tip">Kısa ve doğru cümleler kur. Her cümlede tek bir bilgi vermeyi dene.</p>}</section>
+        <div className="wa-learning-footer"><button className="wa-secondary" onClick={onBack}>Üniteye dön</button><button className="wa-primary" onClick={()=>onComplete(lesson.title)}>Dersi tamamladım <ArrowRight size={15}/></button></div>
+      </main>
+      <aside className="wa-panel wa-unit-lesson-aside"><span className="wa-eyebrow">BU DERSTE</span><h3>Öğrenme hedefi</h3><p>{lesson.objective}</p><div className="wa-aside-divider"/><span className="wa-eyebrow">ÇALIŞMA ÖNERİSİ</span><p>Önce örnekleri oku, ardından ifadeleri sesli tekrar et. Son olarak anlama kontrolünü ve yazma görevini tamamla.</p><Tag tone="blue">Kendi hızında öğren</Tag></aside>
+    </div>
+  </div>;
+}
+
 function ProgressBar({value}) {
   return <div className="wa-progress" role="progressbar" aria-valuenow={value} aria-valuemin="0" aria-valuemax="100" aria-label={`Tamamlanma yüzde ${value}`}><span style={{width:`${value}%`}} /></div>;
 }
@@ -71,6 +93,7 @@ export default function Workspace({onBack}) {
   const [lessonDraft,setLessonDraft]=useState('');
   const [completedLessonStages,setCompletedLessonStages]=useState([]);
   const [expandedUnit,setExpandedUnit]=useState('03');
+  const [selectedUnitOneLesson,setSelectedUnitOneLesson]=useState(null);
   const [toast,setToast]=useState('');
   const nav=role==='student'?studentNav:role==='teacher'?teacherNav:adminNav;
   const roleLabel=role==='student'?'Öğrenci alanı':role==='teacher'?'Öğretmen alanı':'Yönetici alanı';
@@ -100,10 +123,12 @@ export default function Workspace({onBack}) {
     <div className="wa-curriculum-summary"><div><strong>6</strong><span>Ünite</span></div><div><strong>24</strong><span>Ders</span></div><div><strong>12</strong><span>Hafta</span></div><div><strong>4</strong><span>Dil becerisi</span></div></div>
     <div className="wa-unit-list">{A1_CURRICULUM.map((unit,index)=>{const pct=index<2?100:index===2?50:0;const completed=index<2?4:index===2?2:0;const expanded=expandedUnit===unit.number;return <article className={`wa-unit wa-curriculum-unit ${expanded?'expanded':''}`} key={unit.number}>
       <button className="wa-unit-main" aria-expanded={expanded} onClick={()=>setExpandedUnit(expanded?'':unit.number)}><span className="wa-unit-number">{unit.number}</span><span className="wa-unit-info"><span><strong>{unit.title}</strong><small>{unit.subtitle}</small></span><small>{completed}/4 ders tamamlandı</small><ProgressBar value={pct}/></span><Tag tone={pct===100?'green':pct>0?'amber':'neutral'}>{pct===100?'Tamamlandı':pct>0?'Devam ediyor':'Sırada'}</Tag><ChevronDown className="wa-unit-chevron" size={18}/></button>
-      {expanded&&<div className="wa-unit-expanded"><div className="wa-unit-lessons">{unit.lessons.map((name,lessonIndex)=>{const isDone=completed>lessonIndex;const isCurrent=unit.number==='03'&&lessonIndex===2;return <button key={name} className={`wa-unit-lesson ${isDone?'completed':''} ${isCurrent?'current':''}`} onClick={()=>{if(isCurrent){setPage('lesson');setLessonOpen(false);setActiveLessonStage(0);}else notify('Bu dersin ayrıntılı içeriği müfredatın sonraki geliştirme adımında hazırlanacak.')}}><span>{isDone?<CheckCircle2 size={16}/>:<Play size={14}/>}</span><span><strong>{name}</strong><small>{isCurrent?'İçerik hazır · Yaklaşık 70 dk':isDone?'Tamamlandı':'Ders içeriği hazırlanacak'}</small></span><ChevronRight size={16}/></button>})}</div>
+      {expanded&&<div className="wa-unit-expanded"><div className="wa-unit-lessons">{unit.lessons.map((name,lessonIndex)=>{const isDone=completed>lessonIndex;const isCurrent=unit.number==='03'&&lessonIndex===2;return <button key={name} className={`wa-unit-lesson ${isDone?'completed':''} ${isCurrent?'current':''}`} onClick={()=>{if(unit.number==='01'){setSelectedUnitOneLesson(A1_UNIT_01_LESSONS[lessonIndex]);setPage('unitOneLesson');setLessonOpen(false);}else if(isCurrent){setPage('lesson');setLessonOpen(false);setActiveLessonStage(0);}else notify('Bu dersin ayrıntılı içeriği müfredatın sonraki geliştirme adımında hazırlanacak.')}}><span>{isDone?<CheckCircle2 size={16}/>:<Play size={14}/>}</span><span><strong>{name}</strong><small>{isCurrent?'İçerik hazır · Yaklaşık 70 dk':isDone?'Tamamlandı':'Ders içeriği hazırlanacak'}</small></span><ChevronRight size={16}/></button>})}</div>
       <div className="wa-unit-outcomes"><div><b>Öğrenme kazanımları</b><ul>{unit.outcomes.map(x=><li key={x}>{x}</li>)}</ul></div><div><b>Kelime alanı</b><p>{unit.vocabulary}</p><b>Dil bilgisi</b><p>{unit.grammar}</p><b>Ünite görevi</b><p>{unit.task}</p><b>Ölçme</b><p>{unit.assessment}</p></div></div></div>}</article>})}</div>
     <p className="wa-demo-disclaimer">Ünite sırası ve kazanımlar müfredat taslağıdır. İlerleme göstergeleri örnek veridir; öğrenci hesabına bağlı kayıt henüz etkin değildir.</p>
   </div>;
+
+  const unitOneLessonPage=()=> selectedUnitOneLesson?<UnitOneLesson lesson={selectedUnitOneLesson} onBack={()=>{setPage('courses');setExpandedUnit('01')}} onComplete={(title)=>notify(`${title} tamamlandı (ilerleme kaydı bu prototipte geçicidir).`)}/>:lessonPage();
 
   const vocabularyPage=()=> <div className="wa-page-content"><SectionTitle eyebrow="KELİME HAZİNEN" title="Kelime defterim" description="Öğrendiğin kelimeleri tekrar et ve kendi kelime hazineni oluştur." action={<button className="wa-secondary" onClick={()=>notify('Kelime ekleme Supabase bağlantısından sonra açılacak.')}><Plus size={15}/> Kelime ekle</button>}/><div className="wa-vocab-summary"><div><strong>246</strong><span>Toplam kelime</span></div><div><strong>32</strong><span>Tekrar bekliyor</span></div><div><strong>18</strong><span>Bu hafta eklendi</span></div></div><div className="wa-vocab-grid">{[['Merhaba','Hello','Selamlaşma','A1'],['Güzel','Beautiful / Nice','Sıfatlar','A1'],['Öğrenmek','To learn','Fiiller','A1'],['Her zaman','Always','Zaman ifadeleri','A1'],['Arkadaş','Friend','İnsanlar','A1'],['Çalışmak','To work / study','Fiiller','A1']].map(([tr,en,cat,lv])=><article className="wa-vocab-card" key={tr}><div><Tag tone="green">{lv}</Tag><button className="wa-icon-button" aria-label={`${tr} kelimesini kaydet`} onClick={()=>notify(`${tr} kelimesi tekrar listene eklendi (demo).`)}><Check size={16}/></button></div><h3>{tr}</h3><p>{en}</p><small>{cat}</small><button className="wa-audio" onClick={()=>notify('Ses örneği içerik kütüphanesi bağlandığında çalınacak.')}><Volume2 size={15}/> Telaffuzu dinle</button></article>)}</div></div>;
 
@@ -157,7 +182,7 @@ export default function Workspace({onBack}) {
   };
 
   let content;
-  if(role==='student') content=page==='overview'?studentOverview():page==='courses'?lessonPage():page==='lesson'?lessonDetail():page==='vocabulary'?vocabularyPage():page==='assignments'?assignmentsPage():page==='community'?communityPage():page==='teacherSupport'?teacherSupportPage():page==='progress'?progressPage():profilePage();
+  if(role==='student') content=page==='overview'?studentOverview():page==='courses'?lessonPage():page==='lesson'?lessonDetail():page==='unitOneLesson'?unitOneLessonPage():page==='vocabulary'?vocabularyPage():page==='assignments'?assignmentsPage():page==='community'?communityPage():page==='teacherSupport'?teacherSupportPage():page==='progress'?progressPage():profilePage();
   if(role==='teacher') content=page==='overview'?teacherOverview():page==='students'?studentsPage():page==='curriculum'?curriculumPage():page==='assignments'?teacherAssignments():reportsPage();
   if(role==='admin') content=page==='overview'?adminOverview():page==='users'?usersPage():page==='teachers'?teachersPage():page==='curriculum'?curriculumPage():page==='access'?accessPage():settingsPage();
   if(role==='student'&&lessonOpen&&page==='courses') content=lessonPage();

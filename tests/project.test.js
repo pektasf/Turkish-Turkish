@@ -133,3 +133,15 @@ test('A1 curriculum defines a coherent six-unit, 24-lesson learning path', () =>
   assert.match(workspace, /CEFR A1 tanımlayıcılarıyla uyumlu/);
   assert.match(workspace, /örnek veridir/);
 });
+
+test('A1 Unit 1 contains four complete self-paced lessons with practice and assessment', () => {
+  const lessons = readFileSync('src/unit-one-lessons.js', 'utf8');
+  const workspace = readFileSync('src/workspace.jsx', 'utf8');
+  for (const term of ['Merhaba! Tanışalım', 'Benim adım…', 'Nerelisin? Nerede yaşıyorsun?', 'Kendimi tanıtıyorum', 'objective:', 'sections:', 'check:', 'writing:', 'Memnun oldum.', 'Nerede yaşıyorsun?', '5–6 cümlelik']) {
+    assert.ok(lessons.includes(term), `Unit 1 lesson content is missing: ${term}`);
+  }
+  assert.match(lessons, /id: 'a1-u1-l4'/);
+  assert.match(workspace, /A1_UNIT_01_LESSONS\[lessonIndex\]/);
+  assert.match(workspace, /page==='unitOneLesson'\?unitOneLessonPage\(\)/);
+  assert.match(workspace, /Ders içeriği hazır/);
+});
