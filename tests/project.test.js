@@ -129,7 +129,7 @@ test('A1 curriculum defines a coherent six-unit, 24-lesson learning path', () =>
   }
   assert.match(curriculum, /number: '06'/);
   assert.match(workspace, /A1_CURRICULUM\.map/);
-  assert.match(workspace, /6\}.*Ünite/s);
+  assert.match(workspace, /<strong>6<\/strong><span>Ünite/);
   assert.match(workspace, /CEFR A1 tanımlayıcılarıyla uyumlu/);
   assert.match(workspace, /örnek veridir/);
 });
