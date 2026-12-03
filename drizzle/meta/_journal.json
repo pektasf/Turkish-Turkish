@@ -8,6 +8,34 @@
       "when": 1788785580464,
       "tag": "0000_initial_users",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1796228151941,
+      "tag": "0001_striped_random",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1796230498695,
+      "tag": "0002_public_the_liberteens",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1796300764078,
+      "tag": "0003_public_iron_lad",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1796302534033,
+      "tag": "0004_smart_proteus",
+      "breakpoints": true
     }
   ]
 }

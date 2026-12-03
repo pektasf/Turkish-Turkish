@@ -1,0 +1,7 @@
+export const curriculum = [
+  { level: "A1", title: "İlk adımlar", description: "Kendini tanıt, temel ihtiyaçlarını anlat ve günlük hayatın ilk cümlelerini kur.", modules: ["Tanışma ve kişisel bilgiler", "Sayılar, saatler ve günlük rutin", "Aile, ev ve şehir", "Kafede, markette ve yolda Türkçe"], color: "mustard" },
+  { level: "A2", title: "Güvenli iletişim", description: "Geçmiş deneyimlerini, planlarını ve tercihlerini daha rahat anlat.", modules: ["Geçmiş zamanlarla hikâye anlatmak", "Planlar, davetler ve öneriler", "Sağlık, seyahat ve alışveriş", "Günlük konuşma kalıpları"], color: "terra" },
+  { level: "B1", title: "Akıcı sohbet", description: "Fikirlerini gerekçelendir, tanıdık konularda daha uzun konuşmalar yap.", modules: ["Neden-sonuç ve karşılaştırma", "Haberleri ve kısa podcastleri anlamak", "Duygular, ilişkiler ve deneyimler", "Film, müzik ve kültür üzerine konuşmak"], color: "navy" },
+  { level: "B2", title: "İnce anlamlar", description: "Karmaşık metinleri takip et, farklı tonları ve deyimleri yakala.", modules: ["Resmî ve gündelik dil farkları", "Tartışma ve ikna dili", "Deyimler, mecazlar ve nüans", "Akademik metin stratejileri"], color: "olive" },
+  { level: "C1", title: "Ustalık", description: "Akademik ve profesyonel bağlamlarda kendi sesini doğal biçimde kur.", modules: ["İleri yazma ve metin örgüsü", "Sunum, toplantı ve mülakat dili", "Edebî metinleri yorumlamak", "Alanına özel Türkçe projesi"], color: "plum" },
+];

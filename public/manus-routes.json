@@ -1,0 +1,15 @@
+{
+  "routes": [
+    { "path": "/", "title": "Türkçe Akademi" },
+    { "path": "/dersler", "title": "Dersler" },
+    { "path": "/seviye-testi", "title": "Seviye Testi" },
+    { "path": "/notlar", "title": "Ücretsiz Notlar" },
+    { "path": "/mufredat", "title": "Müfredat" },
+    { "path": "/ogrenci-paneli", "title": "Öğrenci Paneli" },
+    { "path": "/yonetim", "title": "Yönetim Paneli" },
+    { "path": "/ogrenme", "title": "Öğrenme Alanı" },
+    { "path": "/yazma", "title": "Yazma Atölyesi" },
+    { "path": "/konusma", "title": "Konuşma Pratiği" },
+    { "path": "/404", "title": "Sayfa Bulunamadı" }
+  ]
+}

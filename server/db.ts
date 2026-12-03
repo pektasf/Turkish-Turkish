@@ -1,7 +1,7 @@
-import { eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { InsertUser, users } from "../drizzle/schema";
+import { applications, InsertApplication, InsertLessonProgress, InsertTestAttempt, InsertUser, lessonProgress, testAttempts, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -133,4 +133,65 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function createApplication(application: InsertApplication) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database is not available");
+  }
+
+  const result = await db.insert(applications).values(application);
+  return { id: Number(result[0].insertId) };
+}
+
+export async function createTestAttempt(attempt: InsertTestAttempt) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database is not available");
+  }
+
+  const result = await db.insert(testAttempts).values(attempt);
+  return { id: Number(result[0].insertId) };
+}
+
+export async function listApplications() {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  return db.select().from(applications).orderBy(desc(applications.createdAt)).limit(100);
+}
+
+export async function listTestAttempts() {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  return db.select().from(testAttempts).orderBy(desc(testAttempts.createdAt)).limit(100);
+}
+
+export async function listTestAttemptsForUser(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  return db.select().from(testAttempts).where(eq(testAttempts.userId, userId)).orderBy(desc(testAttempts.createdAt)).limit(20);
+}
+
+export async function listLessonProgressForUser(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  return db.select().from(lessonProgress).where(eq(lessonProgress.userId, userId)).orderBy(desc(lessonProgress.completedAt));
+}
+
+export async function completeLessonForUser(progress: InsertLessonProgress) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const existing = await db.select({ id: lessonProgress.id }).from(lessonProgress).where(and(
+    eq(lessonProgress.userId, progress.userId),
+    eq(lessonProgress.lessonId, progress.lessonId),
+  )).limit(1);
+  if (existing[0]) return { id: existing[0].id, alreadyCompleted: true };
+  const result = await db.insert(lessonProgress).values(progress).onDuplicateKeyUpdate({
+    set: { completedAt: new Date() },
+  });
+  if (Number(result[0].insertId) > 0) return { id: Number(result[0].insertId), alreadyCompleted: false };
+  const inserted = await db.select({ id: lessonProgress.id }).from(lessonProgress).where(and(
+    eq(lessonProgress.userId, progress.userId),
+    eq(lessonProgress.lessonId, progress.lessonId),
+  )).limit(1);
+  return { id: inserted[0]?.id ?? 0, alreadyCompleted: true };
+}
