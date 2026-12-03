@@ -13,6 +13,28 @@ build/
 .env.development.local
 .env.test.local
 .env.production.local
+.env.*
+!.env.example
+
+# Credentials, tokens and private keys
+.npmrc
+.secrets/
+secrets/
+*.secret
+*.token
+credentials*.json
+service-account*.json
+id_rsa*
+id_ed25519*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.der
 
 # IDE and editor files
 .vscode/
