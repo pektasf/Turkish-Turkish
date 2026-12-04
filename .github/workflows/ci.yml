@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, "faz1/t2-platform"]
 
 concurrency:
   group: ci-${{ github.ref }}
