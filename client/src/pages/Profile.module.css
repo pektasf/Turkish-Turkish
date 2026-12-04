@@ -1,0 +1,30 @@
+.page {
+  min-height: 100vh;
+  padding: clamp(2rem, 7vw, 5rem) 1rem;
+  background: linear-gradient(145deg, #f5f4ef 0%, #f9f8f4 58%, #eaf0ee 100%);
+  color: #1d302c;
+}
+.card {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 2.75rem);
+  border: 1px solid #dce4df;
+  border-radius: 24px;
+  background: #fffefa;
+  box-shadow: 0 22px 70px #19372b12;
+}
+.heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.eyebrow { margin: 0 0 .55rem; color: #55766a; font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.heading h1, .card h1 { margin: 0; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.06; letter-spacing: -.045em; }
+.card > p:not(.eyebrow) { color: #586a64; line-height: 1.65; }
+.badge { flex: 0 0 auto; padding: .4rem .7rem; border-radius: 999px; background: #e8f1eb; color: #365f4d; font-size: .8rem; font-weight: 700; }
+.notice { margin: 1.5rem 0; padding: .9rem 1rem; border-left: 3px solid #4e8067; border-radius: 0 10px 10px 0; background: #eef5ef; color: #345545 !important; font-size: .92rem; }
+.card form { display: grid; gap: 1.1rem; }
+.card label { display: grid; gap: .45rem; color: #344940; font-size: .93rem; font-weight: 650; }
+.card input, .card select { width: 100%; min-width: 0; min-height: 48px; padding: .7rem .8rem; border: 1px solid #cbd7d0; border-radius: 10px; background: white; color: #20332d; font: inherit; }
+.card input:focus, .card select:focus { outline: 3px solid #91bba1; outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: .35rem; }
+.primary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: .55rem; padding: .7rem 1.1rem; border: 0; border-radius: 10px; background: #244f40; color: white; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.primary:hover { background: #183c30; }
+.saved { display: inline-flex; align-items: center; gap: .35rem; color: #32664b; font-size: .88rem; }
+@media (max-width: 420px) { .page { padding-inline: .75rem; } .card { border-radius: 17px; } .heading { flex-wrap: wrap; } .primary { width: 100%; } }

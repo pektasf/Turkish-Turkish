@@ -1,0 +1,24 @@
+.page { color: #26352e; }
+.hero { padding: 3.5rem 0 2rem; background: #f4f2e9; }
+.heroInner, .content { width: min(1080px, calc(100% - 2rem)); margin: 0 auto; }
+.hero h1 { margin: .6rem 0; font: 500 clamp(2.4rem, 7vw, 4.4rem)/1.05 Georgia, serif; }
+.hero h1 em, .note h2 em { color: #47745d; }
+.hero p:last-child { max-width: 42rem; line-height: 1.65; }
+.content { padding: 2rem 0 4rem; }
+.intro { margin: 0 0 1.25rem; color: #536259; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.note { min-width: 0; padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid #dedfd5; border-radius: 1rem; background: #fffefa; scroll-margin-top: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; color: #536259; font-size: .9rem; }
+.note h2 { margin: .8rem 0 .4rem; font: 500 clamp(1.45rem, 4vw, 2rem)/1.2 Georgia, serif; overflow-wrap: anywhere; }
+.note p, .note li { line-height: 1.65; }
+.summary { color: #536259; }
+.note h3 { margin: 1.25rem 0 .35rem; font-size: 1.08rem; }
+.examples { margin: .5rem 0; padding: .8rem 1rem; border-left: 3px solid #85a88f; background: #f3f6ef; overflow-wrap: anywhere; }
+.practice { margin-top: 1.25rem; padding: 1rem; border-radius: .75rem; background: #f4f2e9; }
+.practice legend { font-weight: 700; }
+.practice label { display: block; padding: .25rem 0; cursor: pointer; }
+.answer { margin-bottom: 0; font-weight: 600; }
+.sources { padding-left: 1.25rem; }
+.sources li { margin: .5rem 0; overflow-wrap: anywhere; }
+.sources a { color: #315f48; text-underline-offset: .15em; }
+@media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } .hero { padding-top: 2.2rem; } }
