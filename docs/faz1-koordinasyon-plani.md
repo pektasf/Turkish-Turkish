@@ -17,10 +17,10 @@ A1 sürümü donduruldu (`v0.1.0-a1`). Bu noktadan sonra doğru hamle, dondurulm
 
 | Ajan / hat | Durum | Sahiplik | Repo izi |
 |---|---|---|---|
-| Planlama ajanı (kurgu + plan v2) | **Tamamlandı** | `docs/kurgu-v2.md`, `docs/plan-v2.md`, `plan.md` ve `docs/implementation-roadmap.md` v2 bölümleri | Yerel `ad8cb34`; **push edilmedi** |
+| Planlama ajanı (kurgu + plan v2) | **Tamamlandı** | `docs/kurgu-v2.md`, `docs/plan-v2.md`, `plan.md` | W0 docs-only commit `a1b9626`; `main`'e pushlandı |
 | CSS hijyen hattı (P0-2) | **Tamamlandı, geçersizleşti** | `client/src/index.css` tekrar temizliği + `cssContract.test.ts` | Yerel `ad8cb34`; paralel ekibin `9744805`'i aynı işi farklı biçimde yaptı |
 | P0-1 shell ajanı | **Durduruldu (kill)** | `components/shell/*`, `SiteHeader`, `MobileMenu`, `SiteFooter`, `Modal.tsx`, `useActivePath.ts`, `App.tsx`, `siteNavigation.ts`, 8 sayfa | Yarım iş `git stash@{0}` + `/home/ubuntu/review/p0-1-shell-wip.patch`; **uygulanmadı** |
-| Paralel görev (GitHub/A1 hattı) | **Aktif** | A1 QA/freeze, CI, modal/CTA düzeltmeleri | `9744805`, `bbd2e4b`, `a7f56b9`, `de9e704` |
+| Paralel görev (GitHub/A1 hattı) | **W0 tamamlandı** | A1 QA/freeze, CI, modal/CTA düzeltmeleri ve doküman aktarımı | `9744805`, `bbd2e4b`, `a7f56b9`, `de9e704`, `a1b9626` |
 
 **Şu anda çalışan alt ajan yok.** Yeni bir dalga başlatılmadan önce aşağıdaki dosya sahipliği tablosu bağlayıcıdır.
 
@@ -35,7 +35,7 @@ A1 sürümü donduruldu (`v0.1.0-a1`). Bu noktadan sonra doğru hamle, dondurulm
 
 ### 2.2 Yarım kalan
 - **Ortak public shell (P0-1)**: `SiteHeader`, `MobileMenu`, `SiteFooter`, `Modal`, `useActivePath`, `APP_ROUTES` üretimi ve 7 sayfanın sarılması yarım kaldı. Kod `p0-1-shell-wip.patch` içinde; `de9e704` üzerine rebase edilmeden uygulanmayacak.
-- **Dokümanların repoya girmesi**: `kurgu-v2` ve `plan-v2` yalnız yerel `ad8cb34`'te. `main`'e taşınması için docs-only bir değişiklik gerekir.
+- **Dokümanların repoya girmesi**: `kurgu-v2`, `plan-v2`, bu koordinasyon planı ve `plan.md` W0 kapsamında `a1b9626` commit'iyle `main`'e taşındı; diff yalnızca bu dört dokümandan oluşuyor.
 
 ### 2.3 Çakışma kaydı
 | Konu | Benim hattım | Paralel hat | Karar |
@@ -81,7 +81,7 @@ A1 sürümü donduruldu (`v0.1.0-a1`). Bu noktadan sonra doğru hamle, dondurulm
 
 | Dalga | Paralel işler | Kapı |
 |---|---|---|
-| **W0 (şimdi)** | Docs-only: `kurgu-v2` + `plan-v2` `main`'e; shell patch'inin rebase edilebilirliğini doğrula | CI yeşil; kod değişmez |
+| **W0 (tamamlandı)** | Docs-only: `kurgu-v2`, `plan-v2`, koordinasyon planı ve `plan.md` `main`'e taşındı (`a1b9626`); shell patch uygulanmadı | Docs-only diff; kod değişmedi |
 | **W1** | T1-şablon (P1-1) ∥ T2-shell (chrome-only) ∥ T4-kapılar | G0 + G1 |
 | **W2** | Ünite 4–5 ∥ 6–7 ∥ 8–9 (üç ayrı dosya) ∥ T3-seviye testi | G0–G3 |
 | **W3** | Ünite 12 portfolyo + entegrasyon + `v0.2.0-a1` | G0–G5 |
@@ -126,8 +126,8 @@ A1 sürümü donduruldu (`v0.1.0-a1`). Bu noktadan sonra doğru hamle, dondurulm
 
 ## 6. `de9e704` sonrası önerilen sıra
 
-1. **Docs-only birleştirme (W0):** `kurgu-v2.md` ve `plan-v2.md` `main`'e alınır; kod dosyası değişmez. Benim `ad8cb34` commit'imden yalnız bu dört docs dosyası taşınır; CSS değişikliği taşınmaz.
-2. **Shell kararı (W1):** Ortak shell hâlâ gerekli. Ancak yalnız kabuk katmanı: `SiteHeader`, `MobileMenu`, `SiteFooter`, `Modal`, `APP_ROUTES`, sayfa sarmalama. `Home`/`LevelTest` içerik ve CTA'ları değişmez; dondurma istisnası raporlanır. `p0-1-shell-wip.patch` `de9e704` üzerine rebase edilip gözden geçirilmeden uygulanmaz.
+1. **Docs-only birleştirme (W0, tamamlandı):** `kurgu-v2.md`, `plan-v2.md`, koordinasyon planı ve `plan.md`, yalnız dokümanları içeren `a1b9626` commit'iyle `main`'e alındı. Eski `ad8cb34` topluca birleştirilmedi; CSS değişikliği taşınmadı.
+2. **Shell kararı (W1):** Ortak shell hâlâ gerekli. Ancak yalnız kabuk katmanı: `SiteHeader`, `MobileMenu`, `SiteFooter`, `Modal`, `APP_ROUTES`, sayfa sarmalama. `Home`/`LevelTest` içerik ve CTA'ları değişmez; dondurma istisnası raporlanır. `p0-1-shell-wip.patch` güncel `main` üzerine rebase edilip gözden geçirilmeden uygulanmaz.
 3. **İçerik şablonu (W1):** Ünite 4–9 için tek dosya şablonu + renderer + kalite testi; mevcut dondurulmuş derslere dokunulmaz.
 4. **Üniteler (W2):** 4–5, 6–7, 8–9 üç ayrı ajanda; her ünite kendi dosyasında; ortak `a1Curriculum.ts` yalnız entegrasyon ajanında.
 5. **Ölçme (W2):** Seviye testi sonucu `recommendedLevel` + rota önerisi sözleşmesi; madde incelemesi raporu.
