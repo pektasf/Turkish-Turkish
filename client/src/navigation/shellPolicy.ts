@@ -2,6 +2,13 @@ import { getRouteContract, memberNavigation, publicNavigation } from "./siteNavi
 
 export type ShellAudience = "public" | "member";
 
+export function getVisibleNavigation<T extends { authRequired?: boolean }>(
+  navigation: readonly T[],
+  isAuthenticated: boolean,
+): T[] {
+  return navigation.filter((item) => !item.authRequired || isAuthenticated);
+}
+
 export function getShellPolicy(pathname: string): {
   audience: ShellAudience;
   navigation: typeof publicNavigation;

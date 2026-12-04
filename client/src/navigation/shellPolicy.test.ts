@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getRouteContract } from "./siteNavigation";
-import { getShellPolicy } from "./shellPolicy";
+import { getShellPolicy, getVisibleNavigation } from "./shellPolicy";
 
 describe("route shell audience policy", () => {
   it("keeps the five public routes on public navigation with the sample CTA", () => {
@@ -24,5 +24,20 @@ describe("route shell audience policy", () => {
       expect(policy.navigation.some((route) => route.path === path), path).toBe(true);
       expect(policy.navigation.every((route) => route.audience === "member"), path).toBe(true);
     }
+  });
+
+  it("keeps the student panel auth-required and excludes it from anonymous member navigation", () => {
+    for (const path of ["/ogrenme", "/yazma", "/konusma"]) {
+      expect(getRouteContract(path)?.audience, path).toBe("member");
+      expect(getRouteContract(path)?.authRequired ?? false, path).toBe(false);
+    }
+
+    const panel = getRouteContract("/ogrenci-paneli");
+    expect(panel?.audience).toBe("member");
+    expect(panel?.authRequired).toBe(true);
+
+    const memberNavigation = getShellPolicy("/ogrenme").navigation;
+    expect(getVisibleNavigation(memberNavigation, false).some((route) => route.path === "/ogrenci-paneli")).toBe(false);
+    expect(getVisibleNavigation(memberNavigation, true).some((route) => route.path === "/ogrenci-paneli")).toBe(true);
   });
 });
