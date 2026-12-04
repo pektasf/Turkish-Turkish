@@ -9,7 +9,6 @@
     { "path": "/yonetim", "title": "Yönetim Paneli" },
     { "path": "/ogrenme", "title": "Öğrenme Alanı" },
     { "path": "/yazma", "title": "Yazma Atölyesi" },
-    { "path": "/konusma", "title": "Konuşma Pratiği" },
-    { "path": "/404", "title": "Sayfa Bulunamadı" }
+    { "path": "/konusma", "title": "Konuşma Pratiği" }
   ]
 }

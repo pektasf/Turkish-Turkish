@@ -6,6 +6,7 @@ import { trpc } from "@/lib/trpc";
 import { startLogin } from "@/const";
 import { LessonDialog } from "../features/learning/LessonDialog";
 import { getNextAvailableLesson } from "../features/learning/learningNavigation";
+import { parseLearningRoute, serializeLearningRoute } from "../features/learning/learningUrl";
 import { useAuth } from "../_core/hooks/useAuth";
 
 const typeIcon = { "Konuşma": MessageCircle, "Dil bilgisi": BookOpen, "Okuma": Lightbulb, "Dinleme": Headphones, "Ünite görevi": Sparkles };
@@ -144,8 +145,8 @@ export default function LearningLibrary() {
   const completeLesson = trpc.lessonProgress.complete.useMutation({ onSuccess: () => progress.refetch() });
   const [guestSampleCompleted, setGuestSampleCompleted] = useState(() => typeof window !== "undefined" && window.localStorage.getItem("turkce-akademi-a1-sample-complete") === "1");
   const allLessons = useMemo(() => [...lessons.filter((lesson) => lesson.id !== "a1-rutin"), ...a1UnitLessons], []);
-  const [level, setLevel] = useState<typeof lessonLevels[number]>(() => { const requestedLevel = new URLSearchParams(window.location.search).get("level"); return lessonLevels.includes(requestedLevel as typeof lessonLevels[number]) ? requestedLevel as typeof lessonLevels[number] : "Tümü"; });
-  const [unitId, setUnitId] = useState<string | null>(() => new URLSearchParams(window.location.search).get("unit"));
+  const [level, setLevel] = useState<typeof lessonLevels[number]>(() => parseLearningRoute(window.location.search, lessonLevels).level as typeof lessonLevels[number]);
+  const [unitId, setUnitId] = useState<string | null>(() => parseLearningRoute(window.location.search, lessonLevels).unit);
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const completedIds = useMemo(() => new Set((progress.data ?? []).map(item => item.lessonId)), [progress.data]);
   useEffect(() => {
@@ -165,10 +166,12 @@ export default function LearningLibrary() {
   const isLessonLocked = (lesson: Lesson) => { if (lesson.level !== "A1") return !isA1Complete; const unit = unitForLesson(lesson); return Boolean(unit && statusFor(unit) === "locked"); };
   const levelIsLocked = (item: typeof lessonLevels[number]) => item !== "Tümü" && item !== "A1" && !isA1Complete;
   const filtered = useMemo(() => { const source = level === "Tümü" ? allLessons : allLessons.filter(lesson => lesson.level === level); return unitId && activeUnit ? source.filter(lesson => lesson.id === unitId || activeUnit.lessonIds.includes(lesson.id)) : source; }, [allLessons, level, unitId, activeUnit]);
-  const buildLearningUrl = (params: URLSearchParams) => {
-    const query = params.toString();
-    return `/ogrenme${query ? `?${query}` : ""}`;
-  };
+  const buildLearningUrl = (params: URLSearchParams) => serializeLearningRoute({
+    level: params.get("level") ?? undefined,
+    unit: params.get("unit"),
+    lesson: params.get("lesson"),
+    sample: params.get("sample") === "1",
+  });
   const syncLearningUrl = () => {
     const params = new URLSearchParams(window.location.search);
     const requestedLevel = params.get("level");

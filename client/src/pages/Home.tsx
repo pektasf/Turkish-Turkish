@@ -19,6 +19,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { MOBILE_MENU_ID, mobileMenuButtonLabel, shouldCloseMobileMenuOnKeydown } from "../navigation/mobileMenu";
 
 const levels = [
   { label: "A1", title: "İlk adımlar", text: "Kendini tanıt, temel cümlelerle günlük hayatı keşfet.", tone: "mustard" },
@@ -169,6 +170,15 @@ export default function Home() {
   }, [applyOpen, testOpen]);
 
   useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (shouldCloseMobileMenuOnKeydown(event)) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+
+  useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>(".scroll-reveal");
     const observer = new IntersectionObserver((entries) => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); } }), { threshold: 0.12, rootMargin: "0px 0px -45px" });
     nodes.forEach(node => observer.observe(node));
@@ -181,8 +191,8 @@ export default function Home() {
       <div className="announcement"><span>Yeni dönem kayıtları açık</span><span className="announcement-dot" /> <span>A1 — C1 arası birebir dersler</span><a href="#apply" onClick={(event) => { event.preventDefault(); setApplyOpen(true); }}>Yerini ayırt <ArrowRight size={14} /></a></div>
       <header className="navbar container">
         <Brand />
-        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menüyü aç">{menuOpen ? <X /> : <Menu />}</button>
-        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
+        <button className="mobile-menu" onClick={() => setMenuOpen((open) => !open)} aria-label={mobileMenuButtonLabel(menuOpen)} aria-expanded={menuOpen} aria-controls={MOBILE_MENU_ID}>{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
+        <nav id={MOBILE_MENU_ID} className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Birincil navigasyon">
           <a href="/dersler" onClick={() => setMenuOpen(false)}>Dersler</a><a href="/ogrenme" onClick={() => setMenuOpen(false)}>Öğrenme alanı</a><a href="/mufredat" onClick={() => setMenuOpen(false)}>Müfredat</a><a href="/notlar" onClick={() => setMenuOpen(false)}>Ücretsiz notlar</a><a className="nav-login" href="/seviye-testi">Seviyeni ölç <ArrowRight size={15} /></a>
         </nav>
       </header>
