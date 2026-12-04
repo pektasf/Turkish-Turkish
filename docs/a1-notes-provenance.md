@@ -1,0 +1,12 @@
+# A1 öğrenme notları: kaynak ve içerik kökeni
+
+Bu belge, `client/src/data/a1LearningNotes.ts` içindeki dil ve pedagojik iddiaların dayanaklarını kaydeder. A1 düzeyi ve iletişim kapsamı için CEFR; Türkçe alfabe, biçimbilim ve yazım kuralları için TDK esas alınmıştır. Notlardaki cümleler özgün ve başlangıç düzeyinde sadeleştirilmiştir.
+
+| İddia / içerik kararı | Kaynak | A1 pedagojik kullanım |
+|---|---|---|
+| A1 öğreneni tanışma, selamlaşma ve temel kişisel bilgi alışverişinde basit ifadeleri kullanabilir. | [CEFR Bölüm 5: İletişimsel dil yeterlikleri](https://rm.coe.int/chapter-5-communicative-language-competences/1680a084c3); [CEFR Companion Volume (2018)](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2018/1680787989) | “Merhaba”, adını söyleme/sorma, “Memnun oldum” ve vedalaşma gibi tanıdık işlevlere indirgendi. CEFR Türkçe dilbilgisi kuralı kaynağı olarak kullanılmadı. |
+| Türk alfabesinde 29 harf vardır; I/İ, O/Ö gibi harf çiftleri ayrıdır. | [TDK: Ses, harf ve alfabe](https://tdk.gov.tr/icerik/yazim-kurallari/ses-harf-ve-alfabe/) | Harf sırası ve basit ayırt etme örnekleri verildi; başka dillerdeki harfler hakkında aşırı genelleme yapılmadı. |
+| Büyük ünlü uyumunda arka ünlülerden sonra arka, ön ünlülerden sonra ön ünlü gelir; uyumun istisnaları vardır. Çoğul eki son ünlüye göre `-lar/-ler` olur. | [TDK: Büyük ünlü uyumu](https://tdk.gov.tr/icerik/yazim-kurallari/buyuk-unlu-uyumu/); [DePaul University yüksek lisans tezi](https://via.library.depaul.edu/cgi/viewcontent.cgi?article=1128&context=csh_etd) | Kural “çoğu Türkçe kelimede / çoğu zaman” biçiminde sınırlandı. Örnekler TDK ile çapraz kontrol edilerek kitaplar, evler, çocuklar, gözler, arabalar, okullar, çiçekler, üzümler seçildi. DePaul tezi yalnız akademik arka plan olarak gösterildi; OCR kaynaklı örnekler A1 içeriğine taşınmadı. |
+| Soru eki `mı/mi/mu/mü` ayrı yazılır; biçimi önceki kelimenin son ünlüsüne uyar; kişi eki soru ekine bitişir. | [TDK: Soru eki mı/mi/mu/mü’nün yazılışı](https://tdk.gov.tr/icerik/yazim-kurallari/soru-eki-mi-mi-mu-munun-yazilisi/) | `Öğrenci misin?`, `Hazır mısın?`, `Türk müsün?`, `Yorgun musun?` örnekleri kullanıldı. A1 açıklaması ayrı yazımı ve ses uyumunu basit örneklerle gösterir. |
+
+Her içerik kartında bağlantı, dayandığı iddianın hemen yanında gösterilir. Akademik kaynağa dış bağlantı verilmesi ileri okuma seçeneğidir; temel anlatım akademik terimlere dayanmaz.

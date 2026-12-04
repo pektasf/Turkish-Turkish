@@ -395,3 +395,12 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
   .public-footer-inner { align-items:flex-start; flex-direction:column; gap:22px; }
   .public-footer-columns { gap:35px; }
 }
+
+
+/* Full-viewport presentation for the A1 lesson dialog. */
+.lesson-overlay { padding:0; place-items:stretch; overflow:hidden; }
+.a1-lesson-player { width:100%; max-width:none; height:100vh; height:100dvh; max-height:100vh; max-height:100dvh; overflow-x:hidden; overflow-y:auto; }
+.lesson-close { position:sticky; z-index:2; top:0; display:block; width:max-content; margin:0 0 -31px auto; padding:5px 8px; background:var(--paper); }
+@media (max-width:800px) {
+  .a1-lesson-player { height:100vh; height:100dvh; max-height:100vh; max-height:100dvh; }
+}

@@ -42,7 +42,7 @@ export function MobileMenu({ onNavigate, activePath, onLogin, isAuthenticated }:
     {open && <div className="public-menu-backdrop"><nav ref={panel} id={MENU_ID} className="public-mobile-panel" aria-label={policy.audience === "member" ? "Üye navigasyonu" : "Site navigasyonu"}>
       {getVisibleNavigation(policy.navigation, isAuthenticated).filter((item) => policy.audience === "member" || item.path !== "/").slice(0, 4).map((item) => <Link key={item.path} href={item.path} onClick={close}><span data-current={activePath === item.path ? "page" : undefined}>{item.label}</span></Link>)}
       {policy.audience === "public" && <button type="button" onClick={() => { close(); onLogin(); }}>Giriş yap</button>}
-      {policy.showSampleLessonCta && <Link className="button button-primary" href={SAMPLE_LESSON_ROUTE} onClick={close}>Örnek dersi dene <ArrowRight size={15} /></Link>}
+      {policy.showSampleLessonCta && <Link className="button button-primary" href={SAMPLE_LESSON_ROUTE} onClick={close}>Ücretsiz örnek ders <ArrowRight size={15} /></Link>}
     </nav></div>}
   </div>;
 }
@@ -59,7 +59,7 @@ export function SiteHeader({ variant = "default" }: { variant?: "default" | "nav
       <nav className="public-desktop-nav" aria-label={policy.audience === "member" ? "Üye navigasyonu" : "Site navigasyonu"}>
         {items.map((item) => <Link key={item.path} href={item.path} aria-current={activePath === item.path ? "page" : undefined}>{item.label}</Link>)}
         {policy.audience === "public" && (!auth.loading && auth.isAuthenticated ? <Link href="/ogrenci-paneli">Panelim</Link> : <button className="public-login" type="button" onClick={login}>Giriş yap</button>)}
-        {policy.showSampleLessonCta && <Link className="button button-primary public-level-cta" href={SAMPLE_LESSON_ROUTE}>Örnek dersi dene <ArrowRight size={15} /></Link>}
+        {policy.showSampleLessonCta && <Link className="button button-primary public-level-cta" href={SAMPLE_LESSON_ROUTE}>Ücretsiz örnek ders <ArrowRight size={15} /></Link>}
       </nav>
       <MobileMenu activePath={activePath} onNavigate={() => {}} onLogin={login} isAuthenticated={!auth.loading && auth.isAuthenticated} />
     </div>

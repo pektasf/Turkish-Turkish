@@ -1,12 +1,65 @@
-import { ArrowRight, BookOpen, Clock3, Headphones, Languages } from "lucide-react";
+import { ArrowRight, BookOpen, Clock3 } from "lucide-react";
+import { useState } from "react";
+import { a1LearningNotes } from "../data/a1LearningNotes";
+import styles from "./NotesA1.module.css";
 
-const notes = [
-  { tag: "Günlük Türkçe", time: "6 dk", title: "‘Elinize sağlık’ ne zaman söylenir?", excerpt: "Türkçenin en güzel tarafı: Bazen tek bir cümle, kocaman bir kültür taşır.", color: "green" },
-  { tag: "A2 seviyesi", time: "4 dk", title: "Gününü anlatmak için 12 kullanışlı fiil", excerpt: "Kalkmak, hazırlanmak, yetişmek… Bir günü Türkçe anlatmanın en pratik yolu.", color: "paper" },
-  { tag: "Kültür", time: "5 dk", title: "Bir fincan kahvenin kırk yıllık hatırı", excerpt: "Kahve siparişinden dostluğa: Bir fincanın etrafında oluşan kelimeler.", color: "yellow" },
-  { tag: "B1 seviyesi", time: "7 dk", title: "‘-miş’li geçmiş zamanın hikâyesi", excerpt: "Duyduğumuz, sonradan öğrendiğimiz ve tahmin ettiğimiz şeyleri nasıl anlatırız?", color: "blue" },
-  { tag: "Dinleme", time: "8 dk", title: "İstanbul vapurunda 10 kelime", excerpt: "Şehir seslerini dinlerken yön tariflerini ve günlük ifadeleri yakala.", color: "terra" },
-  { tag: "Kelime", time: "3 dk", title: "Duyguları anlatan 15 güzel Türkçe kelime", excerpt: "Özlemekten ferahlamaya, hislerini daha doğru cümlelerle söyle.", color: "plum" },
-];
+type Practice = (typeof a1LearningNotes)[number]["practice"];
 
-export default function Notes() { return <div className="subpage"><header className="subpage-header notes-page-header"><div className="container inner-hero"><p className="eyebrow"><span className="eyebrow-line" /> Öğrenme notları</p><h1>Bugün biraz<br /><em>Türkçe okuyalım.</em></h1><p>Her biri kısa, işe yarar ve kültürden izler taşıyan notlarla dersini günlük hayatına taşı.</p></div></header><main><section className="container notes-feature"><div className="feature-label"><BookOpen size={19} /><span>Bu haftanın seçkisi</span></div><div><p className="eyebrow">Günlük Türkçe · 6 dk okuma</p><h2>Bir cümleyle<br /><em>çok şey söylemek.</em></h2><p>“Elinize sağlık” sadece yemek yapan kişiye söylenen bir iltifat değildir. Emek, özen ve teşekkür duygusunu aynı anda taşıyan bu ifade, Türkçenin bağlamla zenginleşen cümlelerinden biridir.</p><a className="button button-dark" href="#notlar">Notu oku <ArrowRight size={16} /></a></div><div className="feature-word">sağlık<span>emek + teşekkür</span></div></section><section className="container notes-page-grid" id="notlar">{notes.map(note => <article className={`long-note note-${note.color}`} key={note.title}><div className="note-meta"><span>{note.tag}</span><span><Clock3 size={13} /> {note.time}</span></div><div className="note-symbol">{note.color === "terra" ? <Headphones size={22} /> : note.color === "green" ? <Languages size={22} /> : <BookOpen size={22} />}</div><h2>{note.title}</h2><p>{note.excerpt}</p><a href="#notlar">Okumaya başla <ArrowRight size={15} /></a></article>)}</section><section className="container newsletter"><div><p className="eyebrow">Haftalık kelime mektubu</p><h2>Her hafta posta kutunda<br /><em>bir parça Türkçe.</em></h2></div><form onSubmit={(event) => event.preventDefault()}><input type="email" required placeholder="E-posta adresin" aria-label="E-posta adresin" /><button className="button button-primary" type="submit">Katıl <ArrowRight size={16} /></button><small>Spam yok. Yalnızca yeni notlar ve güzel kelimeler.</small></form></section></main></div>; }
+function NotePractice({ noteId, practice }: { noteId: string; practice: Practice }) {
+  const [selected, setSelected] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const groupName = `practice-${noteId}`;
+
+  return (
+    <form className={styles.practice} onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
+      <fieldset>
+        <legend>Mini pratik: {practice.prompt}</legend>
+        {practice.options.map((option, index) => {
+          const optionId = `${groupName}-option-${index}`;
+          return <label key={option} htmlFor={optionId}><input id={optionId} type="radio" name={groupName} value={option} required checked={selected === option} onChange={() => { setSelected(option); setSubmitted(false); }} /> {option}</label>;
+        })}
+      </fieldset>
+      <button className="button button-primary" type="submit">Kontrol et</button>
+      {submitted && <div role="status" aria-live="polite">
+        <p>{selected === practice.answer ? "Doğru!" : "Yanlış."}</p>
+        <p className={styles.answer}>Cevap: {practice.answer}</p>
+        <p>{practice.feedback}</p>
+      </div>}
+    </form>
+  );
+}
+
+export default function Notes() {
+  return (
+    <div className={`subpage ${styles.page}`}>
+      <header className={`subpage-header notes-page-header ${styles.hero}`}>
+        <div className={`container inner-hero ${styles.heroInner}`}>
+          <p className="eyebrow"><span className="eyebrow-line" /> Öğrenme notları · A1</p>
+          <h1>Bugün biraz<br /><em>Türkçe okuyalım.</em></h1>
+          <p>Kısa açıklamalar, örnekler ve küçük alıştırmalarla Türkçe öğrenin. Her notta cevabı ve kullanılan kaynakları bulabilirsiniz.</p>
+        </div>
+      </header>
+      <main className={styles.content}>
+        <p className={styles.intro}>A1 başlangıç notları <span aria-hidden="true">·</span> İstediğiniz konuyu seçip okuyun.</p>
+        <section className={styles.grid} aria-label="A1 Türkçe öğrenme notları">
+          {a1LearningNotes.map((note) => (
+            <article className={styles.note} id={note.id} key={note.id}>
+              <div className={styles.meta}><span>{note.level} seviyesi</span><span><Clock3 size={14} aria-hidden="true" /> {note.minutes} dk okuma</span></div>
+              <h2><BookOpen size={21} aria-hidden="true" /> {note.title}</h2>
+              <p className={styles.summary}>{note.summary}</p>
+              {note.sections.map((section) => <section key={section.heading}>
+                <h3>{section.heading}</h3>
+                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {section.examples && <ul className={styles.examples}>{section.examples.map((example) => <li key={example}>{example}</li>)}</ul>}
+              </section>)}
+              <NotePractice noteId={note.id} practice={note.practice} />
+              <h3>Kaynaklar</h3>
+              <ul className={styles.sources}>{note.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a> — {source.supports}</li>)}</ul>
+            </article>
+          ))}
+        </section>
+      </main>
+      <section className="container newsletter"><div><p className="eyebrow">Haftalık kelime mektubu</p><h2>Her hafta posta kutunda<br /><em>bir parça Türkçe.</em></h2></div><form onSubmit={(event) => event.preventDefault()}><input type="email" required placeholder="E-posta adresin" aria-label="E-posta adresin" /><button className="button button-primary" type="submit">Katıl <ArrowRight size={16} /></button><small>Spam yok. Yalnızca yeni notlar ve güzel kelimeler.</small></form></section>
+    </div>
+  );
+}
