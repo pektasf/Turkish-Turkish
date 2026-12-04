@@ -1,8 +1,8 @@
 # Plan v2 — Uygulama dilimleri, kabul kriterleri ve sıra
 
-**Durum:** Taslak · onay bekliyor
+**Durum:** Onaylı uygulama planı · W1 uzlaştırması: P1-1 entegrasyon kodu P0-4 ve dondurma kararı sonrasına bağlı
 **Kurgu referansı:** [kurgu-v2](./kurgu-v2.md) (bu planın "ne" sorusunun cevabı)
-**Zemin:** Faz 0 commit'i `0f399b5`; `pnpm check` (0), `pnpm test` (7 dosya / 24 test), `pnpm build` (0), `pnpm smoke:routes` (11 rota 200).
+**Zemin (W1 doğrulaması):** Güncel ana dal `ac8faca` (W0 docs-only teslim `a1b9626` dahil), A1 dondurma etiketi `v0.1.0-a1`. `App.tsx` içinde 11 açık rota (10 manifest rotası + `/404`) ve bilinmeyen-yol fallback’i vardır; `public/manus-routes.json` uygulama rotalarının dinamik kaynağıdır. Mevcut `route-smoke.mjs` yalnız HTTP durum kodu/içerik türünü denetler, DOM işareti doğrulamaz. Playwright/axe bu depoda kurulu veya onaylı değildir; test sayısı sabit baseline olarak ileri sürülmez. Bu bölüm anlık W1 envanteridir, tarihsel önceki gözlemler §1.1’de işaretlenir.
 **Kural:** Her dilim tek başına anlaşılır olmalı; uygulayan ajan başka bağlama ihtiyaç duymamalı. Dilim kartındaki dosya listesi, kabul kriterleri ve testler yeterlidir.
 
 ---
@@ -21,14 +21,14 @@ Sıra keyfî değil: önce kullanıcıya verilen yanlış sinyali (kırık örne
 
 ## 1. Baseline ve kapsam dışı
 
-**Doğrulanmış mevcut durum**
+**Doğrulanmış mevcut durum (W1, 2026-12-04)**
 
-- 11 route + fallback (`client/src/App.tsx`); `/profil`, `/topluluk` route edilmiyor ama `siteNavigation.ts`'de kayıtlı.
-- `/ogrenme` 20 kart, 12 ünite, 3 farklı ilerleme paydası; hero CTA'sı `a1-1` (var olmayan ders kimliği) hedefliyor.
-- Public sayfalar 7 farklı header, 2 farklı footer taşıyor; mobil menü yalnız `/`'de.
-- `index.css` 231–241 ve 552–562 bayt bayt aynı.
-- 404 İngilizce ve `/404`'e yönlendiriyor; bilinmeyen yollar HTTP 200 döndüğü için smoke yanlış pozitif veriyor.
-- Ünite 5 ve 6 okuma soruları metinle uyumsuz; ünite 6 ve 8 senaryo tekrarı.
+- `client/src/App.tsx` 11 açık rota tanımlar (`/404` dahil) ve son fallback’i `NotFound`'a verir. `public/manus-routes.json` içinde 10 kullanıcı rotası yer alır; `/404` manifestte değildir. Manifest, route envanterinin dinamik girdisidir; kabul kriterlerinde sayı sabitlenmez.
+- `/ogrenme` içindeki `A1StarterLesson` ve `A1UnitTaskLesson` şu an `LearningLibrary.tsx` içinde yerel renderer'lardır. A1 içeriğinin merkezi `a1Curriculum.ts` ve paralel materyal/check/criteria map'leridir; `client/src/data/a1/units` yapısı mevcut değildir.
+- A1 `v0.1.0-a1` etiketiyle dondurulmuştur. P0-4'ün öngördüğü `a1Curriculum.ts` ve `LearningLibrary.tsx` değişiklikleri dondurma kapsamına/aktif sahipliğe dokunur; istisna veya yeni etiket kararı olmaksızın uygulanamaz.
+- W0 planı ve koordinasyon belgelerini `a1b9626` ile yalnız doküman olarak teslim etti; güncel `main` ucu `ac8faca` plan durum temizliğidir.
+- Önceki taslaktaki “kırık hero CTA”, “yinelenen CSS” ve belirli test sayısı ifadeleri güncel baseline sayılmamalıdır: bunlar ilgili eski gözlemlerin tarihsel kaydıdır, W1’de tekrar doğrulanmış bug iddiası değildir. CTA/CSS düzeltmeleri `9744805` ile kaydedilmiştir.
+- **Tarihsel gözlemler:** aşağıdaki önceki taslak, `a1-1` CTA, yinelenen CSS seçicileri ve 7 dosya/24 test sayılarını o tarihteki inceleme notları olarak kaydetmişti. Bunlar bu planda mevcut durum/iş kalemi olarak kullanılmaz; tekrar keşfedilirse yeni kanıtla issue açılır.
 
 **Kapsam dışı (bu planda kodlanmaz)**
 
@@ -57,11 +57,11 @@ Playwright onaylanmazsa P0-1/P0-4/P0-5'teki DOM kriterleri "manuel kanıt (ekran
 | **P0-3** | "Üye olmadan dene" akışını onar; gerçek giriş kapıları | `Home.tsx`, `LearningLibrary.tsx`, `LevelTest.tsx`, `StudentDashboard.tsx`, `PublicShell` | M (1–1,5 gün) | P0-1 |
 | **P0-4** | 12 durak çerçevesi, derinlik etiketleri, tek ilerleme paydası | `LearningLibrary.tsx`, `a1Curriculum.ts`, `learningNavigation.ts`, `StudentDashboard.tsx`, `Curriculum.tsx`, `index.css` | M (2 gün) | P0-1, P0-3 |
 | **P0-5** | Türkçe 404, route matrisi, DOM doğrulayan smoke | `App.tsx`, `NotFound.tsx`, `siteNavigation.ts`, `public/manus-routes.json`, `scripts/route-smoke.mjs`, `scripts/link-audit.mjs` (yeni) | M (1,5 gün) | — |
-| **P1-1** | İçerik şablonu + kalite kapısı (hiza testleri, renderer genelleştirme) | `client/src/data/a1/*` (yeni), `features/learning/A1UnitTaskLesson.tsx` (yeni), `a1Quality.test.ts` | M (1,5 gün) | P0-4 |
-| **P1-2** | Ünite 4–5 tam ders | `client/src/data/a1/unit-04.ts`, `unit-05.ts` (yeni), testler | L (3–4 gün) | P1-1 |
-| **P1-3** | Ünite 6–7 tam ders | `unit-06.ts`, `unit-07.ts` (yeni), testler | L (3–4 gün) | P1-1 |
-| **P1-4** | Ünite 8–9 tam ders (8'in senaryosu yenilenir) | `unit-08.ts`, `unit-09.ts` (yeni), testler | L (3–4 gün) | P1-1 |
-| **P1-5** | Ünite 12 portfolyo görevi | `unit-12.ts` (yeni), `a1Curriculum.ts`, testler | M (1,5–2 gün) | P1-2…P1-4 |
+| **P1-1** | İzole şema/fixture/test-contract tasarımı; entegrasyon ayrı kapıya bağlı | Tasarım: docs ve gerekiyorsa ayrık test fixture’ı; entegrasyon dosyaları ancak karar sonrası | M (1,5 gün, entegrasyon dahil olduğunda) | P0-4 + dondurma/yeni etiket kararı |
+| **P1-2** | Ünite 4–5 tam ders | `client/src/data/a1/units/unit-04.ts`, `client/src/data/a1/units/unit-05.ts` (yeni), testler | L (3–4 gün) | P1-1 |
+| **P1-3** | Ünite 6–7 tam ders | `client/src/data/a1/units/unit-06.ts`, `client/src/data/a1/units/unit-07.ts` (yeni), testler | L (3–4 gün) | P1-1 |
+| **P1-4** | Ünite 8–9 tam ders (8'in senaryosu yenilenir) | `client/src/data/a1/units/unit-08.ts`, `client/src/data/a1/units/unit-09.ts` (yeni), testler | L (3–4 gün) | P1-1 |
+| **P1-5** | Ünite 12 portfolyo görevi | `client/src/data/a1/units/unit-12.ts` (yeni), `a1Curriculum.ts`, testler | M (1,5–2 gün) | P1-2…P1-4 |
 | **P1-6** | Seviye testi → rota önerisi sözleşmesi | `LevelTest.tsx`, `StudentDashboard.tsx`, `testBanks.ts`, `PublicShell` | M (1,5 gün) | P0-3, P0-4 |
 | **P2-1** | Üye shell, minimal profil, guest merge | `App.tsx`, `drizzle/schema.ts`, `server/routers.ts`, `Profile.tsx` (yeni), `PublicShell` | L (3–5 gün) | P1-6 |
 | **P2-2** | Beceri kanıtı kalıcılığı (rubrik, deneme, tekrar tarihi) | `schema.ts`, `routers.ts`, `learningCatalog.ts`, `A1UnitTaskLesson.tsx`, `StudentDashboard.tsx` | L (4–6 gün) | P2-1 |
@@ -100,7 +100,7 @@ Her kart: amaç, kapsam, adımlar, kabul kriterleri (ölçülebilir), testler, r
 - [ ] Sekiz public route'un her birinde tam olarak bir `header[data-shell="public"]` ve bir `footer[data-shell="public"]` render edilir.
 - [ ] Navigasyon hedef kümesi tüm public route'larda aynıdır ve `siteNavigation.publicNavigation` ile birebir eşleşir (test).
 - [ ] Nav'daki her `path`, `APP_ROUTES` içinde vardır; olmayan path nav'a giremez (test).
-- [ ] Her sayfada tam olarak bir bağlantıda `aria-current="page"` vardır; elle `className="active"` kalmaz (`grep` testi).
+- [ ] Test edilen her manifest route’unda tam olarak bir bağlantıda `aria-current="page"` vardır; elle `className="active"` kalmaz (`grep` testi).
 - [ ] 390 px ve 320 px'te `document.documentElement.scrollWidth <= innerWidth + 1` (Playwright veya manuel kanıt).
 - [ ] Mobil menü: Tab döngüsü menü içinde kalır, Escape kapatır ve odağı tetikleyiciye döndürür, route değişimi kapatır.
 - [ ] Modallar: Escape kapatır, arka plan `inert`, odak tetikleyiciye döner, erişilebilir adı vardır.
@@ -110,7 +110,7 @@ Her kart: amaç, kapsam, adımlar, kabul kriterleri (ölçülebilir), testler, r
 **Testler**
 
 - `siteNavigation.test.ts` (yeni): public nav ⊆ APP_ROUTES; planned kayıtlar nav dışı; sıra sabit.
-- `PublicShell` render testi (Playwright): 8 route × 2 viewport; nav kümesi, aria-current, taşma.
+- `PublicShell` render testi (Playwright): manifestten dinamik route listesi × 2 viewport; nav kümesi, aria-current, taşma.
 - `MobileMenu` (Playwright): klavye senaryosu (Tab×6, Escape, focus return).
 - `Modal` (Playwright): Escape, Tab döngüsü, focus-return.
 - Manuel: ekran okuyucu ile header/footer turu.
@@ -230,49 +230,46 @@ Her kart: amaç, kapsam, adımlar, kabul kriterleri (ölçülebilir), testler, r
 **Kabul kriterleri**
 
 - [ ] Bilinmeyen yol Türkçe 404 gösterir; sayfada İngilizce metin yok; URL değişmez.
-- [ ] Smoke: `/404` dışındaki bilinen 10 route `data-not-found` içermez; `/bilinmeyen` içerir; `/404` kendi işaretini taşır.
+- [ ] Smoke/DOM: manifestteki her route beklenen `data-route` marker’ını taşır; `/404` ve bilinmeyen yol marker davranışı App/T2 sözleşmesine göre ayrıca doğrulanır.
 - [ ] `link-audit`: 0 bilinmeyen iç bağlantı, 0 ölü anchor.
 - [ ] `manus-routes.json` ile `APP_ROUTES` birebir aynı (test).
 - [ ] `/profil` ve `/topluluk` kararı uygulanmış; nav'da yok; doğrudan erişimde "Yakında" veya 404 (tutarlı).
 
 **Testler:** `routeContract.test.ts` (APP_ROUTES ↔ manifest), smoke (DOM), link-audit (CI'da `pnpm smoke:links`), manuel 404 turu.
 
-**Risk:** SPA fallback nedeniyle HTTP durumu 200 kalır; gerçek 404 statüsü sunucu değişikliği gerektirir. **Azaltma:** DOM işareti + `noindex` meta; HTTP 404 P2'de sunucu tarafında ele alınır.
+**Güncel sözleşme:** mevcut route-smoke yalnız HTTP durum/içerik türünü denetler. T4 DOM testleri `data-route` işaret sözleşmesini tüketir; uygulama marker’ı T2 sahipliğindedir. Bilinmeyen yolun gerçek davranışı/404 bileşeni App/T2 sahipliğidir. SPA fallback’in HTTP 200 sonucu DOM `data-not-found` doğrulamasıyla karıştırılmaz.
 
 **Efor:** M (1,5 gün).
 
 ---
 
-### P1-1 — İçerik şablonu ve kalite kapısı
+### P1-1 — İçerik şablonu ve kalite kapısı (W1 tasarım / sonraki entegrasyon)
 
-**Amaç:** Ünite 4–9 ve 12'yi aynı standarda göre yazmadan önce şablonu ve otomatik denetimi kur; mevcut hataları (ünite 5–6) yakalayan testi yaz.
+**Amaç:** Ünite 4–9 ve 12 için veri şemasını, fixture biçimini ve kalite-test sözleşmesini tasarla. W1’de yalnız izole tasarım yapılır; üretim renderer’ı veya dondurulmuş A1 dosyaları değiştirilmez.
 
 **Kapsam**
 
-- Yeni: `client/src/data/a1/types.ts` (unit content tipi: `checks[]`, `listening`, `reading`, `writingRubric`, `canDo`), `client/src/data/a1/units.ts` (12 üniteyi birleştiren kayıt), `client/src/features/learning/A1UnitTaskLesson.tsx` (LearningLibrary'den çıkarılan, veri odaklı renderer).
-- Değişir: `a1Curriculum.ts` (malzemeleri yeni tipe taşımaya başla; geriye uyum için mevcut alanlar korunur), `LearningLibrary.tsx` (renderer'ı import eder), `a1Quality.test.ts`.
-- Yeni test: `client/src/data/a1/contentAlignment.test.ts`.
+- W1 tasarım çıktısı: şema, fixture örneği, test-contract kapsamı ve kabul kriterleri; plan/inceleme belgelerinde tutulur. Üretim entegrasyon dosyaları bu görevde açılmaz.
+- Ayrık test-only fixture’lar, plan commit’i tamamlandıktan ve şema/test sözleşmesi gözden geçirildikten sonra, `docs/plan-v2.md` ve `docs/faz1-koordinasyon-plani.md` dışında kalan üretim dosyalarına dokunmadan eklenebilir. Fixture’lar gerçek uygulama verisi/renderer bağlantısı kuramaz; dondurulmuş A1 içerik dosyalarını değiştiremez. Test dosyası/fixture değişikliği plan commit’ine dahil edilmez.
 
 **Adımlar**
 
-1. `A1UnitTaskLesson` bileşenini `LearningLibrary.tsx`'ten çıkar; `unit` + `content` prop'larıyla çalışsın.
-2. `checks: Array<{question, options, answerIndex, sourceQuote}>` yapısına geç; `sourceQuote` okuma/dinleme metninden **birebir** alıntı olmalı.
-3. Hiza testi: `sourceQuote`, `readingText` (veya `listeningText`) içinde geçmeli; cevap seçenekleri benzersiz; doğru cevap 1 tane.
-4. Ünite 5 ve 6'nın hatalı sorularını yeni yapıya taşıyarak **düzelt** (testin ilk yeşil geçişi bunlar olmalı).
-5. Ünite 6–8 senaryo tekrarı için benzerlik testi: iki ünitenin metinleri arasında 8 kelimelik ortak dizi bulunmamalı.
+1. W1’de mevcut mimariyi değiştirmeden şema/fixture/test-contract tasarla; veri tipleri ve hizalama kurallarını örnek fixture üzerinde belirt.
+2. `checks: Array<{question, options, answerIndex, sourceQuote}>` aday sözleşmesini değerlendir; `sourceQuote` ilgili kaynak metinden birebir olmalı.
+3. Hiza testi kapsamını (quote üyeliği, benzersiz seçenek, tek doğru cevap) fixture seviyesinde tanımla.
+4. Ünite 5–6 içeriğine müdahale etme; içerik düzeltmesi üretim entegrasyon ve freeze kararı sonrasıdır.
+5. Renderer çıkarımı, `a1Curriculum.ts` veri taşıma/bağlantısı ve mevcut map’leri değiştirme işleri P0-4 tamamlandıktan, freeze exception veya sonraki tag kararı verildikten sonraki ayrı uygulama görevidir.
 
 **Kabul kriterleri**
 
-- [ ] Her ünite ≥1 okuma + ≥1 dinleme kontrolü, ≥3 alanlı yazma rubriği, can-do cümlesi içerir; ünite 4–9 ve 12'de hedef ≥2 okuma kontrolü (P1-2…P1-5).
-- [ ] Her sorunun `sourceQuote`'u ilgili metinde birebir bulunur (test).
-- [ ] Seçenekler benzersiz, `answerIndex` tek (test).
-- [ ] Ünite 5 ve 6 soruları metinle uyumlu; test bunu kanıtlar.
-- [ ] Ünite 6 ve 8 metinleri arasında 8 kelimelik ortak dizi yok (test).
-- [ ] Renderer tek; `LearningLibrary.tsx` iki bileşen çıkarıldıktan sonra belirgin biçimde küçülür (yaklaşık ≤ 1.000 satır).
+- [ ] W1’de şema/fixture/test-contract kapsamı bu içerik alanlarını ve kontrollerini tanımlar; üretim içeriği taşınmaz.
+- [ ] Sonraki uygulama aşamasında her sorunun `sourceQuote`u ilgili metinde birebir, seçenekler benzersiz ve doğru cevap tektir.
+- [ ] Ünite 5–6 metin hizası ve ünite 6–8 tekrar kontrolü, üretim entegrasyon/freeze kapısı sonrasında ayrı test ve içerik işi olarak yapılır.
+- [ ] W1 tasarım aşamasında üretim renderer’ı ve `LearningLibrary.tsx` değiştirilmez; sonraki entegrasyon için renderer kabul ölçütleri kayda alınır.
 
-**Testler:** `contentAlignment.test.ts`, `a1Quality.test.ts` (güncellenir), mevcut 24 test yeşil kalır (gerekçeli güncelleme hariç), Playwright: ünite görevi modalı hâlâ çalışır.
+**Testler:** W1’de test sözleşmesi/fixture tasarımı; gerçek fixture testi ancak plan commit’inden sonra ayrı, test-only değişiklik olarak. Sabit mevcut test sayısı veya Playwright varsayılmaz. DOM işaretleri sonraki T4/T2 sözleşmesinden tüketilir.
 
-**Risk:** Mevcut `a1Quality.test.ts` metin eşleşmeleri (ör. "altı eylemi") içerik düzeltmelerinde kırılır. **Azaltma:** testleri anlamlı alanlara taşı; kırılan her assertion commit notunda gerekçelendirilir.
+**Risk:** Mevcut yerel renderer ve paralel map yapısıyla varsayılan yeni veri dizini uyumsuz; freeze ihlali. **Azaltma:** önce izole sözleşme/fixture tasarımı; P0-4 ve freeze/etiket kapısı geçmeden entegrasyon yok.
 
 **Efor:** M (1,5 gün).
 
@@ -284,8 +281,8 @@ Her kart: amaç, kapsam, adımlar, kabul kriterleri (ölçülebilir), testler, r
 
 **Kapsam (her dilim kendi iki dosyasını açar)**
 
-- `client/src/data/a1/unit-04.ts`, `unit-05.ts` (P1-2); `unit-06.ts`, `unit-07.ts` (P1-3); `unit-08.ts`, `unit-09.ts` (P1-4).
-- `client/src/data/a1/units.ts`: yalnız ilgili import satırı (küçük, mekanik çakışma).
+- `client/src/data/a1/units/unit-04.ts`, `unit-05.ts` (P1-2); `unit-06.ts`, `unit-07.ts` (P1-3); `unit-08.ts`, `unit-09.ts` (P1-4).
+- `client/src/data/a1/units/index.ts`: yalnız ilgili import satırı (küçük, mekanik çakışma).
 - `client/src/data/a1/__tests__/unit-04.test.ts` vb. (veya tek `contentAlignment.test.ts` içinde veri odaklı).
 - İçerik kaynağı notu: `docs/a1-content-provenance.md` (her metin/ses için kaynak, tarih, lisans).
 
@@ -489,8 +486,8 @@ Her kart: amaç, kapsam, adımlar, kabul kriterleri (ölçülebilir), testler, r
 | 1 | **P0-2** ∥ **P0-5** | Farklı dosyalar (CSS / route+404). P0-5'in `siteNavigation` dokunuşu küçük; P0-1'den önce bitmeli |
 | 2 | **P0-1** | Tek başına; tüm public sayfaları dokunur |
 | 3 | **P0-3** → **P0-4** | İkisi de `LearningLibrary.tsx`; sıralı |
-| 4 | **P1-1** | Şablon ve testler; tek başına |
-| 5 | **P1-2** ∥ **P1-3** ∥ **P1-4** | Üç ajan; ayrı ünite dosyaları |
+| 4 | **P1-1 tasarım** | İzole şema/fixture/test-contract; üretim kodu yok. P0-4 + freeze/etiket kararı öncesi entegrasyon yok |
+| 5 | **P1-2** ∥ **P1-3** ∥ **P1-4** | Yalnız P1-1 entegrasyon kapısı açıldıktan sonra; üç ajan, ayrı dosyalar |
 | 6 | **P1-5** ∥ **P1-6** | Farklı dosyalar (unit-12 / test+panel) |
 | 7 | **P2-1** → **P2-2** → **P2-4** | Şema sırası |
 | 8 | **P2-3** ∥ **P2-1** | P2-3 yalnız Home/Courses/Notes; P2-1 App/schema/Profile/PublicShell |
@@ -510,10 +507,10 @@ Her kart: amaç, kapsam, adımlar, kabul kriterleri (ölçülebilir), testler, r
 | `NotFound.tsx` | ✕ | | | | ✕ | | | | |
 | `a1Curriculum.ts` | | | | ✕ | | ✕ | ✕ | | |
 | `client/src/data/a1/unit-*.ts` | | | | | | | ✕ | | |
-| `client/src/data/a1/units.ts` | | | | | | ✕ | ✕ | | |
+| `client/src/data/a1/units/index.ts` | | | | | | ✕ | ✕ | | |
 | `scripts/*.mjs` | | | | | ✕ | | | | |
 
-**Kural:** Aynı dalgada ✕ işaretli iki dilim aynı dosyaya dokunuyorsa paralel çalıştırılmaz. P1-2/3/4'te `a1Curriculum.ts` çakışması, ünite verisinin ayrı dosyalara taşınmasıyla P1-1'de çözülür; sonrasında yalnız `units.ts` import satırı eklenir.
+**Kural:** Aynı dalgada ✕ işaretli iki dilim aynı dosyaya dokunuyorsa paralel çalıştırılmaz. P1-2/3/4’teki veri taşıma/manifest çakışmaları P1-1 tasarımında çözülecek; entegrasyon P0-4 + freeze exception veya sonraki tag kararı gelene kadar kapalıdır. Mevcut durumda `units.ts` ve `data/a1/units` yoktur; bunlar mevcut mimariymiş gibi varsayılmaz.
 
 ### 4.3 Commit ve kapı
 
@@ -588,6 +585,6 @@ Bir dilim "bitti" sayılmaz, aşağıdakilerin **hepsi** sağlanmadan:
 | K8 | Ünite 8 teması (6 ile çakışıyor) | "Etkinlikler ve boş zaman" olarak yeniden yaz, yeni senaryo | P1-4 |
 | K9 | `/yazma` ve `/konusma` erişimi | Public kalır; "Bu tarayıcıda saklanır" etiketi | Shell |
 | K10 | `/profil` ve `/topluluk` | P2'ye kadar "Yakında" sayfası; nav'da yok | P0-5 |
-| K11 | Playwright + axe eklenmesi | Onayla; DOM/a11y kriterleri otomatikleşir | P0-1, P0-4, P0-5 |
+| K11 | Tarayıcı otomasyonu / axe bağımlılığı | Bu planda yeni bağımlılık kararı verilmemiştir; W1 yalnız mevcut test altyapısına göre test-contract tasarlar | QA kapıları |
 | K12 | Ünite 4–9 içerik üretimi | 1 içerik yazarı + 1 Türkçe uzman onayı; üç paralel dilim | P1-2…P1-4 |
 | K13 | Footer "Kurum" sütunu | Küçük `/hakkinda` sayfası ekle veya sütunu kaldır | P0-1 |

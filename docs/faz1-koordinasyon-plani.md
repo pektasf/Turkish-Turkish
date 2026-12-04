@@ -2,8 +2,8 @@
 
 **Hazırlayan:** Akademi görevi ajan ekibi (kurgu/planlama hattı)
 **Tarih:** 4 Aralık 2026
-**Referans sürüm:** `origin/main` = `de9e704` · A1 dondurma etiketi `v0.1.0-a1`
-**Kural:** Bu belge hazırlanırken repoya yazılmadı; kod, branch ve `main` değiştirilmedi.
+**Referans sürüm:** W1 başlangıcı `origin/main` = `ac8faca` (W0 docs-only `a1b9626` dahil) · A1 dondurma etiketi `v0.1.0-a1`
+**W1 kapsamı:** Bu revizyon yalnızca `docs/plan-v2.md` ve bu belgeyi günceller. Kod dosyası yok; `main`-e doğrudan push/merge yok. W1 T1 çıktısı yalnız izole schema/fixture/test-contract tasarımıdır.
 
 ---
 
@@ -30,7 +30,7 @@ A1 sürümü donduruldu (`v0.1.0-a1`). Bu noktadan sonra doğru hamle, dondurulm
 
 ### 2.1 Tamamlanan
 - **Kurgu v2** (`docs/kurgu-v2.md`): Keşfet → Seviyeni ölç → Örnek dersi dene → Rotaya başla → Beceri kanıtı → Tekrar/Devam yolculuğu; ana sayfa 9 bölüme indirildi; 12 durak çerçevesi derinlik etiketleriyle tanımlandı; dürüstlük sözlüğü (Çalışıyor / Önizleme / Yakında / Ön kayıt) sabitlendi.
-- **Plan v2** (`docs/plan-v2.md`): 15 dilim, kabul kriterleri, dosya kapsamı, bağımlılık ve efor; dalga planı (P0-2 ∥ P0-5 → P0-1 → P0-3 → P0-4; P1 üniteleri paralel).
+- **Plan v2** (`docs/plan-v2.md`): 15 dilim, kabul kriterleri, dosya kapsamı, bağımlılık ve efor; dalga planı (P0-2 ∥ P0-5 → P0-1 → P0-3 → P0-4; P1-1 tasarım; P1-1 entegrasyonu P0-4 + freeze/etiket kapısından sonra, P1 üniteleri ondan sonra paralel).
 - **CSS tekrarı**: 683 → 358 satır; kırılma noktaları yalnız 800 px; `cssContract.test.ts` ile 4 kural testi. Sayfa yükseklikleri birebir korundu (önce/sonra piksel diff: 0).
 
 ### 2.2 Yarım kalan
@@ -58,7 +58,7 @@ A1 sürümü donduruldu (`v0.1.0-a1`). Bu noktadan sonra doğru hamle, dondurulm
 | Hat | Amaç | Ana çıktı | Sahip |
 |---|---|---|---|
 | **T0 Koordinasyon** | Çakışmasız birleştirme, etiketleme, karar kaydı | Merge sırası, `v0.2.0-a1` etiketi, değişiklik günlüğü | Koordinatör (ben + paralel görev) |
-| **T1 İçerik** | Ünite 4–9 ve 12'yi tam ders standardına çıkarmak | `client/src/data/a1/units/unit-04.ts` … `unit-12.ts`, şablon, içerik kalite kapısı | 3 içerik ajanı + 1 şablon/entegrasyon ajanı |
+| **T1 İçerik** | W1: yalnız izole schema/fixture/test-contract tasarımı. Ünite 4–9/12 üretimi ve renderer entegrasyonu sonraki kapıya bağlı | W1: tasarım sözleşmesi; daha sonra ayrı karar/iş: ünite dosyaları ve kalite kapısı | W1 planlama görevi; üretim entegrasyon için ayrıca yetkilendirilmiş sahip |
 | **T2 Platform/IA** | Ortak shell, route sözleşmesi, Türkçe 404, link denetimi | `components/shell/*`, `APP_ROUTES`, `NotFound`, `scripts/link-audit.mjs` | 1 platform ajanı (chrome-only) |
 | **T3 Ölçme** | Seviye testi → rota önerisi sözleşmesi; madde kalitesi | `LevelTest` sonuç sözleşmesi, `testBanks` incelemesi, kanıt modeli taslağı | 1 ölçme ajanı |
 | **T4 QA/CI** | Kapıların otomasyonu ve kanıtı | CI adımları, DOM smoke, erişilebilirlik/taşma kontrolü, içerik lint | 1 QA ajanı (yalnız test/script) |
@@ -67,13 +67,13 @@ A1 sürümü donduruldu (`v0.1.0-a1`). Bu noktadan sonra doğru hamle, dondurulm
 
 | Dosya / dizin | Tek sahip | Not |
 |---|---|---|
-| `client/src/data/a1/units/*.ts` | T1 (ünite başına tek ajan) | Yeni dosyalar; ortak dosya yok |
-| `client/src/data/a1Curriculum.ts` | T1 entegrasyon ajanı | Yalnız yeni ünite kayıtları; dondurulmuş metinlere dokunulmaz |
-| `client/src/pages/LearningLibrary.tsx` | T2 | Dondurma istisnası + rapor; içerik metni değişmez |
+| `client/src/data/a1/units/*.ts` | Henüz oluşturulmamış; sonraki T1 uygulama sahipliği | W1’de üretim dosyası/klasörü oluşturulmaz |
+| `client/src/data/a1Curriculum.ts` | Freeze kapsamı; mevcut dosya sahibi korunur | P0-4 dokunur; istisna/yeni tag kararı olmadan kimse değiştiremez |
+| `client/src/pages/LearningLibrary.tsx` | T2 | W1 T1 dokunmaz; T2 de freeze istisnası/raporu olmadan değiştirmez |
 | `client/src/pages/Home.tsx`, `LevelTest.tsx` | T2 / T3 | İkisi aynı anda değil; T2 önce |
 | `client/src/App.tsx`, `siteNavigation.ts`, `components/shell/*`, `index.css` | T2 | Tek platform ajanı |
 | `server/**`, `drizzle/**`, `server/learningCatalog.ts` | T3 | Manifest/veri sözleşmesi |
-| `scripts/**`, `.github/**`, `**/*.test.ts` | T4 | Üretim kodu değiştirmez |
+| `scripts/**`, `.github/**`, `**/*.test.ts` | T4 | Yalnız test/script; `LearningLibrary` sahipliği T2, içerik/renderer entegrasyonu T1 değildir. Test-only fixture ancak plan commit’inden sonra ayrı ve izole değişiklik olarak |
 
 **Kural:** Aynı dosyada iki ajan çalışmaz. Ortak dosya gerekiyorsa iş, dosya sahibine devredilir; paralel ajan yalnız öneri/rapor üretir.
 
@@ -82,7 +82,7 @@ A1 sürümü donduruldu (`v0.1.0-a1`). Bu noktadan sonra doğru hamle, dondurulm
 | Dalga | Paralel işler | Kapı |
 |---|---|---|
 | **W0 (tamamlandı)** | Docs-only: `kurgu-v2`, `plan-v2`, koordinasyon planı ve `plan.md` `main`'e taşındı (`a1b9626`); shell patch uygulanmadı | Docs-only diff; kod değişmedi |
-| **W1** | T1-şablon (P1-1) ∥ T2-shell (chrome-only) ∥ T4-kapılar | G0 + G1 |
+| **W1** | T1 schema/fixture/test-contract design ∥ T2-shell (chrome-only) ∥ T4-kapılar; T1 yalnız tasarım/izole test-contract | G0 + G1; P1-1 production integration waits for P0-4 and freeze/next-tag decision |
 | **W2** | Ünite 4–5 ∥ 6–7 ∥ 8–9 (üç ayrı dosya) ∥ T3-seviye testi | G0–G3 |
 | **W3** | Ünite 12 portfolyo + entegrasyon + `v0.2.0-a1` | G0–G5 |
 
@@ -114,7 +114,7 @@ A1 sürümü donduruldu (`v0.1.0-a1`). Bu noktadan sonra doğru hamle, dondurulm
 | Kapı | Kapsam | Geçme koşulu |
 |---|---|---|
 | **G0 Derleme** | Tüm hatlar | `pnpm check`, `pnpm test`, `pnpm build` yeşil; CI aynı üç adımı koşar |
-| **G1 Route** | T2/T4 | 11 bilinen route HTTP 200 + `data-route` işareti; bilinmeyen yol `data-not-found`; `manus-routes.json` = `APP_ROUTES` |
+| **G1 Route** | T2/T4 | `public/manus-routes.json` kaynaklı dinamik bilinen route listesi; T4 DOM testleri T2’nin `data-route` marker sözleşmesini tüketir. Bilinmeyen yol App/T2 sahipliğidir (`data-not-found` beklenen davranış değil, gerçek uygulamayla doğrulanır); route sayısı sabit yazılmaz. |
 | **G2 İçerik** | T1 | Her ünite: hedef, süre, bağlam, kelime, dil yapısı, fark etme, kontrollü pratik, okuma, dinleme, konuşma, yazma, yansıtma; tek doğru cevap anahtarı; 4 beceri dengesi; A1 uygunluğu; özgünlük/lisans kaydı |
 | **G3 UX/Erişim** | T2/T3 | 1440/768/390/320 px yatay taşma yok; klavye ile tüm akış; Escape/focus-return; reduced-motion; kontrast |
 | **G4 Dürüstlük** | Tümü | Çalışmayan özellik "Çalışıyor" etiketi alamaz; kanıtsız sosyal kanıt (4.9/5, sahte avatar, "12 ülke") yok |
@@ -128,8 +128,8 @@ A1 sürümü donduruldu (`v0.1.0-a1`). Bu noktadan sonra doğru hamle, dondurulm
 
 1. **Docs-only birleştirme (W0, tamamlandı):** `kurgu-v2.md`, `plan-v2.md`, koordinasyon planı ve `plan.md`, yalnız dokümanları içeren `a1b9626` commit'iyle `main`'e alındı. Eski `ad8cb34` topluca birleştirilmedi; CSS değişikliği taşınmadı.
 2. **Shell kararı (W1):** Ortak shell hâlâ gerekli. Ancak yalnız kabuk katmanı: `SiteHeader`, `MobileMenu`, `SiteFooter`, `Modal`, `APP_ROUTES`, sayfa sarmalama. `Home`/`LevelTest` içerik ve CTA'ları değişmez; dondurma istisnası raporlanır. `p0-1-shell-wip.patch` güncel `main` üzerine rebase edilip gözden geçirilmeden uygulanmaz.
-3. **İçerik şablonu (W1):** Ünite 4–9 için tek dosya şablonu + renderer + kalite testi; mevcut dondurulmuş derslere dokunulmaz.
-4. **Üniteler (W2):** 4–5, 6–7, 8–9 üç ayrı ajanda; her ünite kendi dosyasında; ortak `a1Curriculum.ts` yalnız entegrasyon ajanında.
+3. **T1/P1-1 (W1 tasarım):** Yalnız izole schema/fixture/test-contract tasarımı; üretim renderer’ı, `a1Curriculum.ts`, `LearningLibrary.tsx` ve dondurulmuş dersler değişmez. Test-only fixture dosyası ancak bu plan commit edildikten sonra, ayrı değişiklikte ve üretim bağlantısı olmadan eklenebilir. P1-1 kod entegrasyonu P0-4 tamamlanana ve dondurma istisnası/yeni tag kararı verilene kadar başlamaz.
+4. **Üniteler (W2 veya sonraki kapı):** 4–5, 6–7, 8–9 ayrı dosyalarda ancak P0-4 + freeze/next-tag kapısı ve P1-1 integration planı onayından sonra; `a1Curriculum.ts` dondurulmuş sahiplikte kalır.
 5. **Ölçme (W2):** Seviye testi sonucu `recommendedLevel` + rota önerisi sözleşmesi; madde incelemesi raporu.
 6. **Kapanış (W3):** Ünite 12, uçtan uca senaryo, dört genişlik, klavye, `v0.2.0-a1`.
 
@@ -147,6 +147,16 @@ A1 sürümü donduruldu (`v0.1.0-a1`). Bu noktadan sonra doğru hamle, dondurulm
 | K6 | 12 durak derinlik etiketleri | "Tam ders / Mini ders / Önizleme · görev taslağı" dondurulsun |
 | K7 | Ünite 8 teması | 6 ile çakışıyor; "Etkinlikler ve boş zaman" olarak yeniden yazılsın |
 | K8 | `/profil`, `/topluluk` | P2'ye kadar "Yakında" sayfası; nav'da görünmez |
-| K9 | Yeni bağımlılık | Hayır; mevcut Playwright/Python ile manuel kanıt |
+| K9 | Test otomasyonu gerçeği | Depoda Playwright yok; `route-smoke` HTTP-only. Yeni bağımlılık kararı verilmedi; T4 DOM marker contract’ını mevcut test altyapısına göre planlar |
 | K10 | Footer "Kurum" sütunu | Route'suz sütun kaldırılsın |
 | K11 | HTTP 404 | SPA fallback 200 kalır; DOM işareti + `noindex`; gerçek 404 P2 |
+
+
+## 8. W1 uzlaştırma kararı
+
+- P1-1, `plan-v2.md` içinde P0-4’e bağlıdır; koordinasyon planındaki eşzamanlı renderer/şablon kodlama varsayımı geçersizdir. W1 T1 yalnız izole schema/fixture/test-contract tasarımını başlatır.
+- A1 `v0.1.0-a1` dondurulmuştur. P0-4 `a1Curriculum.ts` ve `LearningLibrary.tsx` dosyalarına dokunur. Bu dosyalara izin/istisna olmadan dokunulmaz; P1-1 üretim entegrasyonu P0-4 bitip freeze exception veya sonraki tag kararı kayda geçmeden başlamaz. Mevcut renderer’lar `LearningLibrary.tsx` içindeki `A1StarterLesson` ve `A1UnitTaskLesson`; veri merkezi `a1Curriculum.ts` ile paralel map’lerdir. `data/a1/units` mevcut değildir.
+- T1 test-only fixture’ı plan commit’inden sonra ayrı değişiklikte ekleyebilir: izole fixture/test dosyaları dışında üretim dosyası, gerçek dondurulmuş içerik veya renderer bağlantısı yok; plan commit’ine fixture/test kodu eklenmez.
+- Dosya yerleşimi tek biçimde belgelenir: önerilen ilerideki dosyalar `client/src/data/a1/units/unit-04.ts`…; önceki `data/a1/unit-04` ve `data/a1/units/unit-04` varyantları düzeltilmiş olur. Bu geleceğe yönelik tasarımdır, mevcut dizin iddiası değildir.
+- `LearningLibrary.tsx` sahipliği T2; kalite testleri/scripts sahipliği T4. T4, DOM marker contract’ını tüketir; bilinen route sayısı `public/manus-routes.json` üzerinden dinamik türetilir. Bilinmeyen yolun 404/NotFound davranışı App/T2 sahipliğidir; HTTP-only `route-smoke` Playwright/DOM kanıtı sayılmaz.
+- K9 güncellendi: depoda Playwright yok, `route-smoke` yalnız HTTP durum/içerik türü kontrolüdür. Yeni bağımlılık kararı bu uzlaştırmayla verilmemiştir.
