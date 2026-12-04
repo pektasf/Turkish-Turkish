@@ -14,6 +14,12 @@ Etiketlenen commit'te A1 içerik dosyalarında yalnızca hata düzeltmesi yapıl
 
 A1 içerik dosyalarını etkileyen her düzeltme, düzeltmenin gerekçesini ve doğrulama kanıtını bu belgeye ya da ayrı bir rapora eklemelidir; böylece dondurulmuş sürüm ile mevcut kod arasındaki fark izlenebilir kalır.
 
+## Kabuk-only istisnası: `/ogrenme` dış site chrome'u
+
+Kullanıcı kararıyla Faz 1 T2 kapsamında `/ogrenme` sayfasına yalnız dış site kabuğu (header, mobil navigasyon ve footer) uygulanabilir. Bu, misafir örnek ders akışının site gezinmesiyle tutarlı olması içindir. Sayfanın `member` audience/auth sınıflandırması, URL sözleşmesi, ders/katalog içeriği, A1 kimlikleri ve metinleri, ilerleme davranışı, `LessonDialog` ve mevcut erişilebilirlik düzeltmeleri istisnanın dışındadır ve değiştirilmemelidir. Bu kabuk taşıması A1 içerik değişikliği değildir; dondurma etiketini veya ders davranışını değiştirmez.
+
+İstisnanın kabul kanıtı: değişiklik yalnız dış chrome ve sayfa sarmalamasını etkilediğini gösteren sınırlı diff; `/ogrenme` örnek ders URL'si ve dialog akışı için duman/E2E doğrulaması; `pnpm check`, `pnpm test`, `pnpm build`; mobil yatay taşma (320/390 px), mobil menü klavye/odak davranışı ve desktop/mobile ekran görüntüleri. Bu kanıtlar uygulama commit'inin raporunda belirtilmelidir.
+
 ## Dondurma öncesi geçilen kontroller
 
 | Kontrol | Sonuç |
