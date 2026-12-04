@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { MOBILE_MENU_ID, mobileMenuButtonLabel, shouldCloseMobileMenuOnKeydown } from "../navigation/mobileMenu";
+import { SAMPLE_LESSON_ROUTE } from "../features/learning/learningUrl";
 
 const levels = [
   { label: "A1", title: "İlk adımlar", text: "Kendini tanıt, temel cümlelerle günlük hayatı keşfet.", tone: "mustard" },
@@ -203,7 +204,7 @@ export default function Home() {
             <p className="eyebrow"><span className="eyebrow-line" /> Yabancılar için Türkçe</p>
             <h1>Türkçeyi <em>hayatın</em> içinde öğren.</h1>
             <p className="hero-lede">A1’den başlayarak konuşma, kültür ve gerçek hayat odaklı derslerle ilk kelimeden akıcı sohbete uzanan kişisel rotanı birlikte çizelim.</p>
-            <div className="hero-actions"><a className="button button-primary" href="/ogrenme?lesson=a1-1&sample=1">Üye olmadan dene <ArrowRight size={17} /></a><a className="text-button" href="/seviye-testi"><span className="play-icon"><Play size={13} fill="currentColor" /></span> Seviyeni ölç</a></div>
+            <div className="hero-actions"><a className="button button-primary" href={SAMPLE_LESSON_ROUTE}>Üye olmadan dene <ArrowRight size={17} /></a><a className="text-button" href="/seviye-testi"><span className="play-icon"><Play size={13} fill="currentColor" /></span> Seviyeni ölç</a></div>
             <div className="hero-proof"><div className="avatar-stack"><span>EL</span><span>MA</span><span>JK</span></div><p><strong>4.9 / 5</strong><br /><span>öğrenci deneyimi</span></p></div>
             <div className="hero-features"><span><Check size={14} /> Gerçek hayat Türkçesi</span><span><MessageCircle size={14} /> Konuşma odaklı</span><span><Globe2 size={14} /> A1 — C1 rota</span></div>
           </div>

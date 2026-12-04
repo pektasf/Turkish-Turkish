@@ -46,15 +46,17 @@ Kaynak sözleşme: `client/src/navigation/siteNavigation.ts`.
 - [x] Geçersiz seviye güvenli `Tümü` durumuna normalize ediliyor.
 - [x] Home mobil menü Escape, `aria-expanded`, `aria-controls` ve route kapanış sözleşmesi.
 - [x] HTTP route smoke scripti.
-- [ ] Playwright browser smoke ve accessibility/viewport iskeleti.
+- [x] Playwright browser smoke ve accessibility/viewport iskeleti (bkz. `docs/a1-dondurma-ve-cta-duzeltme-raporu.md`).
 - [ ] Placement metinlerinin `recommendedLevel` sözleşmesiyle hizalanması.
 
 ## Test durumu
 
 - `pnpm check`: başarılı.
-- `pnpm test -- --run`: başarılı; 7 test dosyası, 24 test.
+- `pnpm test -- --run`: başarılı; 7 test dosyası, 26 test.
 - `pnpm build`: başarılı. Mevcut uyarılar korunuyor: platform config scriptinin module olmaması ve yaklaşık 658 KB minified client bundle.
-- `pnpm smoke:routes http://127.0.0.1:3000`: başarılı; `/api/health` ve manifestteki 10 aktif sayfa rotası, toplam 11 rota HTTP 200 döndürdü.
+- `pnpm smoke:routes http://127.0.0.1:3100`: başarılı; `/api/health` ve manifestteki 10 aktif sayfa rotası, toplam 11 rota HTTP 200 döndürdü.
+
+Guest deneme CTA'sı `SAMPLE_LESSON_ROUTE` sabiti üzerinden gerçek `a1-tanisma` dersine bağlandı; `a1-1` yalnızca ünite kimliği olarak kullanılıyor. Tarayıcı dumanı, tam ders akışı, klavye tuzağı ve dört genişlikte yatay taşma kontrolleri Playwright ile doğrulandı.
 
 ## Bilinen sınırlamalar
 

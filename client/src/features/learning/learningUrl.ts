@@ -23,7 +23,7 @@ export function serializeLearningRoute(state: Partial<LearningRouteState>): stri
   for (const key of orderedKeys) {
     const value = state[key];
     if (key === "sample") {
-      if (value === true) params.set(key, "1");
+      if (value === true && typeof state.lesson === "string" && state.lesson.length > 0) params.set(key, "1");
       continue;
     }
     if (typeof value === "string" && value.length > 0) params.set(key, value);
@@ -35,3 +35,12 @@ export function serializeLearningRoute(state: Partial<LearningRouteState>): stri
 export function normalizeLearningRoute(search: string, validLevels: readonly string[]): string {
   return serializeLearningRoute(parseLearningRoute(search, validLevels));
 }
+
+export const SAMPLE_LESSON_ID = "a1-tanisma";
+
+export const SAMPLE_LESSON_ROUTE = serializeLearningRoute({
+  level: "A1",
+  unit: "a1-1",
+  lesson: SAMPLE_LESSON_ID,
+  sample: true,
+});
