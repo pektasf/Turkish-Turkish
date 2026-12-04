@@ -150,3 +150,19 @@ Ses önceliği özgün kayıt, izinli kayıt veya uygun CC0/CC sesidir. Her ses 
 CEFR sabit kelime sayısı dikte etmez. Aşağıdaki sayılar yalnız ürün/pilot başlangıç varsayımlarıdır ve resmi seviye şartı olarak sunulmaz: A1 günde 5–8 yeni öğe + 10–15 tekrar; A2 6–10; B1 8–12; B2 10–15; C1 10–15. Öğrenci hedefi azaltıp artırabilir; arayüz “kesin öğrenilmesi gereken sayı” değil, öneri/tamamlanan/tekrar bekleyen dilini kullanır.
 
 Kelime kartı lemma/temel biçim, sözcük türü, kısa doğal açıklama, arayüz anlamı, özgün örnek, kalıp/eşdizim, çekim/ünlü uyumu notu, telaffuz ve lisanslı/özgün ses, seviye, tema ve aralıklı tekrar durumunu destekler. Kelime sayımı yüzey biçimleri yerine pedagojik lemma ve kalıplarla yapılır; hedefler pilotta tamamlanma, hatırlama ve bırakma verisiyle ayarlanır.
+
+## v2 revizyonu — kurgu ve uygulama planı bağlantısı (2026-12-04)
+
+Bu bölüm sonradan eklenmiştir; yukarıdaki içerik silinmemiştir. Yeni anlatı, bilgi mimarisi ve öğrenme yolculuğu [docs/kurgu-v2.md](docs/kurgu-v2.md) içinde; dilimler, kabul kriterleri, testler, efor ve paralellik [docs/plan-v2.md](docs/plan-v2.md) içinde tanımlanmıştır. Uygulanacak iş listesi artık `plan-v2.md` §2–§4'tür.
+
+**Yeni sıra:** P0 güven ve tutarlılık (ortak shell, CSS tekrarı, örnek ders akışı, 12 durak çerçevesi, 404) → P1 içerik kapsamı (ünite 4–9 ve 12) → P2 ürünleşme (üye shell, beceri kanıtı, ticari yüzey).
+
+**Bu planla çelişen veya eskimiş maddeler (silinmedi, işaretlendi):**
+
+1. "Kapsam güncellemesi" bölümündeki "gerçek hesap ve kalıcı kullanıcı verisi … kapsam dışıdır" maddesi güncel kodla çelişiyor: Manus OAuth, `lesson_progress` ve `test_attempts` çalışıyor. Madde artık "P2'ye ertelenen ticari/hesap genişlemesi" olarak okunmalıdır.
+2. "Faz 2 — Öğrenme ürünü" bölümündeki "A1-C1 seviyelerine göre … gerçek ders içerikleri" ifadesi abartılı: A2–C1'de yalnız sekiz taslak ders (5 mini ders + 3 dinleme) var. `kurgu-v2` bu dersleri "Çok yakında" etiketiyle kapsam dışına alır.
+3. "Faz 3 — Ölçme ve CEFR kanıtı (aktif)" başlığı iki kez yazılmış (56–59. satırlar) ve biri "beş", diğeri "altı ayrı akış" diyor. Güncel test merkezi altı akıştır; ilk kopya eskidir.
+4. "A1 sonrası ürün mimarisi notu" bölümündeki kilit dili ("Önce A1 rotanı tamamla" / "Ön koşul tamamlanmadı") güncel arayüzle uyuşmuyor: kilitli ünite kartında görünen etiket yalnız "Sırada". `kurgu-v2` görünür kilit nedeni olarak "Ünite N tamamlanınca açılır" der; teknik ifade yalnız yardımcı metinde kalır.
+5. "Ürün ilkeleri" bölümündeki "yeni kullanıcı için tek ana CTA 'Örnek derse başla'" ilkesi doğrudur; mevcut hero bu ilkeyi ihlal ediyor (`a1-1` diye bir ders kimliği yok). Düzeltme P0-3'te.
+6. "P0 mevcut kodlama sırası" tamamlanmıştır; `plan-v2` P0'ı yeni kapsamla (ortak shell, 404, örnek ders, 12 durak çerçevesi) yeniden tanımlar.
+7. "A1 içerik hattı — Ünite 5–6" bölümündeki "yol haritasındaki 24 ders sayısı" ile güncel 12 ünite / 12 durak modeli çelişiyor. `plan-v2` 12 durağı esas alır; ünite başına 1 görev dersi + ek pratik kararı P1-1'de verilir.
