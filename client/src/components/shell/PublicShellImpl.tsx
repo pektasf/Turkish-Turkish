@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { publicNavigation } from "@/navigation/siteNavigation";
+import { getShellPolicy } from "@/navigation/shellPolicy";
 import { startLogin } from "@/const";
 import { SAMPLE_LESSON_ROUTE } from "@/features/learning/learningUrl";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -10,6 +10,7 @@ import { useActivePath } from "@/navigation/useActivePath";
 const MENU_ID = "public-site-menu";
 
 export function MobileMenu({ onNavigate, activePath, onLogin }: { onNavigate: () => void; activePath: string; onLogin: () => void }) {
+  const policy = getShellPolicy(activePath);
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
@@ -38,10 +39,10 @@ export function MobileMenu({ onNavigate, activePath, onLogin }: { onNavigate: ()
   const close = () => { setOpen(false); onNavigate(); };
   return <div className="public-mobile-nav">
     <button ref={trigger} className="public-menu-trigger" type="button" aria-label={open ? "Menüyü kapat" : "Menüyü aç"} aria-expanded={open} aria-controls={MENU_ID} onClick={() => setOpen((value) => !value)}>{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
-    {open && <div className="public-menu-backdrop"><nav ref={panel} id={MENU_ID} className="public-mobile-panel" aria-label="Site navigasyonu">
-      {publicNavigation.filter((item) => item.path !== "/").slice(0, 4).map((item) => <Link key={item.path} href={item.path} onClick={close}><span data-current={activePath === item.path ? "page" : undefined}>{item.label}</span></Link>)}
-      <button type="button" onClick={() => { close(); onLogin(); }}>Giriş yap</button>
-      <Link className="button button-primary" href={SAMPLE_LESSON_ROUTE} onClick={close}>Örnek dersi dene <ArrowRight size={15} /></Link>
+    {open && <div className="public-menu-backdrop"><nav ref={panel} id={MENU_ID} className="public-mobile-panel" aria-label={policy.audience === "member" ? "Üye navigasyonu" : "Site navigasyonu"}>
+      {policy.navigation.filter((item) => policy.audience === "member" || item.path !== "/").slice(0, 4).map((item) => <Link key={item.path} href={item.path} onClick={close}><span data-current={activePath === item.path ? "page" : undefined}>{item.label}</span></Link>)}
+      {policy.audience === "public" && <button type="button" onClick={() => { close(); onLogin(); }}>Giriş yap</button>}
+      {policy.showSampleLessonCta && <Link className="button button-primary" href={SAMPLE_LESSON_ROUTE} onClick={close}>Örnek dersi dene <ArrowRight size={15} /></Link>}
     </nav></div>}
   </div>;
 }
@@ -50,14 +51,15 @@ export function SiteHeader({ variant = "default" }: { variant?: "default" | "nav
   const activePath = useActivePath();
   const auth = useAuth();
   const login = () => startLogin();
-  const items = publicNavigation.filter((item) => item.path !== "/").slice(0, 4);
-  return <header className={`public-site-header public-site-header-${variant}`} data-shell="public">
+  const policy = getShellPolicy(activePath);
+  const items = policy.navigation.filter((item) => policy.audience === "member" || item.path !== "/").slice(0, 4);
+  return <header className={`public-site-header public-site-header-${variant}`} data-shell={policy.audience}>
     <div className="container public-header-inner">
       <Link className="brand" href="/" aria-label="Türkçe Akademi ana sayfa" aria-current={activePath === "/" ? "page" : undefined}><span className="brand-mark">ü</span><span className="brand-name">Türkçe <b>Akademi</b></span></Link>
-      <nav className="public-desktop-nav" aria-label="Site navigasyonu">
+      <nav className="public-desktop-nav" aria-label={policy.audience === "member" ? "Üye navigasyonu" : "Site navigasyonu"}>
         {items.map((item) => <Link key={item.path} href={item.path} aria-current={activePath === item.path ? "page" : undefined}>{item.label}</Link>)}
-        {!auth.loading && auth.isAuthenticated ? <Link href="/ogrenci-paneli">Panelim</Link> : <button className="public-login" type="button" onClick={login}>Giriş yap</button>}
-        <Link className="button button-primary public-level-cta" href={SAMPLE_LESSON_ROUTE}>Örnek dersi dene <ArrowRight size={15} /></Link>
+        {policy.audience === "public" && (!auth.loading && auth.isAuthenticated ? <Link href="/ogrenci-paneli">Panelim</Link> : <button className="public-login" type="button" onClick={login}>Giriş yap</button>)}
+        {policy.showSampleLessonCta && <Link className="button button-primary public-level-cta" href={SAMPLE_LESSON_ROUTE}>Örnek dersi dene <ArrowRight size={15} /></Link>}
       </nav>
       <MobileMenu activePath={activePath} onNavigate={() => {}} onLogin={login} />
     </div>
