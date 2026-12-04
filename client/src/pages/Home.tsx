@@ -189,14 +189,7 @@ export default function Home() {
   return (
     <div className="site-shell" id="top">
       <ScrollProgress />
-      <div className="announcement"><span>Yeni dönem kayıtları açık</span><span className="announcement-dot" /> <span>A1 — C1 arası birebir dersler</span><a href="#apply" onClick={(event) => { event.preventDefault(); setApplyOpen(true); }}>Yerini ayırt <ArrowRight size={14} /></a></div>
-      <header className="navbar container">
-        <Brand />
-        <button className="mobile-menu" onClick={() => setMenuOpen((open) => !open)} aria-label={mobileMenuButtonLabel(menuOpen)} aria-expanded={menuOpen} aria-controls={MOBILE_MENU_ID}>{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
-        <nav id={MOBILE_MENU_ID} className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Birincil navigasyon">
-          <a href="/dersler" onClick={() => setMenuOpen(false)}>Dersler</a><a href="/ogrenme" onClick={() => setMenuOpen(false)}>Öğrenme alanı</a><a href="/mufredat" onClick={() => setMenuOpen(false)}>Müfredat</a><a href="/notlar" onClick={() => setMenuOpen(false)}>Ücretsiz notlar</a><a className="nav-login" href="/seviye-testi">Seviyeni ölç <ArrowRight size={15} /></a>
-        </nav>
-      </header>
+
 
       <main>
         <section className="hero container">
@@ -230,7 +223,7 @@ export default function Home() {
         <section className="cta-section container scroll-reveal" id="apply"><div className="cta-inner"><div><p className="eyebrow">Hazırsan başlayalım</p><h2>Türkçede kendi<br /><em>sesini bul.</em></h2></div><div className="cta-action"><p>İlk görüşme, hedeflerini ve sana uygun çalışma şeklini konuştuğumuz kısa bir tanışma seansı.</p><button className="button button-primary" onClick={() => setApplyOpen(true)}>Başvuru formunu aç <ArrowRight size={17} /></button></div><div className="cta-decor">ü</div></div></section>
       </main>
 
-      <footer className="footer"><div className="container footer-inner"><Brand /><div className="footer-links"><a href="/dersler">Dersler</a><a href="/ogrenme">Öğrenme alanı</a><a href="/seviye-testi">Test merkezi</a><a href="/notlar">Notlar</a><a href="#apply">Başvuru</a></div><p>© 2026 Türkçe Akademi</p></div></footer>
+
       {applyOpen && <ApplyModal onClose={() => setApplyOpen(false)} />}{testOpen && <LevelTest onClose={() => setTestOpen(false)} />}
     </div>
   );
