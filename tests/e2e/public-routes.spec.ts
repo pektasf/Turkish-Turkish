@@ -1,0 +1,51 @@
+import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+type Route = { path: string; title: string };
+const manifestPath = fileURLToPath(new URL("../../public/manus-routes.json", import.meta.url));
+const routes = (JSON.parse(readFileSync(manifestPath, "utf8")) as { routes: Route[] }).routes;
+const responsiveWidths = [320, 390, 768, 1440];
+const notFoundHeading = /(?:sayfa|bulunamadı|bulunamadi|aradığınız|aradiginiz|404)/i;
+
+for (const route of routes) {
+  test(`public route ${route.path} renders its route marker and primary content`, async ({ page }) => {
+    await page.goto(route.path);
+    await expect(page.locator("[data-route]").first()).toHaveAttribute("data-route", route.path);
+    await expect(page.locator("main").first()).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
+  });
+}
+
+test("/404 renders the explicit Turkish not-found page", async ({ page }) => {
+  await page.goto("/404");
+  await expect(page).toHaveURL(/\/404$/);
+  await expect(page.locator('[data-not-found="true"]')).toBeVisible();
+  await expect(page.getByRole("heading", { name: notFoundHeading })).toBeVisible();
+});
+
+test("unknown paths preserve the URL and render the Turkish not-found contract", async ({ page }) => {
+  const unknownPath = "/e2e-bilinmeyen-yol-7f39";
+  await page.goto(unknownPath);
+  await expect(page).toHaveURL(new RegExp(`${unknownPath}$`));
+  await expect(page.locator('[data-not-found="true"]')).toBeVisible();
+  await expect(page.getByRole("heading", { name: notFoundHeading })).toBeVisible();
+});
+
+for (const route of routes) {
+  test(`public route ${route.path} has no horizontal overflow at supported widths`, async ({ page }) => {
+    for (const width of responsiveWidths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route.path);
+      await expect(page.locator("[data-route]").first()).toHaveAttribute("data-route", route.path);
+      const dimensions = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+      }));
+      expect(
+        dimensions.scrollWidth,
+        `${route.path} overflows at ${width}px: ${dimensions.scrollWidth}px > ${dimensions.innerWidth}px`,
+      ).toBeLessThanOrEqual(dimensions.innerWidth + 1);
+    }
+  });
+}

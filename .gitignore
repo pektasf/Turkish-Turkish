@@ -72,6 +72,10 @@ pids
 coverage/
 *.lcov
 
+# Playwright reports and failure artifacts
+playwright-report/
+test-results/
+
 # nyc test coverage
 .nyc_output
 
