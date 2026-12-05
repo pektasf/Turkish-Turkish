@@ -1,0 +1,12 @@
+import { ArrowLeft, ArrowRight, Search } from "lucide-react";
+import { useMemo, useState } from "react";
+import { learningFaq } from "@/data/learningFaq";
+
+export default function LearningFaq() {
+  const params = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
+  const requested = params.get("soru");
+  const [query, setQuery] = useState("");
+  const selected = learningFaq.find((item) => item.slug === requested);
+  const filtered = useMemo(() => learningFaq.filter((item) => `${item.question} ${item.answer} ${item.category}`.toLocaleLowerCase("tr-TR").includes(query.toLocaleLowerCase("tr-TR"))), [query]);
+  return <div className="subpage faq-page"><header className="subpage-header"><div className="container inner-hero"><p className="eyebrow"><span className="eyebrow-line" /> Öğrenme desteği</p><h1>Soru <em>cevap.</em></h1><p>A1-1 ve A1-2 dersleri için kısa, öğretici yanıtlar. Bu sayfa editoryal içeriktir; gönderi veya yorum almaz.</p></div></header><main className="container faq-main"><a className="faq-back" href="/ogrenme"><ArrowLeft size={15} /> Öğrenme alanına dön</a>{selected ? <article className="faq-answer" aria-labelledby="faq-title"><p className="eyebrow">{selected.category}</p><h2 id="faq-title">{selected.question}</h2><p>{selected.answer}</p><blockquote>{selected.example}</blockquote><a className="button button-primary" href={`/ogrenme?level=A1&unit=${selected.slug === "nereden-geliyorsun" || selected.slug === "memnun-oldum" ? "a1-1" : "a1-2"}&lesson=${selected.slug === "nereden-geliyorsun" || selected.slug === "memnun-oldum" ? "a1-tanisma" : "a1-2"}`}>İlgili dersi aç <ArrowRight size={15} /></a><p><a href="/soru-cevap">Tüm soru-cevapları gör</a></p></article> : <><label className="faq-search"><Search size={17} /><span className="visually-hidden">Soru ara</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Soru veya konu ara" /></label><div className="faq-list">{filtered.map((item) => <article className="faq-card" key={item.slug}><p className="eyebrow">{item.category}</p><h2><a href={`/soru-cevap?soru=${item.slug}`}>{item.question}</a></h2><p>{item.answer}</p><p className="faq-example">Örnek: {item.example}</p><a className="faq-more" href={`/soru-cevap?soru=${item.slug}`}>Yanıtı aç <ArrowRight size={14} /></a></article>)}{filtered.length === 0 && <p role="status">Bu aramayla eşleşen bir soru bulunamadı.</p>}</div></>}</main></div>;
+}

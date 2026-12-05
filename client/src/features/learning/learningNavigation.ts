@@ -15,6 +15,19 @@ export function getLearningLessonOrder(allLessons: Lesson[]): Lesson[] {
   return [...a1Route, ...allLessons.filter((lesson) => !a1RouteIdSet.has(lesson.id))];
 }
 
+export function getUnitTaskLesson(
+  unitId: string,
+  units: typeof a1Units,
+  allLessons: Lesson[],
+  isLocked: (lesson: Lesson) => boolean,
+): Lesson | null {
+  const unit = units.find((item) => item.id === unitId);
+  if (!unit) return null;
+  const lesson = allLessons.find((item) => item.id === unit.id)
+    ?? allLessons.find((item) => unit.lessonIds.includes(item.id));
+  return lesson && !isLocked(lesson) ? lesson : null;
+}
+
 export function getNextAvailableLesson(
   allLessons: Lesson[],
   currentLessonId: string,

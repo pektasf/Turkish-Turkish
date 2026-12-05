@@ -17,10 +17,11 @@ import LearningLibrary from "./pages/LearningLibrary";
 import WritingPractice from "./pages/WritingPractice";
 import SpeakingPractice from "./pages/SpeakingPractice";
 import Profile from "./pages/Profile";
+import LearningFaq from "./pages/LearningFaq";
 
-const pages = { Home, Courses, LevelTest, Notes, Curriculum, StudentDashboard, AdminDashboard, LearningLibrary, WritingPractice, SpeakingPractice, Profile };
+const pages = { Home, Courses, LevelTest, Notes, Curriculum, StudentDashboard, AdminDashboard, LearningLibrary, WritingPractice, SpeakingPractice, Profile, LearningFaq };
 // /ogrenme is still a member-audience route; only its outer chrome is shared for the guest sample flow.
-const publicShellPaths = new Set(["/", "/dersler", "/seviye-testi", "/mufredat", "/notlar", "/ogrenme", "/yazma", "/konusma"]);
+const publicShellPaths = new Set(["/", "/dersler", "/seviye-testi", "/mufredat", "/notlar", "/ogrenme", "/yazma", "/konusma", "/soru-cevap"]);
 
 function RoutePage({ route }: { route: AppRoute }) {
   const Page = pages[route.component];

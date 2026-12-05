@@ -10,7 +10,7 @@ export type SiteRoute = {
   authRequired?: boolean;
 };
 
-export type AppRoute = { path: string; component: "Home" | "Courses" | "LevelTest" | "Notes" | "Curriculum" | "StudentDashboard" | "AdminDashboard" | "LearningLibrary" | "WritingPractice" | "SpeakingPractice" | "Profile" };
+export type AppRoute = { path: string; component: "Home" | "Courses" | "LevelTest" | "Notes" | "Curriculum" | "StudentDashboard" | "AdminDashboard" | "LearningLibrary" | "WritingPractice" | "SpeakingPractice" | "Profile" | "LearningFaq" };
 
 /** Canonical inventory of actual page routes. `/404` is an error route, not content. */
 export const APP_ROUTES: readonly AppRoute[] = [
@@ -25,6 +25,7 @@ export const APP_ROUTES: readonly AppRoute[] = [
   { path: "/yazma", component: "WritingPractice" },
   { path: "/konusma", component: "SpeakingPractice" },
   { path: "/profil", component: "Profile" },
+  { path: "/soru-cevap", component: "LearningFaq" },
 ] as const;
 
 export type AppRoutePath = (typeof APP_ROUTES)[number]["path"];
@@ -36,6 +37,7 @@ export const siteRoutes: SiteRoute[] = [
   { path: "/dersler", label: "Dersler", audience: "public", phase: "live", primaryCta: "Başvuru yap" },
   { path: "/mufredat", label: "Müfredat", audience: "public", phase: "live", primaryCta: "A1 rotasını gör" },
   { path: "/notlar", label: "Notlar", audience: "public", phase: "live", primaryCta: "Notu oku" },
+  { path: "/soru-cevap", label: "Soru-cevap", audience: "public", phase: "live", primaryCta: "Yanıtları incele" },
   { path: "/seviye-testi", label: "Seviyeni ölç", audience: "public", phase: "live", primaryCta: "Teste başla" },
   { path: "/ogrenme", label: "Öğrenme alanı", audience: "member", phase: "live", primaryCta: "Kaldığın yerden devam et" },
   { path: "/yazma", label: "Yazma atölyesi", audience: "member", phase: "live", primaryCta: "Görev seç" },
