@@ -162,9 +162,9 @@ Ayrıntılı kararlar ve kaynaklar: `docs/product-architecture-expert-review.md`
 Güncel plan: [`docs/academy-execution-plan-2026-12.md`](docs/academy-execution-plan-2026-12.md)
 
 ### [ ] P1 — İlerleme ve beceri kanıtı omurgası
-- [ ] `profiles`, `learner_progress`, `skill_evidence`, `learning_events` veri sözleşmeleri migration/schema olarak eklenmeli.
-- [ ] Ders, etkinlik, deneme, beceri, kriter, rubrik sürümü ve içerik sürümü ayrıştırılmalı.
-- [ ] Server-side ownership, idempotency ve katalog allowlist testleri eklenmeli.
+- [x] `profiles`, `learner_progress`, `skill_evidence`, `learning_events` veri sözleşmeleri migration/schema olarak eklenmeli.
+- [x] Ders, etkinlik, deneme, beceri, kriter, rubrik sürümü ve içerik sürümü ayrıştırılmalı.
+- [x] Server-side ownership, idempotency ve katalog allowlist testleri eklenmeli.
 - [ ] Profil tercihleri, veri görünürlüğü ve guest merge sınırları yazılı ve testli olmalı.
 
 ### [ ] P2 — A1 beceri rotası ve tekrar

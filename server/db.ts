@@ -1,7 +1,7 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { applications, InsertApplication, InsertLessonProgress, InsertTestAttempt, InsertUser, lessonProgress, testAttempts, users } from "../drizzle/schema";
+import { applications, InsertApplication, InsertLearnerProgress, InsertLessonProgress, InsertProfile, InsertSkillEvidence, InsertTestAttempt, InsertUser, learnerProgress, learningEvents, lessonProgress, profiles, skillEvidence, testAttempts, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -194,4 +194,89 @@ export async function completeLessonForUser(progress: InsertLessonProgress) {
     eq(lessonProgress.lessonId, progress.lessonId),
   )).limit(1);
   return { id: inserted[0]?.id ?? 0, alreadyCompleted: true };
+}
+
+export async function getProfileForUser(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const result = await db.select().from(profiles).where(eq(profiles.userId, userId)).limit(1);
+  return result[0] ?? null;
+}
+
+export async function upsertProfileForUser(profile: InsertProfile) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.insert(profiles).values(profile).onDuplicateKeyUpdate({
+    set: {
+      nickname: profile.nickname,
+      learningGoal: profile.learningGoal,
+      targetLevel: profile.targetLevel,
+      uiLocale: profile.uiLocale,
+      notificationOptIn: profile.notificationOptIn,
+      visibility: profile.visibility,
+      updatedAt: new Date(),
+    },
+  });
+  return getProfileForUser(profile.userId);
+}
+
+export async function listLearnerProgressForUser(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  return db.select().from(learnerProgress).where(eq(learnerProgress.userId, userId)).orderBy(desc(learnerProgress.updatedAt));
+}
+
+export async function upsertLearnerProgressForUser(progress: InsertLearnerProgress) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const conditions = [eq(learnerProgress.userId, progress.userId), eq(learnerProgress.lessonId, progress.lessonId)];
+  if (progress.activityId === null || progress.activityId === undefined) {
+    conditions.push(isNull(learnerProgress.activityId));
+  } else {
+    conditions.push(eq(learnerProgress.activityId, progress.activityId));
+  }
+  const existing = await db.select({ id: learnerProgress.id }).from(learnerProgress).where(and(...conditions)).limit(1);
+  if (existing[0]) {
+    await db.update(learnerProgress).set({
+      status: progress.status,
+      lastAttemptId: progress.lastAttemptId,
+      reviewDueAt: progress.reviewDueAt,
+      contentVersion: progress.contentVersion,
+      updatedAt: new Date(),
+    }).where(eq(learnerProgress.id, existing[0].id));
+    return { id: existing[0].id, alreadyExisted: true };
+  }
+  const result = await db.insert(learnerProgress).values(progress);
+  return { id: Number(result[0].insertId), alreadyExisted: false };
+}
+
+export async function createSkillEvidenceForUser(evidence: InsertSkillEvidence) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const existing = await db.select({ id: skillEvidence.id }).from(skillEvidence).where(and(
+    eq(skillEvidence.userId, evidence.userId),
+    eq(skillEvidence.attemptId, evidence.attemptId),
+    eq(skillEvidence.criterion, evidence.criterion),
+  )).limit(1);
+  if (existing[0]) return { id: existing[0].id, alreadyExisted: true };
+  const result = await db.insert(skillEvidence).values(evidence);
+  return { id: Number(result[0].insertId), alreadyExisted: false };
+}
+
+export async function listSkillEvidenceForUser(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  return db.select().from(skillEvidence).where(eq(skillEvidence.userId, userId)).orderBy(desc(skillEvidence.createdAt)).limit(100);
+}
+
+export async function appendLearningEventForUser(event: typeof learningEvents.$inferInsert) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const existing = await db.select({ id: learningEvents.id }).from(learningEvents).where(and(
+    eq(learningEvents.userId, event.userId),
+    eq(learningEvents.idempotencyKey, event.idempotencyKey as string),
+  )).limit(1);
+  if (existing[0]) return { id: existing[0].id, alreadyExisted: true };
+  const result = await db.insert(learningEvents).values(event);
+  return { id: Number(result[0].insertId), alreadyExisted: false };
 }

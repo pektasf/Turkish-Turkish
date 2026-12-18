@@ -2,10 +2,12 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { adminProcedure, protectedProcedure, publicProcedure, router } from "./_core/trpc";
-import { completeLessonForUser, createApplication, createTestAttempt, listApplications, listLessonProgressForUser, listTestAttempts, listTestAttemptsForUser } from "./db";
+import { appendLearningEventForUser, completeLessonForUser, createApplication, createSkillEvidenceForUser, createTestAttempt, getProfileForUser, listApplications, listLearnerProgressForUser, listLessonProgressForUser, listSkillEvidenceForUser, listTestAttempts, listTestAttemptsForUser, upsertLearnerProgressForUser, upsertProfileForUser } from "./db";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { canCompleteLesson, getLearningLesson } from "./learningCatalog";
+import { learningEvents } from "../drizzle/schema";
+import { learnerProgressSchema, learningEventSchema, profileUpdateSchema, skillEvidenceSchema } from "./academyDomain";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -77,6 +79,45 @@ export const appRouter = router({
         }
         return completeLessonForUser({ userId: ctx.user.id, lessonId: lesson.id });
       }),
+  }),
+
+  academy: router({
+    profile: router({
+      mine: protectedProcedure.query(({ ctx }) => getProfileForUser(ctx.user.id)),
+      update: protectedProcedure.input(profileUpdateSchema).mutation(async ({ ctx, input }) => {
+        const current = await getProfileForUser(ctx.user.id);
+        return upsertProfileForUser({
+          userId: ctx.user.id,
+          nickname: input.nickname === undefined ? current?.nickname ?? null : input.nickname,
+          learningGoal: input.learningGoal === undefined ? current?.learningGoal ?? null : input.learningGoal,
+          targetLevel: input.targetLevel === undefined ? current?.targetLevel ?? null : input.targetLevel,
+          uiLocale: input.uiLocale ?? current?.uiLocale ?? "tr",
+          notificationOptIn: input.notificationOptIn === undefined ? current?.notificationOptIn ?? 1 : input.notificationOptIn ? 1 : 0,
+          visibility: input.visibility ?? current?.visibility ?? "private",
+        });
+      }),
+    }),
+    progress: router({
+      mine: protectedProcedure.query(({ ctx }) => listLearnerProgressForUser(ctx.user.id)),
+      upsert: protectedProcedure.input(learnerProgressSchema).mutation(({ ctx, input }) => {
+        if (!getLearningLesson(input.lessonId)) throw new TRPCError({ code: "BAD_REQUEST", message: "Ders yayımlanmış öğrenme kataloğunda bulunmuyor." });
+        return upsertLearnerProgressForUser({ ...input, userId: ctx.user.id });
+      }),
+    }),
+    evidence: router({
+      mine: protectedProcedure.query(({ ctx }) => listSkillEvidenceForUser(ctx.user.id)),
+      create: protectedProcedure.input(skillEvidenceSchema).mutation(({ ctx, input }) => {
+        if (!getLearningLesson(input.lessonId)) throw new TRPCError({ code: "BAD_REQUEST", message: "Ders yayımlanmış öğrenme kataloğunda bulunmuyor." });
+        return createSkillEvidenceForUser({ ...input, userId: ctx.user.id });
+      }),
+    }),
+    events: router({
+      append: protectedProcedure.input(learningEventSchema).mutation(({ ctx, input }) => appendLearningEventForUser({
+        ...input,
+        userId: ctx.user.id,
+        metadata: input.metadata ? JSON.stringify(input.metadata) : null,
+      } as typeof learningEvents.$inferInsert)),
+    }),
   }),
 
   admin: router({

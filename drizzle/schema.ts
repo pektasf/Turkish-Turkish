@@ -125,6 +125,7 @@ export type InsertSkillEvidence = typeof skillEvidence.$inferInsert;
 export const learningEvents = mysqlTable("learning_events", {
   id: int("id").autoincrement().primaryKey(),
   userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  idempotencyKey: varchar("idempotencyKey", { length: 120 }),
   lessonId: varchar("lessonId", { length: 80 }),
   activityId: varchar("activityId", { length: 120 }),
   attemptId: varchar("attemptId", { length: 80 }),
@@ -133,7 +134,9 @@ export const learningEvents = mysqlTable("learning_events", {
   contentVersion: varchar("contentVersion", { length: 40 }),
   metadata: text("metadata"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
-});
+}, table => ({
+  userIdempotencyUnique: uniqueIndex("learning_events_user_idempotency_unique").on(table.userId, table.idempotencyKey),
+}));
 
 export type LearningEvent = typeof learningEvents.$inferSelect;
 export type InsertLearningEvent = typeof learningEvents.$inferInsert;

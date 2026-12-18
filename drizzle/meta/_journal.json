@@ -43,6 +43,13 @@
       "when": 1796322960000,
       "tag": "0005_academy_progress",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1796323140000,
+      "tag": "0006_learning_event_idempotency",
+      "breakpoints": true
     }
   ]
 }
