@@ -1,4 +1,4 @@
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, isNull, lte } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
 import { applications, InsertApplication, InsertLearnerProgress, InsertLessonProgress, InsertProfile, InsertSkillEvidence, InsertTestAttempt, InsertUser, learnerProgress, learningEvents, lessonProgress, profiles, skillEvidence, testAttempts, users } from "../drizzle/schema";
@@ -226,6 +226,15 @@ export async function listLearnerProgressForUser(userId: number) {
   return db.select().from(learnerProgress).where(eq(learnerProgress.userId, userId)).orderBy(desc(learnerProgress.updatedAt));
 }
 
+export async function listReviewQueueForUser(userId: number, now = new Date()) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  return db.select().from(learnerProgress).where(and(
+    eq(learnerProgress.userId, userId),
+    lte(learnerProgress.reviewDueAt, now),
+  )).orderBy(learnerProgress.reviewDueAt).limit(100);
+}
+
 export async function upsertLearnerProgressForUser(progress: InsertLearnerProgress) {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
@@ -241,6 +250,8 @@ export async function upsertLearnerProgressForUser(progress: InsertLearnerProgre
       status: progress.status,
       lastAttemptId: progress.lastAttemptId,
       reviewDueAt: progress.reviewDueAt,
+      reviewCount: progress.reviewCount,
+      reviewIntervalDays: progress.reviewIntervalDays,
       contentVersion: progress.contentVersion,
       updatedAt: new Date(),
     }).where(eq(learnerProgress.id, existing[0].id));

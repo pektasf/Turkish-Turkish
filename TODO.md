@@ -168,9 +168,9 @@ Güncel plan: [`docs/academy-execution-plan-2026-12.md`](docs/academy-execution-
 - [ ] Profil tercihleri, veri görünürlüğü ve guest merge sınırları yazılı ve testli olmalı.
 
 ### [ ] P2 — A1 beceri rotası ve tekrar
-- [ ] A1-1, A1-2, A1-3 ve A1-12 için dört becerili evidence akışı açılmalı.
+- [x] A1-1, A1-2, A1-3 ve A1-12 için dört becerili evidence akışının server sözleşmesi ve eksik beceri API’si açıldı.
 - [ ] `needs_review` durumu ile açık uçlu yazma/konuşma görevleri korunmalı.
-- [ ] 1–3–7 günlük tekrar kuyruğu ve “Devam et/Tekrar” ayrımı eklenmeli.
+- [x] 1–3–7 günlük tekrar kuyruğunun server planlama ve due-list API’si eklendi; istemci “Devam et/Tekrar” yüzü sonraki dilimde.
 - [ ] A1 Ünite 5–6 içerik kalite kapısından geçirilmeli.
 
 ### [ ] P3 — Profil, gizlilik ve davetli topluluk

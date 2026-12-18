@@ -89,6 +89,8 @@ export const learnerProgress = mysqlTable("learner_progress", {
   status: varchar("status", { length: 24 }).default("in_progress").notNull(),
   lastAttemptId: varchar("lastAttemptId", { length: 80 }),
   reviewDueAt: timestamp("reviewDueAt"),
+  reviewCount: int("reviewCount").default(0).notNull(),
+  reviewIntervalDays: int("reviewIntervalDays").default(0).notNull(),
   contentVersion: varchar("contentVersion", { length: 40 }).default("v1").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),

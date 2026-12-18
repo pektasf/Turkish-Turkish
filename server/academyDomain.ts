@@ -18,6 +18,12 @@ export const learnerProgressSchema = z.object({
   contentVersion: z.string().trim().min(1).max(40).default("v1"),
 }).strict();
 
+export const reviewScheduleSchema = z.object({
+  lessonId: z.string().trim().min(1).max(80),
+  activityId: z.string().trim().min(1).max(120).nullable().optional(),
+  outcome: z.enum(["again", "hard", "good"]),
+}).strict();
+
 export const skillEvidenceSchema = z.object({
   lessonId: z.string().trim().min(1).max(80),
   activityId: z.string().trim().min(1).max(120),

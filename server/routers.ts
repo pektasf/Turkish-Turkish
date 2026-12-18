@@ -2,12 +2,15 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { adminProcedure, protectedProcedure, publicProcedure, router } from "./_core/trpc";
-import { appendLearningEventForUser, completeLessonForUser, createApplication, createSkillEvidenceForUser, createTestAttempt, getProfileForUser, listApplications, listLearnerProgressForUser, listLessonProgressForUser, listSkillEvidenceForUser, listTestAttempts, listTestAttemptsForUser, upsertLearnerProgressForUser, upsertProfileForUser } from "./db";
+import { appendLearningEventForUser, completeLessonForUser, createApplication, createSkillEvidenceForUser, createTestAttempt, getProfileForUser, listApplications, listLearnerProgressForUser, listLessonProgressForUser, listReviewQueueForUser, listSkillEvidenceForUser, listTestAttempts, listTestAttemptsForUser, upsertLearnerProgressForUser, upsertProfileForUser } from "./db";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { canCompleteLesson, getLearningLesson } from "./learningCatalog";
 import { learningEvents } from "../drizzle/schema";
 import { learnerProgressSchema, learningEventSchema, profileUpdateSchema, skillEvidenceSchema } from "./academyDomain";
+import { reviewScheduleSchema } from "./academyDomain";
+import { A1_SKILLS, A1_SKILL_PILOT_LESSONS, getMissingA1Skills, isA1SkillPilotLesson } from "./a1SkillRoute";
+import { scheduleReview } from "./reviewSchedule";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -104,11 +107,47 @@ export const appRouter = router({
         return upsertLearnerProgressForUser({ ...input, userId: ctx.user.id });
       }),
     }),
+    skills: router({
+      forLesson: protectedProcedure.input(z.object({ lessonId: z.string().trim().min(1).max(80) })).query(async ({ ctx, input }) => {
+        if (!getLearningLesson(input.lessonId)) throw new TRPCError({ code: "BAD_REQUEST", message: "Ders yayımlanmış öğrenme kataloğunda bulunmuyor." });
+        const evidence = await listSkillEvidenceForUser(ctx.user.id);
+        const lessonEvidence = evidence.filter(item => item.lessonId === input.lessonId);
+        const evidencedSkills = lessonEvidence.filter(item => item.status === "reviewed" || item.status === "mastered").map(item => item.skill);
+        return {
+          lessonId: input.lessonId,
+          pilot: isA1SkillPilotLesson(input.lessonId),
+          pilotLessons: A1_SKILL_PILOT_LESSONS,
+          requiredSkills: isA1SkillPilotLesson(input.lessonId) ? A1_SKILLS : [],
+          evidencedSkills: [...new Set(evidencedSkills)],
+          missingSkills: getMissingA1Skills(input.lessonId, evidencedSkills),
+          evidence: lessonEvidence,
+        };
+      }),
+    }),
     evidence: router({
       mine: protectedProcedure.query(({ ctx }) => listSkillEvidenceForUser(ctx.user.id)),
       create: protectedProcedure.input(skillEvidenceSchema).mutation(({ ctx, input }) => {
         if (!getLearningLesson(input.lessonId)) throw new TRPCError({ code: "BAD_REQUEST", message: "Ders yayımlanmış öğrenme kataloğunda bulunmuyor." });
         return createSkillEvidenceForUser({ ...input, userId: ctx.user.id });
+      }),
+    }),
+    review: router({
+      mine: protectedProcedure.query(({ ctx }) => listReviewQueueForUser(ctx.user.id)),
+      schedule: protectedProcedure.input(reviewScheduleSchema).mutation(async ({ ctx, input }) => {
+        if (!getLearningLesson(input.lessonId)) throw new TRPCError({ code: "BAD_REQUEST", message: "Ders yayımlanmış öğrenme kataloğunda bulunmuyor." });
+        const current = (await listLearnerProgressForUser(ctx.user.id)).find(item => item.lessonId === input.lessonId && (item.activityId ?? null) === (input.activityId ?? null));
+        const next = scheduleReview(input.outcome, current?.reviewCount ?? 0);
+        return upsertLearnerProgressForUser({
+          userId: ctx.user.id,
+          lessonId: input.lessonId,
+          activityId: input.activityId ?? null,
+          status: next.status,
+          lastAttemptId: current?.lastAttemptId ?? null,
+          reviewDueAt: next.reviewDueAt,
+          reviewCount: next.reviewCount,
+          reviewIntervalDays: next.reviewIntervalDays,
+          contentVersion: current?.contentVersion ?? "v1",
+        });
       }),
     }),
     events: router({
