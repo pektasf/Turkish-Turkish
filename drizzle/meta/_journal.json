@@ -36,6 +36,13 @@
       "when": 1796302534033,
       "tag": "0004_smart_proteus",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1796322960000,
+      "tag": "0005_academy_progress",
+      "breakpoints": true
     }
   ]
 }

@@ -156,3 +156,31 @@ Ayrıntılı kararlar ve kaynaklar: `docs/product-architecture-expert-review.md`
 ### Takip notu şablonu
 
 - [ ] Her tamamlanan dilim için değişen dosyalar, çalıştırılan testler ve sonuç, bilinen sınırlamalar ve sonraki adım yazılmalı.
+
+## 2026-12-18 — Onaylı gerçek akademi yürütmesi
+
+Güncel plan: [`docs/academy-execution-plan-2026-12.md`](docs/academy-execution-plan-2026-12.md)
+
+### [ ] P1 — İlerleme ve beceri kanıtı omurgası
+- [ ] `profiles`, `learner_progress`, `skill_evidence`, `learning_events` veri sözleşmeleri migration/schema olarak eklenmeli.
+- [ ] Ders, etkinlik, deneme, beceri, kriter, rubrik sürümü ve içerik sürümü ayrıştırılmalı.
+- [ ] Server-side ownership, idempotency ve katalog allowlist testleri eklenmeli.
+- [ ] Profil tercihleri, veri görünürlüğü ve guest merge sınırları yazılı ve testli olmalı.
+
+### [ ] P2 — A1 beceri rotası ve tekrar
+- [ ] A1-1, A1-2, A1-3 ve A1-12 için dört becerili evidence akışı açılmalı.
+- [ ] `needs_review` durumu ile açık uçlu yazma/konuşma görevleri korunmalı.
+- [ ] 1–3–7 günlük tekrar kuyruğu ve “Devam et/Tekrar” ayrımı eklenmeli.
+- [ ] A1 Ünite 5–6 içerik kalite kapısından geçirilmeli.
+
+### [ ] P3 — Profil, gizlilik ve davetli topluluk
+- [ ] Server-side profil ve export/delete akışları eklenmeli.
+- [ ] Davetli sınıf/kanal, text-only gönderi, tek katman yorum ve RBAC eklenmeli.
+- [ ] Report/block/mute/audit hazır olmadan public feed açılmamalı.
+
+### [ ] P4–P6 — Öğretmen, ticari katman ve uluslararasılaşma
+- [ ] Atanmış sınıf kapsamlı öğretmen görünümü ve rubrik geri bildirimi.
+- [ ] Plan/entitlement, ödeme, iade/iptal, canlı ders ve rezervasyon.
+- [ ] Tek hedef pazar için çok dilli arayüz ve öğretmen denetimli kişiselleştirme.
+
+Her dilim kabul kriteri → test → uygulama → check/test/build → mobil/klavye kontrolü → ayrı commit sırasıyla ilerletilecek.

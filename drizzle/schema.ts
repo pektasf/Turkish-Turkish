@@ -64,3 +64,76 @@ export const lessonProgress = mysqlTable("lesson_progress", {
 
 export type LessonProgress = typeof lessonProgress.$inferSelect;
 export type InsertLessonProgress = typeof lessonProgress.$inferInsert;
+
+export const profiles = mysqlTable("profiles", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }).unique(),
+  nickname: varchar("nickname", { length: 80 }),
+  learningGoal: varchar("learningGoal", { length: 240 }),
+  targetLevel: varchar("targetLevel", { length: 16 }),
+  uiLocale: varchar("uiLocale", { length: 16 }).default("tr").notNull(),
+  notificationOptIn: int("notificationOptIn").default(1).notNull(),
+  visibility: varchar("visibility", { length: 24 }).default("private").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Profile = typeof profiles.$inferSelect;
+export type InsertProfile = typeof profiles.$inferInsert;
+
+export const learnerProgress = mysqlTable("learner_progress", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  lessonId: varchar("lessonId", { length: 80 }).notNull(),
+  activityId: varchar("activityId", { length: 120 }),
+  status: varchar("status", { length: 24 }).default("in_progress").notNull(),
+  lastAttemptId: varchar("lastAttemptId", { length: 80 }),
+  reviewDueAt: timestamp("reviewDueAt"),
+  contentVersion: varchar("contentVersion", { length: 40 }).default("v1").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  userLessonActivityUnique: uniqueIndex("learner_progress_user_lesson_activity_unique").on(table.userId, table.lessonId, table.activityId),
+}));
+
+export type LearnerProgress = typeof learnerProgress.$inferSelect;
+export type InsertLearnerProgress = typeof learnerProgress.$inferInsert;
+
+export const skillEvidence = mysqlTable("skill_evidence", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  lessonId: varchar("lessonId", { length: 80 }).notNull(),
+  activityId: varchar("activityId", { length: 120 }).notNull(),
+  attemptId: varchar("attemptId", { length: 80 }).notNull(),
+  skill: varchar("skill", { length: 24 }).notNull(),
+  criterion: varchar("criterion", { length: 120 }).notNull(),
+  status: varchar("status", { length: 24 }).default("needs_review").notNull(),
+  rubricVersion: varchar("rubricVersion", { length: 40 }).notNull(),
+  contentVersion: varchar("contentVersion", { length: 40 }).notNull(),
+  evidenceRef: varchar("evidenceRef", { length: 255 }),
+  reviewDueAt: timestamp("reviewDueAt"),
+  reviewedBy: int("reviewedBy").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  evidenceAttemptCriterionUnique: uniqueIndex("skill_evidence_attempt_criterion_unique").on(table.userId, table.attemptId, table.criterion),
+}));
+
+export type SkillEvidence = typeof skillEvidence.$inferSelect;
+export type InsertSkillEvidence = typeof skillEvidence.$inferInsert;
+
+export const learningEvents = mysqlTable("learning_events", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  lessonId: varchar("lessonId", { length: 80 }),
+  activityId: varchar("activityId", { length: 120 }),
+  attemptId: varchar("attemptId", { length: 80 }),
+  eventType: varchar("eventType", { length: 40 }).notNull(),
+  skill: varchar("skill", { length: 24 }),
+  contentVersion: varchar("contentVersion", { length: 40 }),
+  metadata: text("metadata"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type LearningEvent = typeof learningEvents.$inferSelect;
+export type InsertLearningEvent = typeof learningEvents.$inferInsert;

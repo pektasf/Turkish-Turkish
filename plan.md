@@ -166,3 +166,7 @@ Bu bölüm sonradan eklenmiştir; yukarıdaki içerik silinmemiştir. Yeni anlat
 5. "Ürün ilkeleri" bölümündeki "yeni kullanıcı için tek ana CTA 'Örnek derse başla'" ilkesi doğrudur; mevcut hero bu ilkeyi ihlal ediyor (`a1-1` diye bir ders kimliği yok). Düzeltme P0-3'te.
 6. "P0 mevcut kodlama sırası" tamamlanmıştır; `plan-v2` P0'ı yeni kapsamla (ortak shell, 404, örnek ders, 12 durak çerçevesi) yeniden tanımlar.
 7. "A1 içerik hattı — Ünite 5–6" bölümündeki "yol haritasındaki 24 ders sayısı" ile güncel 12 ünite / 12 durak modeli çelişiyor. `plan-v2` 12 durağı esas alır; ünite başına 1 görev dersi + ek pratik kararı P1-1'de verilir.
+
+## 2026-12-18 aktif yürütme planı
+
+Bu dosyanın önceki tarihli faz notları korunmuştur. Güncel geliştirme sırası ve çıkış kapıları için [Onaylı Akademi Uygulama Planı](docs/academy-execution-plan-2026-12.md) esas alınır. Kullanıcı tüm ürün katmanlarının geliştirilmesine onay vermiştir; uygulama yine de öğrenme çekirdeği, ilerleme/kanıt ve güvenlik kapıları geçilmeden topluluk, öğretmen ve ödeme özelliklerini üretim özelliği gibi açmayacaktır.
