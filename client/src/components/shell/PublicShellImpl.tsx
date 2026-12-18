@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { getShellPolicy, getVisibleNavigation } from "@/navigation/shellPolicy";
+import { MOBILE_MENU_ID } from "@/navigation/mobileMenu";
 import { startLogin } from "@/const";
 import { SAMPLE_LESSON_ROUTE } from "@/features/learning/learningUrl";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useActivePath } from "@/navigation/useActivePath";
 
-const MENU_ID = "public-site-menu";
+const MENU_ID = MOBILE_MENU_ID;
 
 export function MobileMenu({ onNavigate, activePath, onLogin, isAuthenticated }: { onNavigate: () => void; activePath: string; onLogin: () => void; isAuthenticated: boolean }) {
   const policy = getShellPolicy(activePath);
