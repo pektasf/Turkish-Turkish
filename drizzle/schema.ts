@@ -308,3 +308,89 @@ export const teacherAuditEvents = mysqlTable("teacher_audit_events", {
   metadata: text("metadata"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
+
+export const academyPlans = mysqlTable("academy_plans", {
+  id: int("id").autoincrement().primaryKey(),
+  code: varchar("code", { length: 40 }).notNull().unique(),
+  name: varchar("name", { length: 120 }).notNull(),
+  currency: varchar("currency", { length: 3 }).notNull().default("EUR"),
+  priceMinor: int("priceMinor").notNull().default(0),
+  billingInterval: varchar("billingInterval", { length: 16 }).notNull().default("month"),
+  active: int("active").notNull().default(1),
+  metadata: text("metadata"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AcademyPlan = typeof academyPlans.$inferSelect;
+export type InsertAcademyPlan = typeof academyPlans.$inferInsert;
+
+export const userEntitlements = mysqlTable("user_entitlements", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  planId: int("planId").notNull().references(() => academyPlans.id, { onDelete: "restrict" }),
+  status: varchar("status", { length: 24 }).notNull().default("active"),
+  source: varchar("source", { length: 24 }).notNull().default("manual"),
+  providerCustomerId: varchar("providerCustomerId", { length: 120 }),
+  providerSubscriptionId: varchar("providerSubscriptionId", { length: 120 }),
+  currentPeriodEnd: timestamp("currentPeriodEnd"),
+  revokedAt: timestamp("revokedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  providerSubscriptionUnique: uniqueIndex("user_entitlements_provider_subscription_unique").on(table.providerSubscriptionId),
+}));
+
+export type UserEntitlement = typeof userEntitlements.$inferSelect;
+export type InsertUserEntitlement = typeof userEntitlements.$inferInsert;
+
+export const paymentWebhookEvents = mysqlTable("payment_webhook_events", {
+  id: int("id").autoincrement().primaryKey(),
+  provider: varchar("provider", { length: 24 }).notNull(),
+  providerEventId: varchar("providerEventId", { length: 160 }).notNull(),
+  eventType: varchar("eventType", { length: 80 }).notNull(),
+  status: varchar("status", { length: 24 }).notNull().default("received"),
+  payload: text("payload").notNull(),
+  processedAt: timestamp("processedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, table => ({
+  providerEventUnique: uniqueIndex("payment_webhook_provider_event_unique").on(table.provider, table.providerEventId),
+}));
+
+export const paymentTransactions = mysqlTable("payment_transactions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  entitlementId: int("entitlementId").references(() => userEntitlements.id, { onDelete: "set null" }),
+  provider: varchar("provider", { length: 24 }).notNull(),
+  providerPaymentId: varchar("providerPaymentId", { length: 160 }).notNull(),
+  amountMinor: int("amountMinor").notNull(),
+  currency: varchar("currency", { length: 3 }).notNull(),
+  status: varchar("status", { length: 24 }).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, table => ({
+  providerPaymentUnique: uniqueIndex("payment_transactions_provider_payment_unique").on(table.provider, table.providerPaymentId),
+}));
+
+export const liveLessons = mysqlTable("live_lessons", {
+  id: int("id").autoincrement().primaryKey(),
+  teacherId: int("teacherId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  classId: int("classId").references(() => academyClasses.id, { onDelete: "set null" }),
+  title: varchar("title", { length: 160 }).notNull(),
+  startsAt: timestamp("startsAt").notNull(),
+  endsAt: timestamp("endsAt").notNull(),
+  capacity: int("capacity").notNull().default(1),
+  status: varchar("status", { length: 24 }).notNull().default("scheduled"),
+  providerMeetingRef: varchar("providerMeetingRef", { length: 160 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const liveLessonBookings = mysqlTable("live_lesson_bookings", {
+  id: int("id").autoincrement().primaryKey(),
+  liveLessonId: int("liveLessonId").notNull().references(() => liveLessons.id, { onDelete: "cascade" }),
+  learnerId: int("learnerId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  status: varchar("status", { length: 24 }).notNull().default("reserved"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  cancelledAt: timestamp("cancelledAt"),
+}, table => ({
+  lessonLearnerUnique: uniqueIndex("live_lesson_bookings_lesson_learner_unique").on(table.liveLessonId, table.learnerId),
+}));

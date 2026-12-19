@@ -1,12 +1,13 @@
 import { COOKIE_NAME } from "@shared/const";
+import { eq } from "drizzle-orm";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { adminProcedure, protectedProcedure, publicProcedure, router, teacherProcedure } from "./_core/trpc";
-import { appendLearningEventForUser, completeLessonForUser, createApplication, createCommunityCommentForUser, createCommunityPostForUser, createSkillEvidenceForUser, createTeacherFeedbackForLearner, createTestAttempt, deleteUserAccount, exportUserData, getAssignedLearnerOverview, getProfileForUser, listApplications, listCommunityChannelsForUser, listCommunityPostsForUser, listLearnerProgressForUser, listLessonProgressForUser, listReviewQueueForUser, listSkillEvidenceForUser, listTeacherAssignmentsForUser, listTeacherReviewQueue, listTestAttempts, listTestAttemptsForUser, upsertLearnerProgressForUser, upsertProfileForUser } from "./db";
+import { academyPlans, learningEvents } from "../drizzle/schema";
+import { appendLearningEventForUser, completeLessonForUser, createApplication, createCommunityCommentForUser, createCommunityPostForUser, createSkillEvidenceForUser, createTeacherFeedbackForLearner, createTestAttempt, deleteUserAccount, exportUserData, getAssignedLearnerOverview, getDb, getProfileForUser, listApplications, listCommunityChannelsForUser, listCommunityPostsForUser, listLearnerProgressForUser, listLessonProgressForUser, listReviewQueueForUser, listSkillEvidenceForUser, listTeacherAssignmentsForUser, listTeacherReviewQueue, listTestAttempts, listTestAttemptsForUser, listUserEntitlements, upsertLearnerProgressForUser, upsertProfileForUser } from "./db";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { canCompleteLesson, getLearningLesson } from "./learningCatalog";
-import { learningEvents } from "../drizzle/schema";
 import { deleteProfileSchema, guestMergeSchema, learnerProgressSchema, learningEventSchema, profileUpdateSchema, skillEvidenceSchema, teacherFeedbackSchema } from "./academyDomain";
 import { reviewScheduleSchema } from "./academyDomain";
 import { A1_SKILLS, A1_SKILL_PILOT_LESSONS, getMissingA1Skills, isA1SkillPilotLesson } from "./a1SkillRoute";
@@ -202,6 +203,15 @@ export const appRouter = router({
       if (result === null) throw new TRPCError({ code: "FORBIDDEN", message: "Bu gönderiye yorum yazma iznin yok." });
       return result;
     }),
+  }),
+
+  billing: router({
+    plans: publicProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error("Database is not available");
+      return db.select().from(academyPlans).where(eq(academyPlans.active, 1)).orderBy(academyPlans.priceMinor);
+    }),
+    mine: protectedProcedure.query(({ ctx }) => listUserEntitlements(ctx.user.id)),
   }),
 
   teacher: router({

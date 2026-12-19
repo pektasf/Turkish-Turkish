@@ -180,7 +180,7 @@ Güncel plan: [`docs/academy-execution-plan-2026-12.md`](docs/academy-execution-
 
 ### [ ] P4–P6 — Öğretmen, ticari katman ve uluslararasılaşma
 - [x] Atanmış öğrenci kapsamlı salt-okunur öğretmen görünümü, aktif assignment kontrolü, ayrı `teacher` rolü ve auditli rubrik geri bildirimi server API olarak eklendi; öğretmen UI, görev atama ve SLA kuyruğu sonraki dilimde.
-- [ ] Plan/entitlement, ödeme, iade/iptal, canlı ders ve rezervasyon.
+- [x] Plan/entitlement sözleşmesi, webhook event idempotency modeli ve canlı ders/rezervasyon veri şeması eklendi; gerçek sağlayıcı checkout, iade/iptal ve canlı toplantı entegrasyonu sonraki dilimde.
 - [ ] Tek hedef pazar için çok dilli arayüz ve öğretmen denetimli kişiselleştirme.
 
 Her dilim kabul kriteri → test → uygulama → check/test/build → mobil/klavye kontrolü → ayrı commit sırasıyla ilerletilecek.

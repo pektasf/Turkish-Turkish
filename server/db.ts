@@ -1,7 +1,7 @@
 import { and, desc, eq, isNull, lte } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { applications, classChannels, classComments, classMemberships, classPosts, InsertApplication, InsertClassComment, InsertClassPost, InsertLearnerProgress, InsertLessonProgress, InsertProfile, InsertSkillEvidence, InsertTeacherFeedback, InsertTestAttempt, InsertUser, learnerProgress, learningEvents, lessonProgress, profiles, skillEvidence, teacherAssignments, teacherAuditEvents, teacherFeedback, testAttempts, users } from "../drizzle/schema";
+import { academyPlans, applications, classChannels, classComments, classMemberships, classPosts, InsertApplication, InsertClassComment, InsertClassPost, InsertLearnerProgress, InsertLessonProgress, InsertProfile, InsertSkillEvidence, InsertTeacherFeedback, InsertTestAttempt, InsertUser, learnerProgress, learningEvents, lessonProgress, paymentWebhookEvents, profiles, skillEvidence, teacherAssignments, teacherAuditEvents, teacherFeedback, testAttempts, userEntitlements, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -347,6 +347,31 @@ export async function createTeacherFeedbackForLearner(feedback: InsertTeacherFee
     metadata: JSON.stringify({ skill: feedback.skill, criterion: feedback.criterion }),
   });
   return { id: Number(result[0].insertId) };
+}
+
+export async function listUserEntitlements(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  return db.select({ entitlement: userEntitlements, plan: academyPlans }).from(userEntitlements)
+    .innerJoin(academyPlans, eq(academyPlans.id, userEntitlements.planId))
+    .where(eq(userEntitlements.userId, userId)).orderBy(desc(userEntitlements.createdAt));
+}
+
+export async function recordPaymentWebhookEvent(event: {
+  provider: string;
+  providerEventId: string;
+  eventType: string;
+  payload: string;
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const existing = await db.select({ id: paymentWebhookEvents.id, status: paymentWebhookEvents.status }).from(paymentWebhookEvents).where(and(
+    eq(paymentWebhookEvents.provider, event.provider),
+    eq(paymentWebhookEvents.providerEventId, event.providerEventId),
+  )).limit(1);
+  if (existing[0]) return { id: existing[0].id, alreadyReceived: true, status: existing[0].status };
+  const result = await db.insert(paymentWebhookEvents).values({ ...event, status: "received" });
+  return { id: Number(result[0].insertId), alreadyReceived: false, status: "received" as const };
 }
 
 export async function listLearnerProgressForUser(userId: number) {
