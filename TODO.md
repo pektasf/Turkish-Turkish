@@ -179,7 +179,7 @@ Güncel plan: [`docs/academy-execution-plan-2026-12.md`](docs/academy-execution-
 - [ ] Report/block/mute/audit hazır olmadan public feed açılmamalı.
 
 ### [ ] P4–P6 — Öğretmen, ticari katman ve uluslararasılaşma
-- [ ] Atanmış sınıf kapsamlı öğretmen görünümü ve rubrik geri bildirimi.
+- [x] Atanmış öğrenci kapsamlı salt-okunur öğretmen görünümü, aktif assignment kontrolü, ayrı `teacher` rolü ve auditli rubrik geri bildirimi server API olarak eklendi; öğretmen UI, görev atama ve SLA kuyruğu sonraki dilimde.
 - [ ] Plan/entitlement, ödeme, iade/iptal, canlı ders ve rezervasyon.
 - [ ] Tek hedef pazar için çok dilli arayüz ve öğretmen denetimli kişiselleştirme.
 

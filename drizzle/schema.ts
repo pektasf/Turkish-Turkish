@@ -16,7 +16,7 @@ export const users = mysqlTable("users", {
   name: text("name"),
   email: varchar("email", { length: 320 }),
   loginMethod: varchar("loginMethod", { length: 64 }),
-  role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
+  role: mysqlEnum("role", ["user", "teacher", "content-editor", "support-readonly", "admin"]).default("user").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
@@ -253,5 +253,58 @@ export const communityNotifications = mysqlTable("community_notifications", {
   entityType: varchar("entityType", { length: 40 }),
   entityId: int("entityId"),
   readAt: timestamp("readAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const teacherAssignments = mysqlTable("teacher_assignments", {
+  id: int("id").autoincrement().primaryKey(),
+  teacherId: int("teacherId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  learnerId: int("learnerId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  classId: int("classId").references(() => academyClasses.id, { onDelete: "set null" }),
+  status: varchar("status", { length: 24 }).default("active").notNull(),
+  assignedAt: timestamp("assignedAt").defaultNow().notNull(),
+  endedAt: timestamp("endedAt"),
+}, table => ({
+  teacherLearnerClassUnique: uniqueIndex("teacher_assignments_teacher_learner_class_unique").on(table.teacherId, table.learnerId, table.classId),
+}));
+
+export type TeacherAssignment = typeof teacherAssignments.$inferSelect;
+export type InsertTeacherAssignment = typeof teacherAssignments.$inferInsert;
+
+export const teacherFeedback = mysqlTable("teacher_feedback", {
+  id: int("id").autoincrement().primaryKey(),
+  teacherId: int("teacherId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  learnerId: int("learnerId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  evidenceId: int("evidenceId").references(() => skillEvidence.id, { onDelete: "set null" }),
+  skill: varchar("skill", { length: 24 }).notNull(),
+  criterion: varchar("criterion", { length: 120 }).notNull(),
+  body: text("body").notNull(),
+  status: varchar("status", { length: 24 }).default("published").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type TeacherFeedback = typeof teacherFeedback.$inferSelect;
+export type InsertTeacherFeedback = typeof teacherFeedback.$inferInsert;
+
+export const teacherTaskAssignments = mysqlTable("teacher_task_assignments", {
+  id: int("id").autoincrement().primaryKey(),
+  teacherId: int("teacherId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  learnerId: int("learnerId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  classId: int("classId").references(() => academyClasses.id, { onDelete: "set null" }),
+  lessonId: varchar("lessonId", { length: 80 }).notNull(),
+  activityId: varchar("activityId", { length: 120 }),
+  dueAt: timestamp("dueAt"),
+  status: varchar("status", { length: 24 }).default("assigned").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const teacherAuditEvents = mysqlTable("teacher_audit_events", {
+  id: int("id").autoincrement().primaryKey(),
+  teacherId: int("teacherId").references(() => users.id, { onDelete: "set null" }),
+  action: varchar("action", { length: 60 }).notNull(),
+  learnerId: int("learnerId").references(() => users.id, { onDelete: "set null" }),
+  entityId: int("entityId"),
+  metadata: text("metadata"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });

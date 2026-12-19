@@ -1,7 +1,7 @@
 import { and, desc, eq, isNull, lte } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { applications, classChannels, classComments, classMemberships, classPosts, InsertApplication, InsertClassComment, InsertClassPost, InsertLearnerProgress, InsertLessonProgress, InsertProfile, InsertSkillEvidence, InsertTestAttempt, InsertUser, learnerProgress, learningEvents, lessonProgress, profiles, skillEvidence, testAttempts, users } from "../drizzle/schema";
+import { applications, classChannels, classComments, classMemberships, classPosts, InsertApplication, InsertClassComment, InsertClassPost, InsertLearnerProgress, InsertLessonProgress, InsertProfile, InsertSkillEvidence, InsertTeacherFeedback, InsertTestAttempt, InsertUser, learnerProgress, learningEvents, lessonProgress, profiles, skillEvidence, teacherAssignments, teacherAuditEvents, teacherFeedback, testAttempts, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -290,6 +290,62 @@ export async function createCommunityCommentForUser(comment: InsertClassComment)
   const post = await db.select({ channelId: classPosts.channelId }).from(classPosts).where(and(eq(classPosts.id, comment.postId), eq(classPosts.status, "visible"))).limit(1);
   if (!post[0] || !await canUserAccessChannel(comment.authorId, post[0].channelId)) return null;
   const result = await db.insert(classComments).values(comment);
+  return { id: Number(result[0].insertId) };
+}
+
+export async function listTeacherAssignmentsForUser(teacherId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  return db.select().from(teacherAssignments).where(and(eq(teacherAssignments.teacherId, teacherId), eq(teacherAssignments.status, "active"))).orderBy(desc(teacherAssignments.assignedAt));
+}
+
+async function getActiveTeacherAssignment(teacherId: number, learnerId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const result = await db.select().from(teacherAssignments).where(and(
+    eq(teacherAssignments.teacherId, teacherId),
+    eq(teacherAssignments.learnerId, learnerId),
+    eq(teacherAssignments.status, "active"),
+  )).limit(1);
+  return result[0] ?? null;
+}
+
+export async function getAssignedLearnerOverview(teacherId: number, learnerId: number) {
+  const assignment = await getActiveTeacherAssignment(teacherId, learnerId);
+  if (!assignment) return null;
+  const [profile, progress, evidence] = await Promise.all([
+    getProfileForUser(learnerId),
+    listLearnerProgressForUser(learnerId),
+    listSkillEvidenceForUser(learnerId),
+  ]);
+  return { assignment, profile, progress, evidence };
+}
+
+export async function listTeacherReviewQueue(teacherId: number) {
+  const assignments = await listTeacherAssignmentsForUser(teacherId);
+  const rows = await Promise.all(assignments.map(async assignment => ({
+    assignment,
+    evidence: (await listSkillEvidenceForUser(assignment.learnerId)).filter(item => item.status === "needs_review"),
+  })));
+  return rows.filter(row => row.evidence.length > 0);
+}
+
+export async function createTeacherFeedbackForLearner(feedback: InsertTeacherFeedback) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  if (!await getActiveTeacherAssignment(feedback.teacherId, feedback.learnerId)) return null;
+  if (feedback.evidenceId !== null && feedback.evidenceId !== undefined) {
+    const evidence = await db.select({ userId: skillEvidence.userId }).from(skillEvidence).where(eq(skillEvidence.id, feedback.evidenceId)).limit(1);
+    if (!evidence[0] || evidence[0].userId !== feedback.learnerId) return null;
+  }
+  const result = await db.insert(teacherFeedback).values(feedback);
+  await db.insert(teacherAuditEvents).values({
+    teacherId: feedback.teacherId,
+    action: "feedback_created",
+    learnerId: feedback.learnerId,
+    entityId: Number(result[0].insertId),
+    metadata: JSON.stringify({ skill: feedback.skill, criterion: feedback.criterion }),
+  });
   return { id: Number(result[0].insertId) };
 }
 

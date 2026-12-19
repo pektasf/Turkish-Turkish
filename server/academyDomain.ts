@@ -22,6 +22,14 @@ export const guestMergeSchema = z.object({
   }).strict()).max(50),
 }).strict();
 
+export const teacherFeedbackSchema = z.object({
+  learnerId: z.number().int().positive(),
+  evidenceId: z.number().int().positive().nullable().optional(),
+  skill: z.enum(["reading", "listening", "writing", "speaking"]),
+  criterion: z.string().trim().min(1).max(120),
+  body: z.string().trim().min(1).max(2000),
+}).strict();
+
 export const learnerProgressSchema = z.object({
   lessonId: z.string().trim().min(1).max(80),
   activityId: z.string().trim().min(1).max(120).nullable().optional(),
