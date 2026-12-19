@@ -89,7 +89,12 @@ export const appRouter = router({
     profile: router({
       mine: protectedProcedure.query(({ ctx }) => getProfileForUser(ctx.user.id)),
       export: protectedProcedure.query(({ ctx }) => exportUserData(ctx.user.id)),
-      delete: protectedProcedure.input(deleteProfileSchema).mutation(({ ctx }) => deleteUserAccount(ctx.user.id)),
+      delete: protectedProcedure.input(deleteProfileSchema).mutation(async ({ ctx }) => {
+        const result = await deleteUserAccount(ctx.user.id);
+        const cookieOptions = getSessionCookieOptions(ctx.req);
+        ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
+        return result;
+      }),
       mergeGuestProgress: protectedProcedure.input(guestMergeSchema).mutation(async ({ ctx, input }) => {
         const results = [];
         for (const item of input.progress) {
