@@ -9,6 +9,19 @@ export const profileUpdateSchema = z.object({
   visibility: z.enum(["private", "classmates"]).optional(),
 }).strict();
 
+export const deleteProfileSchema = z.object({
+  confirmation: z.literal("DELETE MY ACCOUNT"),
+}).strict();
+
+export const guestMergeSchema = z.object({
+  progress: z.array(z.object({
+    lessonId: z.string().trim().min(1).max(80),
+    activityId: z.string().trim().min(1).max(120).nullable().optional(),
+    status: z.enum(["in_progress", "needs_review"]).default("in_progress"),
+    contentVersion: z.string().trim().min(1).max(40).default("v1"),
+  }).strict()).max(50),
+}).strict();
+
 export const learnerProgressSchema = z.object({
   lessonId: z.string().trim().min(1).max(80),
   activityId: z.string().trim().min(1).max(120).nullable().optional(),

@@ -1,7 +1,7 @@
 import { and, desc, eq, isNull, lte } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { applications, InsertApplication, InsertLearnerProgress, InsertLessonProgress, InsertProfile, InsertSkillEvidence, InsertTestAttempt, InsertUser, learnerProgress, learningEvents, lessonProgress, profiles, skillEvidence, testAttempts, users } from "../drizzle/schema";
+import { applications, classChannels, classComments, classMemberships, classPosts, InsertApplication, InsertClassComment, InsertClassPost, InsertLearnerProgress, InsertLessonProgress, InsertProfile, InsertSkillEvidence, InsertTestAttempt, InsertUser, learnerProgress, learningEvents, lessonProgress, profiles, skillEvidence, testAttempts, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -218,6 +218,79 @@ export async function upsertProfileForUser(profile: InsertProfile) {
     },
   });
   return getProfileForUser(profile.userId);
+}
+
+export async function exportUserData(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const [user, profile, attempts, completedLessons, progress, evidence, events] = await Promise.all([
+    db.select({ id: users.id, name: users.name, email: users.email, loginMethod: users.loginMethod, createdAt: users.createdAt }).from(users).where(eq(users.id, userId)).limit(1),
+    db.select().from(profiles).where(eq(profiles.userId, userId)).limit(1),
+    db.select().from(testAttempts).where(eq(testAttempts.userId, userId)).orderBy(desc(testAttempts.createdAt)),
+    db.select().from(lessonProgress).where(eq(lessonProgress.userId, userId)).orderBy(desc(lessonProgress.completedAt)),
+    db.select().from(learnerProgress).where(eq(learnerProgress.userId, userId)).orderBy(desc(learnerProgress.updatedAt)),
+    db.select().from(skillEvidence).where(eq(skillEvidence.userId, userId)).orderBy(desc(skillEvidence.createdAt)),
+    db.select().from(learningEvents).where(eq(learningEvents.userId, userId)).orderBy(desc(learningEvents.createdAt)),
+  ]);
+  return {
+    exportedAt: new Date().toISOString(),
+    user: user[0] ?? null,
+    profile: profile[0] ?? null,
+    attempts,
+    completedLessons,
+    progress,
+    evidence,
+    events,
+  };
+}
+
+export async function deleteUserAccount(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.delete(testAttempts).where(eq(testAttempts.userId, userId));
+  await db.delete(users).where(eq(users.id, userId));
+  return { deleted: true } as const;
+}
+
+export async function listCommunityChannelsForUser(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  return db.select({ channel: classChannels, membership: classMemberships }).from(classChannels)
+    .innerJoin(classMemberships, eq(classMemberships.classId, classChannels.classId))
+    .where(and(eq(classMemberships.userId, userId), eq(classMemberships.status, "active"), eq(classChannels.status, "active")));
+}
+
+async function canUserAccessChannel(userId: number, channelId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const result = await db.select({ id: classChannels.id }).from(classChannels)
+    .innerJoin(classMemberships, eq(classMemberships.classId, classChannels.classId))
+    .where(and(eq(classChannels.id, channelId), eq(classMemberships.userId, userId), eq(classMemberships.status, "active"), eq(classChannels.status, "active"))).limit(1);
+  return Boolean(result[0]);
+}
+
+export async function listCommunityPostsForUser(userId: number, channelId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  if (!await canUserAccessChannel(userId, channelId)) return null;
+  return db.select().from(classPosts).where(and(eq(classPosts.channelId, channelId), eq(classPosts.status, "visible"))).orderBy(desc(classPosts.createdAt)).limit(100);
+}
+
+export async function createCommunityPostForUser(post: InsertClassPost) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  if (!await canUserAccessChannel(post.authorId, post.channelId)) return null;
+  const result = await db.insert(classPosts).values(post);
+  return { id: Number(result[0].insertId) };
+}
+
+export async function createCommunityCommentForUser(comment: InsertClassComment) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const post = await db.select({ channelId: classPosts.channelId }).from(classPosts).where(and(eq(classPosts.id, comment.postId), eq(classPosts.status, "visible"))).limit(1);
+  if (!post[0] || !await canUserAccessChannel(comment.authorId, post[0].channelId)) return null;
+  const result = await db.insert(classComments).values(comment);
+  return { id: Number(result[0].insertId) };
 }
 
 export async function listLearnerProgressForUser(userId: number) {

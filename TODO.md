@@ -165,7 +165,7 @@ Güncel plan: [`docs/academy-execution-plan-2026-12.md`](docs/academy-execution-
 - [x] `profiles`, `learner_progress`, `skill_evidence`, `learning_events` veri sözleşmeleri migration/schema olarak eklenmeli.
 - [x] Ders, etkinlik, deneme, beceri, kriter, rubrik sürümü ve içerik sürümü ayrıştırılmalı.
 - [x] Server-side ownership, idempotency ve katalog allowlist testleri eklenmeli.
-- [ ] Profil tercihleri, veri görünürlüğü ve guest merge sınırları yazılı ve testli olmalı.
+- [x] Profil tercihleri, veri görünürlüğü, export/delete ve guest merge sınırları yazılı ve testli.
 
 ### [ ] P2 — A1 beceri rotası ve tekrar
 - [x] A1-1, A1-2, A1-3 ve A1-12 için dört becerili evidence akışının server sözleşmesi ve eksik beceri API’si açıldı.
@@ -174,8 +174,8 @@ Güncel plan: [`docs/academy-execution-plan-2026-12.md`](docs/academy-execution-
 - [ ] A1 Ünite 5–6 içerik kalite kapısından geçirilmeli.
 
 ### [ ] P3 — Profil, gizlilik ve davetli topluluk
-- [ ] Server-side profil ve export/delete akışları eklenmeli.
-- [ ] Davetli sınıf/kanal, text-only gönderi, tek katman yorum ve RBAC eklenmeli.
+- [x] Server-side profil ve export/delete akışları eklendi; guest merge yalnızca sınırlı örnek ilerleme taşıyor.
+- [x] Davetli sınıf/kanal migrationı, aktif üyelik kontrollü text-only gönderi, tek katman yorum ve temel RBAC eklendi.
 - [ ] Report/block/mute/audit hazır olmadan public feed açılmamalı.
 
 ### [ ] P4–P6 — Öğretmen, ticari katman ve uluslararasılaşma

@@ -142,3 +142,116 @@ export const learningEvents = mysqlTable("learning_events", {
 
 export type LearningEvent = typeof learningEvents.$inferSelect;
 export type InsertLearningEvent = typeof learningEvents.$inferInsert;
+
+export const academyClasses = mysqlTable("academy_classes", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 120 }).notNull(),
+  inviteCodeHash: varchar("inviteCodeHash", { length: 128 }).notNull().unique(),
+  status: varchar("status", { length: 24 }).default("invited_pilot").notNull(),
+  createdBy: int("createdBy").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AcademyClass = typeof academyClasses.$inferSelect;
+export type InsertAcademyClass = typeof academyClasses.$inferInsert;
+
+export const classMemberships = mysqlTable("class_memberships", {
+  id: int("id").autoincrement().primaryKey(),
+  classId: int("classId").notNull().references(() => academyClasses.id, { onDelete: "cascade" }),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  role: varchar("role", { length: 24 }).default("learner").notNull(),
+  status: varchar("status", { length: 24 }).default("active").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, table => ({
+  classUserUnique: uniqueIndex("class_memberships_class_user_unique").on(table.classId, table.userId),
+}));
+
+export type ClassMembership = typeof classMemberships.$inferSelect;
+export type InsertClassMembership = typeof classMemberships.$inferInsert;
+
+export const classChannels = mysqlTable("class_channels", {
+  id: int("id").autoincrement().primaryKey(),
+  classId: int("classId").notNull().references(() => academyClasses.id, { onDelete: "cascade" }),
+  name: varchar("name", { length: 80 }).notNull(),
+  status: varchar("status", { length: 24 }).default("active").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, table => ({
+  classChannelNameUnique: uniqueIndex("class_channels_class_name_unique").on(table.classId, table.name),
+}));
+
+export type ClassChannel = typeof classChannels.$inferSelect;
+export type InsertClassChannel = typeof classChannels.$inferInsert;
+
+export const classPosts = mysqlTable("class_posts", {
+  id: int("id").autoincrement().primaryKey(),
+  channelId: int("channelId").notNull().references(() => classChannels.id, { onDelete: "cascade" }),
+  authorId: int("authorId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  body: text("body").notNull(),
+  status: varchar("status", { length: 24 }).default("visible").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ClassPost = typeof classPosts.$inferSelect;
+export type InsertClassPost = typeof classPosts.$inferInsert;
+
+export const classComments = mysqlTable("class_comments", {
+  id: int("id").autoincrement().primaryKey(),
+  postId: int("postId").notNull().references(() => classPosts.id, { onDelete: "cascade" }),
+  authorId: int("authorId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  body: text("body").notNull(),
+  status: varchar("status", { length: 24 }).default("visible").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ClassComment = typeof classComments.$inferSelect;
+export type InsertClassComment = typeof classComments.$inferInsert;
+
+export const communityReports = mysqlTable("community_reports", {
+  id: int("id").autoincrement().primaryKey(),
+  reporterId: int("reporterId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  targetType: varchar("targetType", { length: 24 }).notNull(),
+  targetId: int("targetId").notNull(),
+  reason: varchar("reason", { length: 80 }).notNull(),
+  status: varchar("status", { length: 24 }).default("open").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const communityBlocks = mysqlTable("community_blocks", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  targetUserId: int("targetUserId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, table => ({
+  blockUnique: uniqueIndex("community_blocks_user_target_unique").on(table.userId, table.targetUserId),
+}));
+
+export const communityMutes = mysqlTable("community_mutes", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  targetUserId: int("targetUserId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, table => ({
+  muteUnique: uniqueIndex("community_mutes_user_target_unique").on(table.userId, table.targetUserId),
+}));
+
+export const communityAuditEvents = mysqlTable("community_audit_events", {
+  id: int("id").autoincrement().primaryKey(),
+  actorId: int("actorId").references(() => users.id, { onDelete: "set null" }),
+  action: varchar("action", { length: 60 }).notNull(),
+  entityType: varchar("entityType", { length: 40 }).notNull(),
+  entityId: int("entityId"),
+  metadata: text("metadata"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const communityNotifications = mysqlTable("community_notifications", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  type: varchar("type", { length: 40 }).notNull(),
+  entityType: varchar("entityType", { length: 40 }),
+  entityId: int("entityId"),
+  readAt: timestamp("readAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});

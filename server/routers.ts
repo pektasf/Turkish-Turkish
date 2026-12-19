@@ -2,15 +2,16 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { adminProcedure, protectedProcedure, publicProcedure, router } from "./_core/trpc";
-import { appendLearningEventForUser, completeLessonForUser, createApplication, createSkillEvidenceForUser, createTestAttempt, getProfileForUser, listApplications, listLearnerProgressForUser, listLessonProgressForUser, listReviewQueueForUser, listSkillEvidenceForUser, listTestAttempts, listTestAttemptsForUser, upsertLearnerProgressForUser, upsertProfileForUser } from "./db";
+import { appendLearningEventForUser, completeLessonForUser, createApplication, createCommunityCommentForUser, createCommunityPostForUser, createSkillEvidenceForUser, createTestAttempt, deleteUserAccount, exportUserData, getProfileForUser, listApplications, listCommunityChannelsForUser, listCommunityPostsForUser, listLearnerProgressForUser, listLessonProgressForUser, listReviewQueueForUser, listSkillEvidenceForUser, listTestAttempts, listTestAttemptsForUser, upsertLearnerProgressForUser, upsertProfileForUser } from "./db";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { canCompleteLesson, getLearningLesson } from "./learningCatalog";
 import { learningEvents } from "../drizzle/schema";
-import { learnerProgressSchema, learningEventSchema, profileUpdateSchema, skillEvidenceSchema } from "./academyDomain";
+import { deleteProfileSchema, guestMergeSchema, learnerProgressSchema, learningEventSchema, profileUpdateSchema, skillEvidenceSchema } from "./academyDomain";
 import { reviewScheduleSchema } from "./academyDomain";
 import { A1_SKILLS, A1_SKILL_PILOT_LESSONS, getMissingA1Skills, isA1SkillPilotLesson } from "./a1SkillRoute";
 import { scheduleReview } from "./reviewSchedule";
+import { communityCommentSchema, communityPostSchema } from "./communityPolicy";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -87,6 +88,26 @@ export const appRouter = router({
   academy: router({
     profile: router({
       mine: protectedProcedure.query(({ ctx }) => getProfileForUser(ctx.user.id)),
+      export: protectedProcedure.query(({ ctx }) => exportUserData(ctx.user.id)),
+      delete: protectedProcedure.input(deleteProfileSchema).mutation(({ ctx }) => deleteUserAccount(ctx.user.id)),
+      mergeGuestProgress: protectedProcedure.input(guestMergeSchema).mutation(async ({ ctx, input }) => {
+        const results = [];
+        for (const item of input.progress) {
+          if (!getLearningLesson(item.lessonId)) throw new TRPCError({ code: "BAD_REQUEST", message: "Misafir ilerlemesinde yayımlanmamış ders bulundu." });
+          results.push(await upsertLearnerProgressForUser({
+            userId: ctx.user.id,
+            lessonId: item.lessonId,
+            activityId: item.activityId ?? null,
+            status: item.status,
+            lastAttemptId: null,
+            reviewDueAt: null,
+            reviewCount: 0,
+            reviewIntervalDays: 0,
+            contentVersion: item.contentVersion,
+          }));
+        }
+        return { merged: results.length, results };
+      }),
       update: protectedProcedure.input(profileUpdateSchema).mutation(async ({ ctx, input }) => {
         const current = await getProfileForUser(ctx.user.id);
         return upsertProfileForUser({
@@ -156,6 +177,25 @@ export const appRouter = router({
         userId: ctx.user.id,
         metadata: input.metadata ? JSON.stringify(input.metadata) : null,
       } as typeof learningEvents.$inferInsert)),
+    }),
+  }),
+
+  community: router({
+    channels: protectedProcedure.query(({ ctx }) => listCommunityChannelsForUser(ctx.user.id)),
+    posts: protectedProcedure.input(z.object({ channelId: z.number().int().positive() })).query(async ({ ctx, input }) => {
+      const posts = await listCommunityPostsForUser(ctx.user.id, input.channelId);
+      if (posts === null) throw new TRPCError({ code: "FORBIDDEN", message: "Bu kanala erişim iznin yok." });
+      return posts;
+    }),
+    createPost: protectedProcedure.input(communityPostSchema).mutation(async ({ ctx, input }) => {
+      const result = await createCommunityPostForUser({ ...input, authorId: ctx.user.id, status: "visible" });
+      if (result === null) throw new TRPCError({ code: "FORBIDDEN", message: "Bu kanala gönderi yazma iznin yok." });
+      return result;
+    }),
+    createComment: protectedProcedure.input(communityCommentSchema).mutation(async ({ ctx, input }) => {
+      const result = await createCommunityCommentForUser({ ...input, authorId: ctx.user.id, status: "visible" });
+      if (result === null) throw new TRPCError({ code: "FORBIDDEN", message: "Bu gönderiye yorum yazma iznin yok." });
+      return result;
     }),
   }),
 
