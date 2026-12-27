@@ -2,7 +2,7 @@
 
 **Son gözden geçirme:** 2026-12-27  
 **Ürün hedefi:** Ücretsiz denemeyle kullanıcı kazanan; abonelik, tekil kurs ve konuşma kulübü sunan Türkçe öğrenme platformu.  
-**Durum:** Başlangıç doğrulaması tamamlandı; ilk kalite ve ürün doğruluğu PR #5’te.
+**Durum:** PR #5, #6 ve #7 birleştirildi. CI düzeltmesi, tasarım temeli, üyelik/topluluk önizlemeleri ve ana sayfa/kurs akışı `main` dalında. Ticari satış ve canlı topluluk henüz açılmadı.
 
 ## 1. Ürün ve gelir modeli
 
@@ -56,8 +56,11 @@ Tasarım çalışması yalnızca renk değiştirmek olmayacak. Ürün hiyerarşi
 - Hesap, ders ilerlemesi, beceri kanıtı, tekrar kuyruğu, öğretmen geri bildirimi, topluluk ve ticaret için API/veri modeli temelleri bulunuyor.
 - Kod temelleri gerçek abonelik, checkout, iptal/iade, moderasyon operasyonu veya canlı kulüp hizmetinin tamamlandığını tek başına kanıtlamıyor. Bunlar hazır olmadan satış/erişim vaadi verilmemeli.
 - A1 için 12 ünite planı, ünite materyalleri ve ders deneyimi kodu bulunuyor. Bu, her içerik için son pedagojik editör onayının verildiği anlamına gelmiyor.
-- `main` dalındaki son commit 2026-12-19 tarihliydi. O committe CI’nin TypeScript, birim testleri ve build aşamaları geçiyor, Playwright’ta 3 eski beklenti kalıyordu.
-- PR #5’te E2E beklentileri, ürün metinleri ve bu yürütme planı güncellendi. PR CI sonucu: TypeScript başarılı, 22 test dosyasında 73 test başarılı, build başarılı, 34 Playwright testi başarılı. PR henüz `main`e birleştirilmedi.
+- Başlangıçta `main` dalındaki CI, Playwright’ta eski modal ve navigasyon beklentileri nedeniyle 3 testte başarısızdı.
+- PR #5 birleştirildi: E2E beklentileri ve ücretsiz/ücretli ürün metinleri güncellendi. CI geçti: TypeScript, 22 test dosyasında 73 test, build ve 34 Playwright testi.
+- PR #6 birleştirildi: semantik renk tokenları, üyelik/topluluk önizlemeleri, ürün navigasyonu ve route testleri eklendi. CI geçti.
+- PR #7 birleştirildi: ücretsiz A1 başlangıcı kurs kataloğundan ayrıldı, üyelik ve eğitmen bağlantıları düzenlendi, doğrulanmamış sosyal kanıt metinleri kaldırıldı. CI geçti.
+- `academy_plans`, `user_entitlements`, `payment_webhook_events` ve `payment_transactions` tabloları mevcut; ödeme sağlayıcısı checkout/webhook akışı ve erişim yetkisi uygulaması henüz tamamlanmış değil. Ayrıntı: [COMMERCE_AND_COMMUNITY_READINESS.md](COMMERCE_AND_COMMUNITY_READINESS.md).
 
 ## 4. Aşamalar
 
@@ -67,9 +70,11 @@ Tasarım çalışması yalnızca renk değiştirmek olmayacak. Ürün hiyerarşi
 - Sayfalardaki vaatleri çalışan, pilot ve hazırlanan özellikler olarak ayır.
 - Bu planı ticari ürün ve tasarım kararlarının tek güncel kaynağı yap; eski planları buna bağla.
 
-**Çıkış ölçütü:** CI geçer; ücretli hizmetler satın alınabilir gibi gösterilmez; ücretsiz deneme ile ücretli üyelik ayrımı anlaşılır.
+**Durum:** Tamamlandı ve `main`e birleştirildi (PR #5). CI geçer; satışa hazır olmayan hizmetler açıkça işaretlidir.
 
 ### Aşama 1 — Ürün keşfi, paketleme ve tasarım
+
+**Durum:** İlk tasarım/ürün dilimi `main`de (PR #6 ve #7). Üyelik ve topluluk önizlemesi, ürün navigasyonu ve ücretsiz A1 ile planlanan kurs ayrımı hazır. Ana sayfa ve katalog için sonraki kalite/erişilebilirlik iyileştirmeleri devam edecek.
 
 - Ziyaretçi, ücretsiz üye, abonelik üyesi, tekil kurs öğrencisi, öğretmen ve moderatör akışlarını tanımla.
 - Üyelikte neyin bulunduğunu; hangi kursun ayrıca satılacağını; kulüplerin hangi hakla kullanılacağını belirle.
@@ -81,6 +86,8 @@ Tasarım çalışması yalnızca renk değiştirmek olmayacak. Ürün hiyerarşi
 **Çıkış ölçütü:** Her paket ve ekranın amacı, kapsamı, ana eylemi ve tasarım kuralları belli; tasarım onayı kodlamadan önce alınmış.
 
 ### Aşama 2 — Kurs kataloğu ve içerik kalitesi
+
+**Durum:** Sıradaki uygulama aşaması. Katalog arayüzünde ücretsiz A1 başlangıcı var; tam katalog ve pedagojik içerik kalite onayı henüz yapılmadı.
 
 - A1’deki 12 üniteyi ders, etkinlik, süre, beceri ve yayın durumu açısından envantere dök.
 - A1 içeriklerini Türkçe öğretmeni/editör kontrolünden geçir; doğal dil, cevap anahtarı, görev/ölçme hizası ve kapsayıcılığı düzelt.
