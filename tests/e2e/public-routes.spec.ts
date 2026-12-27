@@ -23,6 +23,23 @@ test("homepage presents the guest sample lesson and product-first navigation", a
   await expect(navLinks.nth(3)).toHaveAttribute("href", "/seviye-testi");
 });
 
+test("course catalog separates the available free A1 start from planned paid courses", async ({ page }) => {
+  await page.goto("/dersler");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Hedefini seç.");
+  await expect(page.getByText("Şimdi erişilebilir")).toBeVisible();
+  await expect(page.getByText("Katalog hazırlanıyor")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ücretsiz derse başla" })).toHaveAttribute("href", SAMPLE_LESSON_ROUTE);
+  await expect(page.getByRole("link", { name: "Üyelik seçeneklerini gör" })).toHaveAttribute("href", "/uyelik");
+});
+
+test("homepage describes the current free start without invented audience metrics", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("Ücretsiz A1 başlangıcı")).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("4.9 / 5");
+  await expect(page.locator("main")).not.toContainText("12 ülkeden öğrenciler");
+  await expect(page.locator("main")).not.toContainText("En çok tercih edilen");
+});
+
 for (const route of routes) {
   const contract = siteRoutes.find((siteRoute) => siteRoute.path === route.path);
   test(`public route ${route.path} renders its route marker and primary content`, async ({ page }) => {
