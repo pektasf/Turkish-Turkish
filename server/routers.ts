@@ -4,7 +4,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { adminProcedure, protectedProcedure, publicProcedure, router, teacherProcedure } from "./_core/trpc";
 import { academyPlans, learningEvents } from "../drizzle/schema";
-import { appendLearningEventForUser, completeLessonForUser, createApplication, createCommunityCommentForUser, createCommunityPostForUser, createSkillEvidenceForUser, createTeacherFeedbackForLearner, createTestAttempt, deleteUserAccount, exportUserData, getAssignedLearnerOverview, getDb, getProfileForUser, listApplications, listCommunityChannelsForUser, listCommunityPostsForUser, listLearnerProgressForUser, listLessonProgressForUser, listReviewQueueForUser, listSkillEvidenceForUser, listTeacherAssignmentsForUser, listTeacherReviewQueue, listTestAttempts, listTestAttemptsForUser, listUserEntitlements, upsertLearnerProgressForUser, upsertProfileForUser } from "./db";
+import { appendLearningEventForUser, completeLessonForUser, createApplication, createCommunityBlockForUser, createCommunityCommentForUser, createCommunityPostForUser, createCommunityReportForUser, createSkillEvidenceForUser, createTeacherFeedbackForLearner, createTestAttempt, deleteUserAccount, exportUserData, getAssignedLearnerOverview, getDb, getProfileForUser, listApplications, listCommunityBlocksForUser, listCommunityChannelsForUser, listCommunityPostsForUser, listCommunityReportsForModerator, listLearnerProgressForUser, listLessonProgressForUser, listReviewQueueForUser, listSkillEvidenceForUser, listTeacherAssignmentsForUser, listTeacherReviewQueue, listTestAttempts, listTestAttemptsForUser, listUserEntitlements, removeCommunityBlockForUser, resolveCommunityReportForModerator, upsertLearnerProgressForUser, upsertProfileForUser } from "./db";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { canCompleteLesson, getLearningLesson } from "./learningCatalog";
@@ -12,7 +12,7 @@ import { deleteProfileSchema, guestMergeSchema, learnerProgressSchema, learningE
 import { reviewScheduleSchema } from "./academyDomain";
 import { A1_SKILLS, A1_SKILL_PILOT_LESSONS, getMissingA1Skills, isA1SkillPilotLesson } from "./a1SkillRoute";
 import { scheduleReview } from "./reviewSchedule";
-import { communityCommentSchema, communityPostSchema } from "./communityPolicy";
+import { communityBlockSchema, communityCommentSchema, communityPostSchema, communityReportReviewSchema, communityReportSchema } from "./communityPolicy";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -195,12 +195,32 @@ export const appRouter = router({
     }),
     createPost: protectedProcedure.input(communityPostSchema).mutation(async ({ ctx, input }) => {
       const result = await createCommunityPostForUser({ ...input, authorId: ctx.user.id, status: "visible" });
-      if (result === null) throw new TRPCError({ code: "FORBIDDEN", message: "Bu kanala gönderi yazma iznin yok." });
+      if (result === null) throw new TRPCError({ code: "FORBIDDEN", message: "Bu kanala gönderi yazma iznin yok veya engelleme ilişkisi var." });
       return result;
     }),
     createComment: protectedProcedure.input(communityCommentSchema).mutation(async ({ ctx, input }) => {
       const result = await createCommunityCommentForUser({ ...input, authorId: ctx.user.id, status: "visible" });
-      if (result === null) throw new TRPCError({ code: "FORBIDDEN", message: "Bu gönderiye yorum yazma iznin yok." });
+      if (result === null) throw new TRPCError({ code: "FORBIDDEN", message: "Bu gönderiye yorum yazma iznin yok veya engelleme ilişkisi var." });
+      return result;
+    }),
+    report: protectedProcedure.input(communityReportSchema).mutation(async ({ ctx, input }) => {
+      const result = await createCommunityReportForUser({ ...input, reporterId: ctx.user.id });
+      if (!result) throw new TRPCError({ code: "FORBIDDEN", message: "Bu içeriği raporlamak için erişim iznin yok." });
+      return result;
+    }),
+    myBlocks: protectedProcedure.query(({ ctx }) => listCommunityBlocksForUser(ctx.user.id)),
+    block: protectedProcedure.input(communityBlockSchema).mutation(async ({ ctx, input }) => {
+      if (ctx.user.id === input.targetUserId) throw new TRPCError({ code: "BAD_REQUEST", message: "Kendi hesabını engelleyemezsin." });
+      const result = await createCommunityBlockForUser(ctx.user.id, input.targetUserId);
+      if (!result) throw new TRPCError({ code: "NOT_FOUND", message: "Kullanıcı bulunamadı." });
+      return result;
+    }),
+    unblock: protectedProcedure.input(communityBlockSchema).mutation(({ ctx, input }) =>
+      removeCommunityBlockForUser(ctx.user.id, input.targetUserId)),
+    moderationQueue: protectedProcedure.query(({ ctx }) => listCommunityReportsForModerator(ctx.user.id)),
+    reviewReport: protectedProcedure.input(communityReportReviewSchema).mutation(async ({ ctx, input }) => {
+      const result = await resolveCommunityReportForModerator({ moderatorId: ctx.user.id, ...input });
+      if (!result) throw new TRPCError({ code: "FORBIDDEN", message: "Bu raporu inceleme yetkin yok veya rapor artık açık değil." });
       return result;
     }),
   }),
