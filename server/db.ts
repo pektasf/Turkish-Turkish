@@ -326,12 +326,6 @@ export async function createCommunityPostForUser(post: InsertClassPost) {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
   if (!await canUserAccessChannel(post.authorId, post.channelId)) return null;
-  const members = await db.select({ userId: classMemberships.userId }).from(classMemberships)
-    .innerJoin(classChannels, eq(classChannels.classId, classMemberships.classId))
-    .where(and(eq(classChannels.id, post.channelId), eq(classMemberships.status, "active")));
-  for (const member of members) {
-    if (member.userId !== post.authorId && await isCommunityPairBlocked(post.authorId, member.userId)) return null;
-  }
   const result = await db.insert(classPosts).values(post);
   return { id: Number(result[0].insertId) };
 }
@@ -389,7 +383,6 @@ export async function createCommunityReportForUser(input: {
     eq(communityReports.reporterId, input.reporterId),
     eq(communityReports.targetType, input.targetType),
     eq(communityReports.targetId, input.targetId),
-    eq(communityReports.status, "open"),
   )).limit(1);
   if (existing[0]) return { id: existing[0].id, alreadyReported: true };
   const result = await db.insert(communityReports).values({
@@ -408,7 +401,8 @@ export async function listCommunityReportsForModerator(userId: number) {
   const reports = await db.select().from(communityReports).where(eq(communityReports.status, "open"))
     .orderBy(desc(communityReports.createdAt)).limit(100);
   const visible = await Promise.all(reports.map(async (report) => {
-    const target = await getCommunityTarget(report.targetType as "post" | "comment", report.targetId);
+    if (report.targetType !== "post" && report.targetType !== "comment") return null;
+    const target = await getCommunityTarget(report.targetType, report.targetId);
     if (!target || !await canUserModerateChannel(userId, target.channelId)) return null;
     return { report, target };
   }));
@@ -426,7 +420,8 @@ export async function resolveCommunityReportForModerator(input: {
     .where(and(eq(communityReports.id, input.reportId), eq(communityReports.status, "open"))).limit(1);
   const report = reports[0];
   if (!report) return null;
-  const targetType = report.targetType as "post" | "comment";
+  if (report.targetType !== "post" && report.targetType !== "comment") return null;
+  const targetType = report.targetType;
   const target = await getCommunityTarget(targetType, report.targetId);
   if (!target || !await canUserModerateChannel(input.moderatorId, target.channelId)) return null;
   const nextStatus = input.decision === "hide" ? "action_taken" : "dismissed";
