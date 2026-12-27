@@ -19,7 +19,8 @@ test("homepage presents the guest sample lesson and content-first navigation", a
   await expect(navLinks.nth(0)).toHaveText("Dersler");
   await expect(navLinks.nth(1)).toHaveText("Müfredat");
   await expect(navLinks.nth(2)).toHaveText("Notlar");
-  await expect(navLinks.nth(3)).toHaveText("Seviyeni ölç");
+  await expect(navLinks.nth(3)).toHaveText("Soru-cevap");
+  await expect(navLinks.nth(3)).toHaveAttribute("href", "/soru-cevap");
 });
 
 for (const route of routes) {
