@@ -1,4 +1,6 @@
 # Türkçe Akademi — Onaylı Akademi Uygulama Planı
+> **Durum notu (2026-12-27):** Bu belge önceki kapsam kararlarını içerir ve güncel ürün yönünün yerine geçmez. Güncel ürün/abonelik/kurs/topluluk/tasarım kapsamı için [docs/PROJECT_EXECUTION_PLAN.md](PROJECT_EXECUTION_PLAN.md) ve [PRODUCT_STRATEGY.md](../PRODUCT_STRATEGY.md) esas alınmalıdır.
+
 
 **Tarih:** 2026-12-18  
 **Durum:** Uygulamaya geçildi; bu belge aktif yürütme planıdır.
