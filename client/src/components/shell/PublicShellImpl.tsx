@@ -38,10 +38,11 @@ export function MobileMenu({ onNavigate, activePath, onLogin, isAuthenticated }:
     return () => { document.body.style.overflow = oldOverflow; window.removeEventListener("keydown", onKey); window.removeEventListener("pointerdown", onPointer); };
   }, [open]);
   const close = () => { setOpen(false); onNavigate(); };
+  const navItems = getVisibleNavigation(policy.navigation, isAuthenticated).filter((item) => policy.audience === "member" || item.path !== "/").slice(0, 4);
   return <div className="public-mobile-nav">
     <button ref={trigger} className="public-menu-trigger" type="button" aria-label={open ? "Menüyü kapat" : "Menüyü aç"} aria-expanded={open} aria-controls={MENU_ID} onClick={() => setOpen((value) => !value)}>{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
     {open && <div className="public-menu-backdrop"><nav ref={panel} id={MENU_ID} className="public-mobile-panel" aria-label={policy.audience === "member" ? "Üye navigasyonu" : "Site navigasyonu"}>
-      {getVisibleNavigation(policy.navigation, isAuthenticated).filter((item) => policy.audience === "member" || item.path !== "/").slice(0, 4).map((item) => <Link key={item.path} href={item.path} onClick={close}><span data-current={activePath === item.path ? "page" : undefined}>{item.label}</span></Link>)}
+      {navItems.map((item) => <Link key={item.path} href={item.path} onClick={close}><span data-current={activePath === item.path ? "page" : undefined}>{item.label}</span></Link>)}
       {policy.audience === "public" && <button type="button" onClick={() => { close(); onLogin(); }}>Giriş yap</button>}
       {policy.showSampleLessonCta && <Link className="button button-primary" href={SAMPLE_LESSON_ROUTE} onClick={close}>Ücretsiz örnek ders <ArrowRight size={15} /></Link>}
     </nav></div>}
@@ -70,8 +71,9 @@ export function SiteHeader({ variant = "default" }: { variant?: "default" | "nav
 export function SiteFooter() {
   const activePath = useActivePath();
   const columns = [
-    { title: "Öğren", links: [["Öğrenme alanı", "/ogrenme"], ["Müfredat", "/mufredat"], ["Dersler", "/dersler"]] },
-    { title: "Ölç", links: [["Seviye testi", "/seviye-testi"], ["Yazma atölyesi", "/yazma"], ["Konuşma pratiği", "/konusma"]] },
+    { title: "Öğren", links: [["Kurslar", "/dersler"], ["Üyelik", "/uyelik"], ["Topluluk", "/topluluk"]] },
+    { title: "Pratik", links: [["Seviye testi", "/seviye-testi"], ["Yazma atölyesi", "/yazma"], ["Konuşma pratiği", "/konusma"]] },
+    { title: "Kaynaklar", links: [["Müfredat", "/mufredat"], ["Notlar", "/notlar"], ["Soru-cevap", "/soru-cevap"]] },
   ];
   return <footer className="public-site-footer" data-shell="public"><div className="container public-footer-inner"><Link className="brand" href="/"><span className="brand-mark">ü</span><span className="brand-name">Türkçe <b>Akademi</b></span></Link><div className="public-footer-columns">{columns.map((column) => <section key={column.title}><h2>{column.title}</h2>{column.links.map(([label, path]) => <Link key={path} href={path} aria-current={activePath === path && ["/ogrenme", "/yazma", "/konusma"].includes(path) ? "page" : undefined}>{label}</Link>)}</section>)}</div><p>© 2026 Türkçe Akademi</p></div></footer>;
 }
