@@ -1,4 +1,6 @@
 # Türkçe Akademi — TODO
+> **Güncel yürütme planı:** Bu TODO arşiv/backlog kaydıdır. Ürün kapsamı, üyelik, kurs satışı, tasarım ve sıradaki teslimatlar için [docs/PROJECT_EXECUTION_PLAN.md](docs/PROJECT_EXECUTION_PLAN.md) geçerlidir.
+
 
 ## [x] Türkçe Akademi’nin profesyonel ana sayfası
 - [x] Ziyaretçi, Türkçe Akademi’nin yabancılara yönelik bir çevrim içi Türkçe eğitim platformu olduğunu ilk ekranda anlayabiliyor.
