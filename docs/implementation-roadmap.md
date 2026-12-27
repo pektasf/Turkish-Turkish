@@ -1,4 +1,6 @@
 # Uygulanabilir geliştirme yol haritası
+> **Durum notu (2026-12-27):** Bu belge önceki kapsam kararlarını içerir ve güncel ürün yönünün yerine geçmez. Güncel ürün/abonelik/kurs/topluluk/tasarım kapsamı için [docs/PROJECT_EXECUTION_PLAN.md](PROJECT_EXECUTION_PLAN.md) ve [PRODUCT_STRATEGY.md](../PRODUCT_STRATEGY.md) esas alınmalıdır.
+
 
 **Durum:** Onay bekleyen uygulama planı
 
