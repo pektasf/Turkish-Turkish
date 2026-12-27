@@ -74,20 +74,20 @@ Tasarım çalışması yalnızca renk değiştirmek olmayacak. Ürün hiyerarşi
 
 ### Aşama 1 — Ürün keşfi, paketleme ve tasarım
 
-**Durum:** İlk tasarım/ürün dilimi `main`de (PR #6 ve #7). Üyelik ve topluluk önizlemesi, ürün navigasyonu ve ücretsiz A1 ile planlanan kurs ayrımı hazır. Ana sayfa ve katalog için sonraki kalite/erişilebilirlik iyileştirmeleri devam edecek.
+**Durum:** Pazar araştırması ve ilk ürün paketleme/tasarım dilimi tamamlandı. Bulgular [MARKET_RESEARCH_AND_PRODUCT_BLUEPRINT.md](MARKET_RESEARCH_AND_PRODUCT_BLUEPRINT.md) içinde; ana sayfa ürün modellerine göre güncellendi, kurs kataloğu A1–C1 hedeflerini ve yayın durumunu gösteriyor, üyelik sayfası beş gelir/katılım biçimini ayırıyor. Gerçek satış, fiyat, takvim, ödeme veya rezervasyon açılmadı. Mobil/klavye görsel kontrolü ve İngilizce arayüz uygulaması sırada.
 
 - Ziyaretçi, ücretsiz üye, abonelik üyesi, tekil kurs öğrencisi, öğretmen ve moderatör akışlarını tanımla.
-- Üyelikte neyin bulunduğunu; hangi kursun ayrıca satılacağını; kulüplerin hangi hakla kullanılacağını belirle.
+- Üyelikte neyin bulunduğunu; seviyelerin tekil kurs olarak nasıl sunulacağını; kulüp ve özel dersin oturum/paket hakkını belirle.
 - Sayfa haritasını ve kullanıcı yolculuğunu çıkar: ücretsiz deneme → ilk başarı → üyelik/kurs tanıtımı → ödeme → öğrenme/topluluk.
 - Renk, yazı, sayfa ızgarası, navigasyon ve temel bileşenlerden oluşan yeni tasarım sistemi hazırla.
-- Ana sayfa, kurs kataloğu, fiyat/üyelik sayfası, ders alanı, topluluk ve kulüp ekranları için tasarım önizlemesi oluştur.
+- Rakip tekliflerini ve Dribbble konseptlerini araştır; ana sayfa, kurs kataloğu, üyelik, topluluk ve kulüp ekranları için ürün odaklı tasarım önizlemesi oluştur.
 - Mobil ve masaüstü örneklerini kullanıcı akışlarıyla gözden geçir.
 
-**Çıkış ölçütü:** Her paket ve ekranın amacı, kapsamı, ana eylemi ve tasarım kuralları belli; tasarım onayı kodlamadan önce alınmış.
+**Çıkış ölçütü:** Pazar hipotezleri, paketlerin ödeme biçimi, ekran amacı ve tasarım yönü belgelenmiş; gerçek kullanıcı talebi ve yayın erişilebilirliği pilotta ayrıca doğrulanacak.
 
 ### Aşama 2 — Kurs kataloğu ve içerik kalitesi
 
-**Durum:** Sıradaki uygulama aşaması. Katalog arayüzünde ücretsiz A1 başlangıcı var; tam katalog ve pedagojik içerik kalite onayı henüz yapılmadı.
+**Durum:** Devam eden ana içerik aşaması. A1–C1 hedefleri katalogda görünür; A1 yayın incelemesi ve A2–C1 içerik üretimi/kalite kapısı tamamlanmadı. Henüz ücretli seviye kursu satışa açık değil.
 
 - A1’deki 12 üniteyi ders, etkinlik, süre, beceri ve yayın durumu açısından envantere dök.
 - A1 içeriklerini Türkçe öğretmeni/editör kontrolünden geçir; doğal dil, cevap anahtarı, görev/ölçme hizası ve kapsayıcılığı düzelt.
