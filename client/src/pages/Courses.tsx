@@ -1,43 +1,103 @@
-import { ArrowRight, Check, Clock3, MessageCircle, Play, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Check, MessageCircle, UsersRound } from "lucide-react";
+import { SAMPLE_LESSON_ROUTE } from "../features/learning/learningUrl";
+import styles from "./ProductExperience.module.css";
 
-const courseTracks = [
+const courses = [
   {
-    title: "Ücretsiz deneme",
-    level: "Ücretsiz başlangıç",
-    duration: "Kendi hızında",
-    tone: "navy",
-    description: "Seviyeni keşfet, örnek dersi dene ve A1 rotasındaki yayımlanmış içeriklerle Türkçe Akademi’yi tanı.",
-    items: ["Seviye ön değerlendirmesi", "Ücretsiz örnek ders, notlar ve temel pratik", "A1 rotasında erişime açılmış dersler"],
-    href: "/ogrenme?level=A1",
-    cta: "Ücretsiz öğrenmeye başla",
+    title: "Türkçeye başlangıç",
+    label: "A1 · Ücretsiz başlangıç",
+    status: "Şimdi erişilebilir",
+    description: "Örnek dersi dene ve A1 rotasında yayımlanmış içeriklerle temel ifadeleri günlük bağlamda kullan.",
+    outcomes: ["Temel selamlaşma ve tanışma", "Günlük yaşamdan örnekler", "Kendi hızında kısa pratikler"],
+    tone: "free",
+    href: SAMPLE_LESSON_ROUTE,
+    cta: "Ücretsiz derse başla",
   },
   {
-    title: "Premium üyelik",
-    level: "Abonelik · hazırlıkta",
-    duration: "Paket kapsamı netleşiyor",
-    tone: "terra",
-    description: "Abonelik; tam öğrenme rotaları, seviye toplulukları ve düzenli konuşma kulüplerini bir araya getirecek. Henüz satın alınabilir değil.",
-    items: ["Kurs ve öğrenme rotalarına üyelik erişimi planlanıyor", "Seviye toplulukları moderasyonla açılacak", "Konuşma kulüplerinin takvim ve kontenjan modeli hazırlanıyor"],
+    title: "Günlük yaşam ve konuşma",
+    label: "A1–B1 · Tekil kurs",
+    status: "Katalog hazırlanıyor",
+    description: "Alışveriş, ulaşım, komşuluk ve gündelik sohbetlerde işine yarayacak Türkçe için hazırlanıyor.",
+    outcomes: ["Konu ve seviye bazlı dersler", "Gerçek hayat görevleri", "Kapsam ve süre satın almadan önce açıklanacak"],
+    tone: "course",
+    href: "/uyelik",
+    cta: "Ürün modelini gör",
+  },
+  {
+    title: "İş ve profesyonel Türkçe",
+    label: "B1–C1 · Tekil kurs",
+    status: "Program tasarımında",
+    description: "Toplantı, yazışma ve profesyonel iletişim hedeflerine yönelik ayrı kurslar planlanıyor.",
+    outcomes: ["Hedefe göre yapılandırılmış içerik", "Uygun olduğunda eğitmen desteği", "Fiyat ve kayıt henüz açılmadı"],
+    tone: "course",
     href: "/#apply",
-    cta: "Üyelik pilotu hakkında bilgi iste",
-  },
-  {
-    title: "Tekil kurslar",
-    level: "A1 — C1 · hazırlanıyor",
-    duration: "Ayrı satın alma",
-    tone: "mustard",
-    description: "Üyelik dışında satın alınabilen tematik Türkçe kursları sunacağız. Kurs kataloğu ve satın alma akışı henüz hazır değil.",
-    items: ["Günlük yaşam, iş ve diğer hedeflere göre kurslar", "Kapsam, süre ve eğitmen bilgisi açıkça gösterilecek", "Satış, ödeme ve erişim akışı doğrulandıktan sonra açılacak"],
-    href: "/mufredat",
-    cta: "Müfredat hedeflerini incele",
+    cta: "Eğitmenle çalışma hakkında sor",
   },
 ] as const;
 
 export default function Courses() {
-  return <div className="subpage"><header className="subpage-header"><div className="container inner-hero"><p className="eyebrow"><span className="eyebrow-line" /> Ders modelleri</p><h1>İhtiyacın neyse,<br /><em>dersin orada.</em></h1><p>Türkçeyi yalnızca bilmek değil, hayatın içinde kullanmak için tasarlanmış üç farklı öğrenme yolu.</p></div></header><main>
-    <section className="container course-intro-grid"><div><p className="eyebrow">Nasıl çalışıyoruz?</p><h2>Tek bir yöntem yok.<br /><em>Senin yöntemin var.</em></h2></div><p>Her öğrencinin öğrenme amacı, ana dili, günlük hayatı ve zamanı farklı. Bu yüzden dersleri hazır bir kalıba sığdırmak yerine seviyeni ve hedefini birlikte okuyup sana uygun bir rota kuruyoruz.</p></section>
-    <section className="container track-grid">{courseTracks.map((track, index) => <article className={`track-card track-${track.tone}`} key={track.title}><div className="track-top"><span className="track-number">0{index + 1}</span><span>{track.level}</span></div><h2>{track.title}</h2><p>{track.description}</p><ul>{track.items.map(item => <li key={item}><Check size={15} />{item}</li>)}</ul><a className="arrow-link" href={track.href}>{track.cta} <ArrowRight size={15} /></a></article>)}</section>
-    <section className="container method-section"><div className="method-panel"><div className="method-play"><Play size={21} fill="currentColor" /></div><div><p className="eyebrow">Ders deneyimi</p><h2>Her derste biraz<br /><em>daha çok sen.</em></h2><p>İlk beş dakikada hedefimizi belirler, derste gerçek bir metin ya da konuşma üzerinden çalışır, son bölümde öğrendiklerini kendi cümlelerinle kullanırsın.</p></div><div className="method-stats"><span><strong>50</strong> dk ders</span><span><strong>1:1</strong> kişisel tempo</span><span><strong>100%</strong> gerçek içerik</span></div></div></section>
-    <section className="container bottom-cta"><Sparkles size={22} /><div><h2>Hangi rota sana uygun?</h2><p>Mini seviye testini çöz, nereden başlayacağını birlikte görelim.</p></div><a className="button button-primary" href="/seviye-testi">Testi başlat <ArrowRight size={16} /></a></section>
-  </main></div>;
+  return (
+    <main className={styles.page}>
+      <header className={styles.hero}>
+        <div className={styles.container}>
+          <p className={styles.eyebrow}>Türkçe kursları</p>
+          <h1>Hedefini seç.<br /><em>Türkçeyi kullan.</em></h1>
+          <p className={styles.lead}>Ücretsiz A1 başlangıcını hemen dene. Daha sonra hedefin için tekil kursları veya topluluk ve pratik içeren üyelik modelini seçebilirsin.</p>
+          <div className={styles.actions}>
+            <a className={styles.primaryButton} href={SAMPLE_LESSON_ROUTE}>Ücretsiz örnek derse başla <ArrowRight size={17} /></a>
+            <a className={styles.textLink} href="/uyelik">Üyelik seçeneklerini gör</a>
+          </div>
+        </div>
+      </header>
+
+      <section className={styles.section} aria-labelledby="course-catalog-title">
+        <div className={styles.container}>
+          <div className={styles.sectionHeading}>
+            <div><p className={styles.eyebrow}>Kurs kataloğu</p><h2 id="course-catalog-title">Öğrenme yolunu<br /><em>hedefine göre seç.</em></h2></div>
+            <p>Yalnızca yayımlanmış içerik ücretsiz olarak açılıyor. Hazırlanan kurslar satışa ve kayda hazırmış gibi gösterilmiyor.</p>
+          </div>
+          <div className={styles.offerGrid}>
+            {courses.map((course) => (
+              <article key={course.title} className={`${styles.offerCard} ${styles[course.tone]}`}>
+                <div className={styles.offerTop}><span>{course.label}</span><span className={styles.status}><i />{course.status}</span></div>
+                <h3>{course.title}</h3>
+                <p>{course.description}</p>
+                <ul>{course.outcomes.map((item) => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
+                {course.tone === "free"
+                  ? <a className={styles.cardAction} href={course.href}>{course.cta} <ArrowRight size={16} /></a>
+                  : <a className={styles.textLink} href={course.href}>{course.cta} <ArrowRight size={15} /></a>}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.valueSection}>
+        <div className={styles.container}>
+          <div className={styles.valueIntro}>
+            <p className={styles.eyebrow}>Kurs ve üyelik farkı</p>
+            <h2>İhtiyacına göre<br /><em>esnek seçim.</em></h2>
+            <p>Tekil kurs belirli bir hedefe odaklanır. Premium üyelik ise içerik erişimini topluluk ve düzenli konuşma pratiğiyle birlikte sunacak şekilde tasarlanıyor.</p>
+          </div>
+          <div className={styles.valueList}>
+            <article><BookOpen size={20} /><div><b>Tekil kurslar</b><p>Bir konu veya hedef için ayrı satın alma; katalog ve ödeme henüz hazırlıkta.</p></div></article>
+            <article><UsersRound size={20} /><div><b>Premium üyelik</b><p>Yayımlanan öğrenme rotalarıyla topluluk ve kulüp erişimi; paket koşulları netleşince açılacak.</p></div></article>
+            <article><MessageCircle size={20} /><div><b>Eğitmenle çalışma</b><p>İhtiyacını konuşmak için ana sayfadaki başvuru formunu kullanabilirsin; başvuru rezervasyon veya ödeme değildir.</p></div></article>
+          </div>
+        </div>
+      </section>
+      <section className={styles.section}>
+        <div className={styles.container}>
+          <div className={styles.sectionHeading}>
+            <div><p className={styles.eyebrow}>Birlikte öğren</p><h2>Dersin dışına<br /><em>çıkan pratik.</em></h2></div>
+            <p>Üyelik ve konuşma kulüpleri hazır oldukça kapsam, takvim ve katılım koşullarını ayrı ayrı görebileceksin.</p>
+          </div>
+          <div className={styles.actions}>
+            <a className={styles.primaryButton} href="/uyelik">Üyelik modelini incele <ArrowRight size={16} /></a>
+            <a className={styles.textLink} href="/topluluk">Topluluk önizlemesini gör</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }
