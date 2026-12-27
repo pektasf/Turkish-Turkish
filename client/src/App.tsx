@@ -18,10 +18,12 @@ import WritingPractice from "./pages/WritingPractice";
 import SpeakingPractice from "./pages/SpeakingPractice";
 import Profile from "./pages/Profile";
 import LearningFaq from "./pages/LearningFaq";
+import Membership from "./pages/Membership";
+import CommunityPreview from "./pages/CommunityPreview";
 
-const pages = { Home, Courses, LevelTest, Notes, Curriculum, StudentDashboard, AdminDashboard, LearningLibrary, WritingPractice, SpeakingPractice, Profile, LearningFaq };
+const pages = { Home, Courses, LevelTest, Notes, Curriculum, StudentDashboard, AdminDashboard, LearningLibrary, WritingPractice, SpeakingPractice, Profile, LearningFaq, Membership, CommunityPreview };
 // /ogrenme is still a member-audience route; only its outer chrome is shared for the guest sample flow.
-const publicShellPaths = new Set(["/", "/dersler", "/seviye-testi", "/mufredat", "/notlar", "/ogrenme", "/yazma", "/konusma", "/soru-cevap"]);
+const publicShellPaths = new Set(["/", "/dersler", "/uyelik", "/topluluk", "/seviye-testi", "/mufredat", "/notlar", "/ogrenme", "/yazma", "/konusma", "/soru-cevap"]);
 
 function RoutePage({ route }: { route: AppRoute }) {
   const Page = pages[route.component];
