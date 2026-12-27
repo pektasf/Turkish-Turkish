@@ -65,7 +65,7 @@ export default function Courses() {
                 <ul>{course.outcomes.map((item) => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
                 {course.tone === "free"
                   ? <a className={styles.cardAction} href={course.href}>{course.cta} <ArrowRight size={16} /></a>
-                  : <a className={styles.textLink} href={course.href}>{course.cta} <ArrowRight size={15} /></a>}
+                  : <a className={styles.sectionLink} href={course.href}>{course.cta} <ArrowRight size={15} /></a>}
               </article>
             ))}
           </div>
@@ -94,7 +94,7 @@ export default function Courses() {
           </div>
           <div className={styles.actions}>
             <a className={styles.primaryButton} href="/uyelik">Üyelik modelini incele <ArrowRight size={16} /></a>
-            <a className={styles.textLink} href="/topluluk">Topluluk önizlemesini gör</a>
+            <a className={styles.sectionLink} href="/topluluk">Topluluk önizlemesini gör</a>
           </div>
         </div>
       </section>
