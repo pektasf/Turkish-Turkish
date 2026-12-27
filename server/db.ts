@@ -283,7 +283,7 @@ async function getCommunityTarget(targetType: "post" | "comment", targetId: numb
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
   if (targetType === "post") {
-    const rows = await db.select({ channelId: classPosts.channelId, authorId: classPosts.authorId, status: classPosts.status })
+    const rows = await db.select({ channelId: classPosts.channelId, authorId: classPosts.authorId, status: classPosts.status, body: classPosts.body })
       .from(classPosts).where(eq(classPosts.id, targetId)).limit(1);
     return rows[0] ? { ...rows[0], parentVisible: true } : null;
   }
@@ -291,6 +291,7 @@ async function getCommunityTarget(targetType: "post" | "comment", targetId: numb
     channelId: classPosts.channelId,
     authorId: classComments.authorId,
     status: classComments.status,
+    body: classComments.body,
     parentVisible: classPosts.status,
   }).from(classComments).innerJoin(classPosts, eq(classPosts.id, classComments.postId))
     .where(eq(classComments.id, targetId)).limit(1);
@@ -320,6 +321,22 @@ export async function listCommunityPostsForUser(userId: number, channelId: numbe
   ]);
   const hiddenAuthors = new Set([...outgoing.map((row) => row.targetUserId), ...incoming.map((row) => row.userId)]);
   return posts.filter((post) => !hiddenAuthors.has(post.authorId));
+}
+
+export async function listCommunityCommentsForUser(userId: number, channelId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  if (!await canUserAccessChannel(userId, channelId)) return null;
+  const [comments, outgoing, incoming] = await Promise.all([
+    db.select({ comment: classComments }).from(classComments)
+      .innerJoin(classPosts, eq(classComments.postId, classPosts.id))
+      .where(and(eq(classPosts.channelId, channelId), eq(classPosts.status, "visible"), eq(classComments.status, "visible")))
+      .orderBy(classComments.createdAt).limit(500),
+    db.select({ targetUserId: communityBlocks.targetUserId }).from(communityBlocks).where(eq(communityBlocks.userId, userId)),
+    db.select({ userId: communityBlocks.userId }).from(communityBlocks).where(eq(communityBlocks.targetUserId, userId)),
+  ]);
+  const hiddenAuthors = new Set([...outgoing.map((row) => row.targetUserId), ...incoming.map((row) => row.userId)]);
+  return comments.map((row) => row.comment).filter((comment) => !hiddenAuthors.has(comment.authorId));
 }
 
 export async function createCommunityPostForUser(post: InsertClassPost) {
@@ -398,6 +415,8 @@ export async function createCommunityReportForUser(input: {
 export async function listCommunityReportsForModerator(userId: number) {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
+  const channels = await listCommunityChannelsForUser(userId);
+  if (!channels.some(({ membership }) => canModerateCommunity(membership.role))) return null;
   const reports = await db.select().from(communityReports).where(eq(communityReports.status, "open"))
     .orderBy(desc(communityReports.createdAt)).limit(100);
   const visible = await Promise.all(reports.map(async (report) => {

@@ -1,7 +1,7 @@
 # Commerce and community readiness audit
 
 **Reviewed:** 2026-12-27  
-**Scope:** Static review of the current `main` code after PR #7. No live payment, member, or database data was accessed.  
+**Scope:** Static review of the current workspace source. No live payment, member, or database data was accessed.  
 **Purpose:** Identify what must exist before the platform can charge for subscriptions/courses or open social features.
 
 ## Findings
@@ -12,7 +12,7 @@
 | Member access | `user_entitlements` stores plan, status, source, provider IDs, period end, and revocation time. `billing.mine` reads a learner’s rows. | A trusted grant/revoke lifecycle and a single server policy that decides which lessons, courses, and community actions each entitlement permits. |
 | Payments | `payment_transactions` and `payment_webhook_events` tables exist. Webhook event recording is idempotent by provider/event ID. | Provider integration, signature verification, processing/retry state transitions, transaction-to-entitlement updates, checkout return verification, refunds, cancellations, and customer self-service. Recording an event alone does not grant or remove access. |
 | Learning | Server-owned lesson IDs and prerequisite checks exist. Lesson completion requires an authenticated user. | The completion route does not check a paid entitlement. Before any paid content is published, access must be enforced server-side for every content fetch and mutation; hiding a lesson in the browser is not authorization. |
-| Community | Invited class, active membership, channels, posts, and comments are modeled. Channel and post access requires active class membership. | Public/member product entitlements are not connected to class membership. Report, block, and mute tables exist but have no user-facing API flow. Posts and comments are created with visible status immediately; there is no moderation queue or moderator decision endpoint. |
+| Community | Invited class, active membership, channels, posts, comments, user report/block flows, moderator queue and hide/dismiss decisions are implemented. Channel/post access requires active class membership; moderator decisions are audited. | Public/member product entitlements are not connected to class membership. Posts and comments are visible immediately; a public feed is not ready without configured moderators and demonstrated response capacity. Mute is not a complete user-facing flow. |
 | Conversation clubs | Live lesson and booking tables exist. | No learner discovery, schedule, capacity, booking/cancellation, reminder, host workflow, or subscription-inclusion check is wired into the application router. |
 
 ## Evidence in the code
@@ -20,7 +20,7 @@
 - `server/routers.ts`: the billing router exposes plan listing and a learner’s entitlements only. There is no checkout or payment-provider webhook route.
 - `server/db.ts`: payment webhook events can be recorded once by provider/event ID; this does not process an event into an entitlement.
 - `server/routers.ts`: `lessonProgress.complete` validates a catalog lesson and prerequisites, then records completion. It does not authorize by plan or entitlement.
-- `server/db.ts`: community post/comment writes require active class membership, but create visible records directly.
+- `server/routers.ts` and `server/db.ts`: community posts/comments require active class membership; users can report/block, and authorized channel moderators can review reports and hide/dismiss content with audit events. New content is visible immediately before a report, so invitation and moderation coverage remain necessary.
 - `drizzle/schema.ts`: report, block, mute, entitlement, transaction, payment-event, live-lesson, and booking tables are foundations, not proof that the user flows exist.
 - `client/src/pages/Membership.tsx` and `CommunityPreview.tsx`: public pages accurately identify checkout, live social feed, club schedule, and registration as unavailable.
 

@@ -1,0 +1,3 @@
+# Project-only settings; no credentials, provider override, hooks or permission bypass.
+[agents]
+max_concurrent_threads_per_session = 3

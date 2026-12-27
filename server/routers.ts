@@ -4,7 +4,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { adminProcedure, protectedProcedure, publicProcedure, router, teacherProcedure } from "./_core/trpc";
 import { academyPlans, learningEvents } from "../drizzle/schema";
-import { appendLearningEventForUser, completeLessonForUser, createApplication, createCommunityBlockForUser, createCommunityCommentForUser, createCommunityPostForUser, createCommunityReportForUser, createSkillEvidenceForUser, createTeacherFeedbackForLearner, createTestAttempt, deleteUserAccount, exportUserData, getAssignedLearnerOverview, getDb, getProfileForUser, listApplications, listCommunityBlocksForUser, listCommunityChannelsForUser, listCommunityPostsForUser, listCommunityReportsForModerator, listLearnerProgressForUser, listLessonProgressForUser, listReviewQueueForUser, listSkillEvidenceForUser, listTeacherAssignmentsForUser, listTeacherReviewQueue, listTestAttempts, listTestAttemptsForUser, listUserEntitlements, removeCommunityBlockForUser, resolveCommunityReportForModerator, upsertLearnerProgressForUser, upsertProfileForUser } from "./db";
+import { appendLearningEventForUser, completeLessonForUser, createApplication, createCommunityBlockForUser, createCommunityCommentForUser, createCommunityPostForUser, createCommunityReportForUser, createSkillEvidenceForUser, createTeacherFeedbackForLearner, createTestAttempt, deleteUserAccount, exportUserData, getAssignedLearnerOverview, getDb, getProfileForUser, listApplications, listCommunityBlocksForUser, listCommunityChannelsForUser, listCommunityCommentsForUser, listCommunityPostsForUser, listCommunityReportsForModerator, listLearnerProgressForUser, listLessonProgressForUser, listReviewQueueForUser, listSkillEvidenceForUser, listTeacherAssignmentsForUser, listTeacherReviewQueue, listTestAttempts, listTestAttemptsForUser, listUserEntitlements, removeCommunityBlockForUser, resolveCommunityReportForModerator, upsertLearnerProgressForUser, upsertProfileForUser } from "./db";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { canCompleteLesson, getLearningLesson } from "./learningCatalog";
@@ -193,6 +193,11 @@ export const appRouter = router({
       if (posts === null) throw new TRPCError({ code: "FORBIDDEN", message: "Bu kanala erişim iznin yok." });
       return posts;
     }),
+    comments: protectedProcedure.input(z.object({ channelId: z.number().int().positive() })).query(async ({ ctx, input }) => {
+      const comments = await listCommunityCommentsForUser(ctx.user.id, input.channelId);
+      if (comments === null) throw new TRPCError({ code: "FORBIDDEN", message: "You do not have access to this community channel." });
+      return comments;
+    }),
     createPost: protectedProcedure.input(communityPostSchema).mutation(async ({ ctx, input }) => {
       const result = await createCommunityPostForUser({ ...input, authorId: ctx.user.id, status: "visible" });
       if (result === null) throw new TRPCError({ code: "FORBIDDEN", message: "Bu kanala gönderi yazma iznin yok veya engelleme ilişkisi var." });
@@ -217,7 +222,11 @@ export const appRouter = router({
     }),
     unblock: protectedProcedure.input(communityBlockSchema).mutation(({ ctx, input }) =>
       removeCommunityBlockForUser(ctx.user.id, input.targetUserId)),
-    moderationQueue: protectedProcedure.query(({ ctx }) => listCommunityReportsForModerator(ctx.user.id)),
+    moderationQueue: protectedProcedure.query(async ({ ctx }) => {
+      const reports = await listCommunityReportsForModerator(ctx.user.id);
+      if (reports === null) throw new TRPCError({ code: "FORBIDDEN", message: "You do not have an active moderator assignment." });
+      return reports;
+    }),
     reviewReport: protectedProcedure.input(communityReportReviewSchema).mutation(async ({ ctx, input }) => {
       const result = await resolveCommunityReportForModerator({ moderatorId: ctx.user.id, ...input });
       if (!result) throw new TRPCError({ code: "FORBIDDEN", message: "Bu raporu inceleme yetkin yok veya rapor artık açık değil." });

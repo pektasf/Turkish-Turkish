@@ -2,7 +2,7 @@
 
 **Son gözden geçirme:** 2026-12-27  
 **Ürün hedefi:** Ücretsiz denemeyle kullanıcı kazanan; abonelik, tekil kurs ve konuşma kulübü sunan Türkçe öğrenme platformu.  
-**Durum:** PR #5, #6 ve #7 birleştirildi. CI düzeltmesi, tasarım temeli, üyelik/topluluk önizlemeleri ve ana sayfa/kurs akışı `main` dalında. Ticari satış ve canlı topluluk henüz açılmadı.
+**Durum:** Mevcut kaynakta 14 uygulama rotası, İngilizce ön yüz akışları, ücretsiz A1 öğrenme yolu, öğrenci/profil ekranları ve davetli sınıf topluluğu akışları bulunuyor. Ticari checkout ve açık kulüp rezervasyonu yok; A1 içerik editör onayı ve gerçek kullanıcı pilotu bekliyor. Güncel teknik sınırlar: [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
 ## 1. Ürün ve gelir modeli
 
@@ -74,7 +74,7 @@ Tasarım çalışması yalnızca renk değiştirmek olmayacak. Ürün hiyerarşi
 
 ### Aşama 1 — Ürün keşfi, paketleme ve tasarım
 
-**Durum:** Pazar araştırması ve ilk ürün paketleme/tasarım dilimi tamamlandı. Bulgular [MARKET_RESEARCH_AND_PRODUCT_BLUEPRINT.md](MARKET_RESEARCH_AND_PRODUCT_BLUEPRINT.md) içinde; ana sayfa ürün modellerine göre güncellendi, kurs kataloğu A1–C1 hedeflerini ve yayın durumunu gösteriyor, üyelik sayfası beş gelir/katılım biçimini ayırıyor. Gerçek satış, fiyat, takvim, ödeme veya rezervasyon açılmadı. Mobil/klavye görsel kontrolü ve İngilizce arayüz uygulaması sırada.
+**Durum:** Pazar araştırması, ürün paketleme ve tasarım yönü belgelendi; landing, katalog, üyelik/topluluk sayfaları ve ana gezinme uygulandı. İngilizce arayüz ve yönlendirme büyük ölçüde eklendi. Mobil ve klavye davranışının insan tarafından son görsel kabulü, kullanıcı görüşmeleri ve fiyat doğrulaması yapılmadı. Checkout, fiyat, takvim veya rezervasyon açılmadı.
 
 - Ziyaretçi, ücretsiz üye, abonelik üyesi, tekil kurs öğrencisi, öğretmen ve moderatör akışlarını tanımla.
 - Üyelikte neyin bulunduğunu; seviyelerin tekil kurs olarak nasıl sunulacağını; kulüp ve özel dersin oturum/paket hakkını belirle.
@@ -100,6 +100,8 @@ Tasarım çalışması yalnızca renk değiştirmek olmayacak. Ürün hiyerarşi
 
 ### Aşama 3 — Ücretsiz deneme ve öğrenme çekirdeği
 
+**Durum:** Ön yüz ve sunucu temeli uygulanmış; typecheck, static build ve 14 rota HTTP smoke kontrolü başarılı. Üretim backend’i, kimlik/database ortamı ve gerçek hesapla acceptance bu teslimde doğrulanmadı. A1 öğretmen/editör incelemesi devam ediyor.
+
 - Seviye testi → örnek ders → önerilen başlangıç → A1 rotası akışını bağla.
 - Misafir kullanımını, ücretsiz hesabı ve üyelik gerektiren içeriği açık ayır.
 - İlerleme kaydı, tekrar önerisi ve öğrenci panelini gerçek kullanıcı verisine bağla.
@@ -110,6 +112,8 @@ Tasarım çalışması yalnızca renk değiştirmek olmayacak. Ürün hiyerarşi
 
 ### Aşama 4 — Topluluk ve konuşma kulübü MVP’si
 
+**Durum:** Davetli sınıf kanalı, gönderi/yorum, raporlama-engelleme ve moderatör kararı için kod akışları mevcut. Etkinlik takvimi, rezervasyon/kapasite, bildirimler ve topluluk üyeliğini ticari haklara bağlama yok; herkese açık topluluk veya kulüp satışı açılmadı.
+
 - İlk olarak davetli, seviye bazlı topluluk alanı aç.
 - Profil, gönderi, yorum, soru-cevap, kulüp etkinlik sayfası ve katılım/kapasite akışlarını tanımla.
 - Raporla, engelle, sessize al, moderasyon kuyruğu, karar gerekçesi ve audit kayıtlarını ilk sürüme dahil et.
@@ -119,6 +123,8 @@ Tasarım çalışması yalnızca renk değiştirmek olmayacak. Ürün hiyerarşi
 **Çıkış ölçütü:** Davetli kullanıcılar güvenli toplulukta etkileşebilir ve kulübe katılabilir; raporlanan içerik ve davranış yönetilebilir.
 
 ### Aşama 5 — Abonelik, kurs satışı ve erişim kontrolü
+
+**Durum:** Başlamadı. Veritabanı temel tabloları bu akışların tamamlandığı anlamına gelmiyor. Ödeme sağlayıcısı, satıcı uygunluğu, iş koşulları ve gerekli credentials olmadan checkout/abonelik açılmayacak.
 
 - Ücretsiz, abonelik ve tekil kurs ürünlerini katalogda tanımla.
 - Ödeme sağlayıcısı, checkout, webhook imzası, idempotency, entitlement, abonelik yenileme/iptal ve iade akışlarını uygula.

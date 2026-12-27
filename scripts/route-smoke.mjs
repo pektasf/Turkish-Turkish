@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 import { readFile } from "node:fs/promises";
 
-const baseUrl = (process.argv[2] || process.env.SMOKE_BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
+const staticOnly = process.argv.includes("--static");
+const explicitBaseUrl = process.argv.slice(2).find((argument) => !argument.startsWith("--"));
+const baseUrl = (explicitBaseUrl || process.env.SMOKE_BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
 const manifestPath = new URL("../public/manus-routes.json", import.meta.url);
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
-const routes = [...new Set(["/api/health", ...manifest.routes.map((route) => route.path)])];
+const routes = [...new Set([...(staticOnly ? [] : ["/api/health"]), ...manifest.routes.map((route) => route.path)])];
 let failed = false;
 
 for (const route of routes) {

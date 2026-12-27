@@ -4,34 +4,34 @@ import styles from "./ProductExperience.module.css";
 
 const levels = [
   {
-    level: "A1", title: "İlk iletişim", label: "Ücretsiz başlangıç", status: "Şimdi erişilebilir",
-    description: "Kendini tanıt, temel sorular sor ve gündelik ihtiyaçlarını basit cümlelerle anlat.",
-    outcomes: ["Selamlaş ve tanış", "Kafe ve günlük ihtiyaçlarda iletişim kur", "Kısa, temel cümleler oluştur"],
-    tone: "free", href: SAMPLE_LESSON_ROUTE, cta: "Ücretsiz derse başla",
+    level: "A1", title: "First connections", label: "Free starting point", status: "Available now",
+    description: "Introduce yourself, ask simple questions, and talk about everyday needs in short sentences.",
+    outcomes: ["Greet someone and introduce yourself", "Communicate at a café and in everyday situations", "Build short, useful sentences"],
+    tone: "free", href: SAMPLE_LESSON_ROUTE, cta: "Start the free lesson",
   },
   {
-    level: "A2", title: "Günlük hayatta iletişim", label: "Tekil seviye kursu", status: "Katalog hazırlanıyor",
-    description: "Alışveriş, ulaşım, komşuluk ve alışılmış günlük konularda konuşma pratiği yap.",
-    outcomes: ["Rutin durumlarda bilgi alışverişi yap", "Yakın geçmiş ve planlarını anlat", "Kısa metinlerin ana fikrini anla"],
-    tone: "course", href: "/mufredat", cta: "A2 hedeflerini incele",
+    level: "A2", title: "Everyday communication", label: "Level course", status: "In development",
+    description: "Practice shopping, transport, neighbourhood conversations, and familiar everyday topics.",
+    outcomes: ["Exchange information in routine situations", "Talk about recent events and plans", "Understand the main idea in short texts"],
+    tone: "course", href: "/mufredat", cta: "Explore A2 goals",
   },
   {
-    level: "B1", title: "Daha uzun sohbetler", label: "Tekil seviye kursu", status: "İçerik hazırlanıyor",
-    description: "Deneyimlerini ve görüşlerini daha ayrıntılı paylaş; tanıdık konularda fikrini gerekçelendir.",
-    outcomes: ["Bir deneyimi sırayla anlat", "Görüşünü nedenleriyle açıkla", "Tanıdık konulardaki ana fikri takip et"],
-    tone: "course", href: "/mufredat", cta: "B1 hedeflerini incele",
+    level: "B1", title: "Longer conversations", label: "Level course", status: "In development",
+    description: "Share experiences and opinions in more detail, and explain your view on familiar topics.",
+    outcomes: ["Describe an experience in sequence", "Explain an opinion with reasons", "Follow the main idea on familiar topics"],
+    tone: "course", href: "/mufredat", cta: "Explore B1 goals",
   },
   {
-    level: "B2", title: "Akıcı ve esnek anlatım", label: "Tekil seviye kursu", status: "İçerik hazırlanıyor",
-    description: "Daha karmaşık metin ve sohbetleri takip et; karşıtlık, koşul ve nüansları kullan.",
-    outcomes: ["Daha uzun tartışmalara katıl", "Soyut ve somut konuları açıklıkla anlat", "Farklı görüşleri karşılaştır"],
-    tone: "course", href: "/mufredat", cta: "B2 hedeflerini incele",
+    level: "B2", title: "Fluent, flexible expression", label: "Level course", status: "In development",
+    description: "Follow more complex texts and conversations and express contrast, conditions, and nuance.",
+    outcomes: ["Take part in longer discussions", "Explain abstract and concrete topics clearly", "Compare different points of view"],
+    tone: "course", href: "/mufredat", cta: "Explore B2 goals",
   },
   {
-    level: "C1", title: "İleri ve profesyonel Türkçe", label: "Tekil seviye kursu", status: "İçerik hazırlanıyor",
-    description: "Akademik, profesyonel ve kültürel bağlamlarda dili amacına ve dinleyiciye göre kullan.",
-    outcomes: ["Uzun ve yoğun metinleri yorumla", "Düşünceni tutarlı ve ayrıntılı ifade et", "Üslubu bağlama göre uyarla"],
-    tone: "course", href: "/mufredat", cta: "C1 hedeflerini incele",
+    level: "C1", title: "Advanced and professional Turkish", label: "Level course", status: "In development",
+    description: "Use Turkish for academic, professional, and cultural contexts, adapting to your purpose and audience.",
+    outcomes: ["Interpret long and demanding texts", "Express ideas clearly and in detail", "Adapt your style to the context"],
+    tone: "course", href: "/mufredat", cta: "Explore C1 goals",
   },
 ] as const;
 
@@ -40,12 +40,12 @@ export default function Courses() {
     <main className={styles.page}>
       <header className={styles.hero}>
         <div className={styles.container}>
-          <p className={styles.eyebrow}>A1’den C1’e Türkçe öğrenme rotası</p>
-          <h1>Hedefini seç.<br /><em>Türkçeyi kullan.</em></h1>
-          <p className={styles.lead}>Ücretsiz A1 örnek dersiyle başla. Her seviyenin hedefi ve kurs kapsamı açıkça tanımlansın; yalnız kalite kontrolünden geçen içerik satışa açılsın.</p>
+          <p className={styles.eyebrow}>A Turkish learning path from A1 to C1</p>
+          <h1>Choose a goal.<br /><em>Use Turkish.</em></h1>
+          <p className={styles.lead}>Start with a free A1 sample lesson. Each level has practical goals, and paid courses will open only after their content has been reviewed.</p>
           <div className={styles.actions}>
-            <a className={styles.primaryButton} href={SAMPLE_LESSON_ROUTE}>Ücretsiz örnek derse başla <ArrowRight size={17} /></a>
-            <a className={styles.textLink} href="/seviye-testi">Önce seviyemi keşfet</a>
+            <a className={styles.primaryButton} href={SAMPLE_LESSON_ROUTE}>Start the free sample lesson <ArrowRight size={17} /></a>
+            <a className={styles.textLink} href="/seviye-testi">Check my starting level</a>
           </div>
         </div>
       </header>
@@ -53,13 +53,13 @@ export default function Courses() {
       <section className={styles.section} aria-labelledby="course-catalog-title">
         <div className={styles.container}>
           <div className={styles.sectionHeading}>
-            <div><p className={styles.eyebrow}>Seviyeni seç</p><h2 id="course-catalog-title">Her seviye bir<br /><em>gerçek hayat hedefi.</em></h2></div>
-            <p>Seviye adları tek başına vaat değil. Aşağıdaki “yapabilirim” hedefleri çalışma yönünü anlatır. A1’de seçilmiş dersler açık; ücretli kurslar içerik kalite kapısı tamamlanınca satışa çıkacak.</p>
+            <div><p className={styles.eyebrow}>Choose a level</p><h2 id="course-catalog-title">Every level has a<br /><em>real-life goal.</em></h2></div>
+            <p>A level name alone is not a promise. These “I can” goals show what you will practice. Selected A1 lessons are open; paid courses will be offered after content review.</p>
           </div>
           <div className={styles.levelCatalog}>
             {levels.map((course) => (
               <article key={course.level} className={`${styles.levelCourseCard} ${styles[course.tone]}`}>
-                <div className={styles.levelCourseHeader}><span className={styles.levelCourseBadge}>{course.level}</span><span className={styles.status}><i aria-hidden="true" />{course.status}</span></div>
+                  <div className={styles.levelCourseHeader}><span className={styles.levelCourseBadge}>{course.level}</span><span className={styles.status}><i aria-hidden="true" />{course.status}</span></div>
                 <p className={styles.courseLabel}>{course.label}</p>
                 <h3>{course.title}</h3>
                 <p className={styles.levelCourseDescription}>{course.description}</p>
@@ -76,26 +76,26 @@ export default function Courses() {
       <section className={styles.valueSection} aria-labelledby="course-model-title">
         <div className={styles.container}>
           <div className={styles.valueIntro}>
-            <p className={styles.eyebrow}>Kurs satın alma ve üyelik</p>
-            <h2 id="course-model-title">İçerik, pratik ve<br /><em>insan desteği.</em></h2>
-            <p>Öğrenci yalnızca bir seviye kursu satın alabilir; düzenli üyelik, topluluk ve kulüp pratiğini bir araya getirebilir; ya da öğretmenle bire bir çalışabilir.</p>
+            <p className={styles.eyebrow}>Courses and membership</p>
+            <h2 id="course-model-title">Lessons, practice, and<br /><em>human support.</em></h2>
+            <p>Choose a one-time level course, a membership that brings community and speaking practice together, or one-to-one support with a teacher.</p>
           </div>
           <div className={styles.valueList}>
-            <article><GraduationCap size={20} aria-hidden="true" /><div><b>Tekil seviye kursu</b><p>Bir seviyenin hedef ve materyallerine tek seferlik erişim. A2–C1 kursları satışa hazır değil.</p></div></article>
-            <article><UsersRound size={20} aria-hidden="true" /><div><b>Akademi üyeliği</b><p>Yayımlanmış kurslar, tekrar/ilerleme araçları ve kapsamı açık topluluk/kulüp hakları.</p></div></article>
-            <article><MessageCircle size={20} aria-hidden="true" /><div><b>Konuşma kulübü ve özel ders</b><p>Oturum başına küçük grup veya öğretmenle bire bir paket; takvim ve iptal şartlarıyla.</p></div></article>
+            <article><GraduationCap size={20} aria-hidden="true" /><div><b>One-time level course</b><p>Access to the goals and materials for one level. A2–C1 courses are not open for purchase yet.</p></div></article>
+            <article><UsersRound size={20} aria-hidden="true" /><div><b>Academy membership</b><p>Published courses, review and progress tools, and clearly defined community or club access.</p></div></article>
+            <article><MessageCircle size={20} aria-hidden="true" /><div><b>Speaking club and private lessons</b><p>Small group sessions or one-to-one packages, with schedule and cancellation terms shown.</p></div></article>
           </div>
         </div>
       </section>
       <section className={styles.section}>
         <div className={styles.container}>
           <div className={styles.sectionHeading}>
-            <div><p className={styles.eyebrow}>Küçük adımlarla öğren</p><h2>Öğrendiğini<br /><em>hayatta kullan.</em></h2></div>
-            <p>Derslerin hedefi yalnızca dil bilgisi konusunu bitirmek değil; günlük bir işi Türkçe yapmaya hazırlanmak, sonra öğrendiğini başka biriyle kullanabilmek.</p>
+            <div><p className={styles.eyebrow}>Learn in small steps</p><h2>Use what you learn<br /><em>in real life.</em></h2></div>
+            <p>The goal is more than finishing a grammar topic. Prepare to do something in Turkish, then use what you learned with another person.</p>
           </div>
           <div className={styles.actions}>
-            <a className={styles.primaryButton} href="/uyelik">Üyelik seçeneklerini gör <ArrowRight size={16} /></a>
-            <a className={styles.sectionLink} href="/topluluk">Konuşma kulüplerini keşfet</a>
+            <a className={styles.primaryButton} href="/uyelik">Compare ways to learn <ArrowRight size={16} /></a>
+            <a className={styles.sectionLink} href="/topluluk">Explore speaking clubs</a>
           </div>
         </div>
       </section>

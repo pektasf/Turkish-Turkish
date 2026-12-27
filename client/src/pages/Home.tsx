@@ -1,230 +1,174 @@
 import { useEffect, useState } from "react";
 import { trpc } from "@/lib/trpc";
-import {
-  ArrowRight,
-  BookOpen,
-  Check,
-  ChevronDown,
-  Clock3,
-  Globe2,
-  FileText,
-  PenLine,
-  Headphones,
-  Menu,
-  MessageCircle,
-  Mic,
-  Play,
-  Route,
-  Sparkles,
-  Users,
-  X,
-} from "lucide-react";
-import { MOBILE_MENU_ID, mobileMenuButtonLabel, shouldCloseMobileMenuOnKeydown } from "../navigation/mobileMenu";
+import { BookOpen, Check, Globe2, MessageCircle, Sparkles, Users, X } from "lucide-react";
 import { SAMPLE_LESSON_ROUTE } from "../features/learning/learningUrl";
+import styles from "./HomeLanding.module.css";
 
-const levels = [
-  { label: "A1", title: "İlk adımlar", text: "Kendini tanıt, temel cümlelerle günlük hayatı keşfet.", tone: "mustard" },
-  { label: "A2", title: "Güvenli iletişim", text: "Alışverişte, seyahatte ve arkadaş sohbetinde Türkçe kullan.", tone: "terracotta" },
-  { label: "B1", title: "Akıcı sohbet", text: "Fikirlerini anlat, hikâyeler kur, daha uzun konuşmalar yap.", tone: "navy" },
-  { label: "B2", title: "İnce anlamlar", text: "Deyimleri, haberleri ve farklı konuşma tonlarını yakala.", tone: "olive" },
-  { label: "C1", title: "Ustalık", text: "Akademik ve profesyonel Türkçede kendi sesini bul.", tone: "plum" },
-];
+const miniQuestion = {
+  prompt: "Someone says “Hoş geldin!” What is a natural reply?",
+  choices: ["Günlerden salı.", "Hoş bulduk, teşekkür ederim.", "Yarın saat beşte."],
+  correct: 1,
+};
 
-const heroFrames = [
-  { word: "merhaba", pronounce: "/ mer-ha-ba /", meaning: <>Tanışmanın, sohbetin<br />ve yeni başlangıçların sözcüğü.</>, greeting: "hoş geldin", topBadge: "kültür odaklı", bottomBadge: "kendi hızında ilerle", orbitLeft: "konuş", orbitRight: "keşfet", goal: "2 yeni cümle" },
-  { word: "sohbet", pronounce: "/ soh-bet /", meaning: <>Günün içinden kelimelerle<br />kurulan sıcak ve doğal iletişim.</>, greeting: "birlikte konuş", topBadge: "yaşayan Türkçe", bottomBadge: "gerçek görevlerle ilerle", orbitLeft: "dinle", orbitRight: "paylaş", goal: "3 yeni ifade" },
-  { word: "keşfet", pronounce: "/ keş-fet /", meaning: <>Yeni bir kelimeyi, kültürü<br />ve şehri merakla öğrenmek.</>, greeting: "merak et", topBadge: "şehir ve kültür", bottomBadge: "merakını takip et", orbitLeft: "oku", orbitRight: "öğren", goal: "1 kısa hikâye" },
-];
-
-const questions = [
-  { question: "‘Merhaba, nasılsın?’ sorusuna en doğal cevap hangisidir?", options: ["İyiyim, teşekkür ederim.", "Ben yarın geldim.", "Saat üçte."] },
-  { question: "‘Dün sinemaya …’ cümlesini nasıl tamamlarsın?", options: ["gidiyorum", "gittim", "gideceğim"] },
-  { question: "‘Kitabı masanın üstüne koydum.’ cümlesinde kitap nerededir?", options: ["Masanın altında", "Masanın yanında", "Masanın üstünde"] },
-  { question: "‘Bence bu film çok etkileyici.’ cümlesi ne anlatır?", options: ["Bir planı", "Kişisel bir görüşü", "Bir ricayı"] },
-];
-
-function Brand() {
-  return (
-    <a className="brand" href="#top" aria-label="Türkçe Akademi ana sayfa">
-      <span className="brand-mark">ü</span>
-      <span className="brand-name">Türkçe <b>Akademi</b></span>
-    </a>
-  );
-}
-
-function ApplyModal({ onClose }: { onClose: () => void }) {
+function ApplicationModal({ onClose }: { onClose: () => void }) {
   const [sent, setSent] = useState(false);
-  const application = trpc.applications.create.useMutation({
-    onSuccess: () => setSent(true),
-  });
-  if (sent) {
-    return (
-      <div className="modal-backdrop" role="dialog" aria-modal="true">
-        <div className="modal success-modal">
-          <button className="icon-button modal-close" onClick={onClose} aria-label="Kapat"><X size={20} /></button>
-          <div className="success-icon"><Check size={24} /></div>
-          <p className="eyebrow">Başvurun alındı</p>
-          <h2>Birlikte güzel bir rota çizelim.</h2>
-          <p>Bilgilerini aldım. En kısa sürede sana uygun ders önerisiyle geri döneceğim.</p>
-          <button className="button button-dark" onClick={onClose}>Tamam, teşekkürler <ArrowRight size={16} /></button>
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Ders başvuru formu">
-      <div className="modal">
-        <button className="icon-button modal-close" onClick={onClose} aria-label="Kapat"><X size={20} /></button>
-        <p className="eyebrow">İlk adım</p>
-        <h2>Ders için tanışalım.</h2>
-        <p className="modal-lede">Birkaç kısa bilgi bırak; sana en uygun çalışma planını birlikte bulalım.</p>
-        <form onSubmit={(event) => {
-          event.preventDefault();
-          const form = new FormData(event.currentTarget);
-          application.mutate({
-            name: String(form.get("name") || ""),
-            email: String(form.get("email") || ""),
-            level: String(form.get("level") || ""),
-            goal: String(form.get("goal") || ""),
-            note: String(form.get("note") || ""),
-          });
-        }}>
-          <div className="form-grid">
-            <label>Adın soyadın<input name="name" required placeholder="Örn. Elena Rossi" /></label>
-            <label>E-posta adresin<input name="email" required type="email" placeholder="elena@email.com" /></label>
-          </div>
-          <div className="form-grid">
-            <label>Türkçe seviyen<select name="level" required defaultValue=""><option value="" disabled>Seçiniz</option><option>A1 — Yeni başlıyorum</option><option>A2 — Temel</option><option>B1 — Orta</option><option>B2 — İyi</option><option>C1 — İleri</option></select></label>
-            <label>Ders hedefin<select name="goal" required defaultValue=""><option value="" disabled>Seçiniz</option><option>Konuşma pratiği</option><option>Günlük Türkçe</option><option>Akademik Türkçe</option><option>Sınav / iş Türkçesi</option></select></label>
-          </div>
-          <label>Bize biraz kendinden bahset<textarea name="note" rows={3} placeholder="Türkçeyi neden öğreniyorsun?" /></label>
-          <button className="button button-primary full-width" type="submit" disabled={application.isPending}>{application.isPending ? "Gönderiliyor..." : "Başvuruyu gönder"} <ArrowRight size={17} /></button>
-          {application.isError && <p className="form-error">Başvuru gönderilemedi. Lütfen tekrar deneyin.</p>}
-          <p className="form-note">Bilgilerin yalnızca ders planlaması için kullanılır.</p>
-        </form>
-      </div>
-    </div>
-  );
-}
+  const application = trpc.applications.create.useMutation({ onSuccess: () => setSent(true) });
 
-function LevelTest({ onClose }: { onClose: () => void }) {
-  const [step, setStep] = useState(0);
-  const [score, setScore] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const finished = step >= questions.length;
-  const finishLevel = score >= 3 ? "B1’e güzel bir yakınlık var" : score >= 2 ? "A2 temelin sağlam" : "A1’den güçlü bir başlangıç";
-  const choose = (index: number) => {
-    if (selected !== null) return;
-    setSelected(index);
-    window.setTimeout(() => {
-      if (index === (step === 0 ? 0 : step === 1 ? 1 : step === 2 ? 2 : 1)) setScore((current) => current + 1);
-      setSelected(null);
-      setStep((current) => current + 1);
-    }, 350);
-  };
-  return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Seviye tespit testi">
-      <div className="modal test-modal">
-        <button className="icon-button modal-close" onClick={onClose} aria-label="Kapat"><X size={20} /></button>
-        {!finished ? <>
-          <div className="test-top"><div><p className="eyebrow">Mini seviye testi</p><h2>Türkçe rotanı keşfet.</h2></div><span className="step-count">0{step + 1} / 04</span></div>
-          <div className="progress"><span style={{ width: `${((step) / questions.length) * 100}%` }} /></div>
-          <p className="test-question">{questions[step].question}</p>
-          <div className="test-options">{questions[step].options.map((option, index) => <button key={option} className={`test-option ${selected === index ? "selected" : ""}`} onClick={() => choose(index)}><span>{String.fromCharCode(65 + index)}</span>{option}<ArrowRight size={16} /></button>)}</div>
-          <p className="test-hint">İçgüdüne güven — bu bir sınav değil, başlangıç noktası.</p>
-        </> : <div className="test-result"><div className="result-orbit"><Sparkles size={28} /></div><p className="eyebrow">Mini test sonucu</p><h2>{finishLevel}</h2><p>Günlük konuşma kalıpları ve geçmiş zaman üzerine çalışarak kısa sürede daha rahat ifade kurabilirsin.</p><button className="button button-primary" onClick={onClose}>Ders seçeneklerini gör <ArrowRight size={16} /></button></div>}
-      </div>
-    </div>
-  );
-}
-
-function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
   useEffect(() => {
-    const update = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
-  }, []);
-  return <div className="scroll-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>;
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => { document.body.style.overflow = oldOverflow; window.removeEventListener("keydown", onKeyDown); };
+  }, [onClose]);
+
+  return (
+    <div className={styles.backdrop} role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <section className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="application-title" aria-describedby="application-description">
+        <button className={styles.close} type="button" onClick={onClose} aria-label="Close application form"><X size={20} /></button>
+        {sent ? <>
+          <p className={styles.eyebrow}>Thank you</p>
+          <h2 id="application-title">Your note is with us.</h2>
+          <p id="application-description">We’ll review your goal and get back to you with a suitable next step. This is an enquiry, not a booking or payment.</p>
+          <button className={styles.primaryButton} type="button" onClick={onClose}>Close</button>
+        </> : <>
+          <p className={styles.eyebrow}>A first conversation</p>
+          <h2 id="application-title">Tell us what you want to practice.</h2>
+          <p id="application-description">Share a few details. We’ll use them to understand whether a speaking club or private lesson fits your goal.</p>
+          <form className={styles.form} onSubmit={(event) => {
+            event.preventDefault();
+            const form = new FormData(event.currentTarget);
+            application.mutate({
+              name: String(form.get("name") || ""),
+              email: String(form.get("email") || ""),
+              level: String(form.get("level") || ""),
+              goal: String(form.get("goal") || ""),
+              note: String(form.get("note") || ""),
+            });
+          }}>
+            <label>Your name<input name="name" autoComplete="name" required /></label>
+            <label>Email address<input name="email" type="email" autoComplete="email" required /></label>
+            <div className={styles.formRow}>
+              <label>Your Turkish level<select name="level" defaultValue="" required><option value="" disabled>Choose a level</option><option>A1 — Beginner</option><option>A2 — Elementary</option><option>B1 — Intermediate</option><option>B2 — Upper-intermediate</option><option>Not sure yet</option></select></label>
+              <label>Your main goal<select name="goal" defaultValue="" required><option value="" disabled>Choose a goal</option><option>Speak with family or a partner</option><option>Everyday life in Türkiye</option><option>Join a speaking club</option><option>Private lessons</option><option>Another goal</option></select></label>
+            </div>
+            <label>Anything else you’d like us to know?<textarea name="note" rows={3} placeholder="A situation where you would like to feel more confident…" /></label>
+            <button className={styles.primaryButton} type="submit" disabled={application.isPending}>{application.isPending ? "Sending…" : "Send my enquiry"}</button>
+            {application.isError && <p className={styles.error} role="alert">We couldn’t send that just now. Please try again later.</p>}
+            <p className={styles.formNote}>No payment is taken and no lesson is booked by sending this form.</p>
+          </form>
+        </>}
+      </section>
+    </div>
+  );
+}
+
+function MiniPractice() {
+  const [selected, setSelected] = useState<number | null>(null);
+  return (
+    <div className={styles.practiceCard}>
+      <div className={styles.practiceTop}><div><span className={styles.practiceLabel}>A short sample</span><h3>At the door</h3></div><span className={styles.levelTag}>A1</span></div>
+      <p className={styles.question}>{miniQuestion.prompt}</p>
+      <div className={styles.answerList} role="group" aria-label="Choose a Turkish reply">
+        {miniQuestion.choices.map((choice, index) => <button key={choice} className={styles.answer} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>{choice}</button>)}
+      </div>
+      <p className={styles.feedback} role="status" aria-live="polite">{selected === null ? "Choose an answer to see a helpful note." : selected === miniQuestion.correct ? "That’s right. “Hoş bulduk” is a warm response when someone welcomes you." : "Not quite. Try “Hoş bulduk, teşekkür ederim” to respond warmly."}</p>
+    </div>
+  );
 }
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [applyOpen, setApplyOpen] = useState(false);
-  const [testOpen, setTestOpen] = useState(false);
-  const [heroFrameIndex, setHeroFrameIndex] = useState(0);
-  const heroFrame = heroFrames[heroFrameIndex];
+  const [applicationOpen, setApplicationOpen] = useState(false);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setHeroFrameIndex((current) => (current + 1) % heroFrames.length), 5200);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = applyOpen || testOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [applyOpen, testOpen]);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (shouldCloseMobileMenuOnKeydown(event)) setMenuOpen(false);
-    };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [menuOpen]);
-
-  useEffect(() => {
-    const nodes = document.querySelectorAll<HTMLElement>(".scroll-reveal");
-    const observer = new IntersectionObserver((entries) => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); } }), { threshold: 0.12, rootMargin: "0px 0px -45px" });
-    nodes.forEach(node => observer.observe(node));
-    return () => observer.disconnect();
+    if (window.location.hash === "#apply") setApplicationOpen(true);
   }, []);
 
   return (
-    <div className="site-shell" id="top">
-      <ScrollProgress />
-
-
-      <main>
-        <section className="hero container">
-          <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-line" /> Yabancılar için Türkçe</p>
-            <h1>Türkçeyi <em>günlük hayatında</em> kullanmaya başla.</h1>
-            <p className="hero-lede">A1’den başlayarak günlük konuşmalar, kültür ve gerçek yaşam örnekleriyle Türkçeni kendi hızında geliştir.</p>
-            <div className="hero-actions"><a className="button button-primary" href={SAMPLE_LESSON_ROUTE}>Ücretsiz örnek dersi dene <ArrowRight size={17} /></a><a className="text-button" href="/seviye-testi"><span className="play-icon"><Play size={13} fill="currentColor" /></span> Seviyeni ölç</a></div>
-            <div className="hero-proof"><span className="hero-proof-mark"><Check size={17} /></span><p><strong>Ücretsiz A1 başlangıcı</strong><br /><span>örnek dersle hemen dene</span></p></div>
-            <div className="hero-features"><span><Check size={14} /> Gerçek hayat Türkçesi</span><span><MessageCircle size={14} /> Konuşma odaklı</span><span><Globe2 size={14} /> A1 — C1 rota</span></div>
+    <main className={styles.page}>
+      <section className={styles.hero} aria-labelledby="hero-title">
+        <div className={styles.container + " " + styles.heroGrid}>
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}><span aria-hidden="true" /> Turkish for real life</p>
+            <h1 id="hero-title">Feel closer in <em>Turkish.</em></h1>
+            <p className={styles.lede}>Practice the conversations that matter to you — with practical lessons, welcoming speaking clubs, and teacher guidance that helps you keep going.</p>
+            <div className={styles.actions}>
+              <a className={styles.primaryButton} href="#mini-lesson">Try a free mini lesson</a>
+              <a className={styles.secondaryButton} href="#speaking-clubs">Explore speaking clubs</a>
+            </div>
+            <p className={styles.microcopy}>Start with a few minutes. No payment details needed to try the sample.</p>
+            <div className={styles.proof}><span aria-hidden="true"><Check size={17} /></span><p><b>Begin for free</b><br /><small>Choose paid support only if it fits your goals.</small></p></div>
           </div>
-          <div className="hero-art" aria-label="Türkçe öğrenme rotası illüstrasyonu">
-            <div className="hero-badge badge-top"><Sparkles size={14} /><span key={`top-${heroFrameIndex}`} className="hero-copy-cycle">{heroFrame.topBadge}</span></div>
-            <div className="hero-badge badge-bottom"><Check size={14} /><span key={`bottom-${heroFrameIndex}`} className="hero-copy-cycle">{heroFrame.bottomBadge}</span></div>
-            <div className="art-paper"><div className="paper-stamp">TR<br /><span>01</span></div><p className="paper-kicker">Bugünün kelimesi</p><p key={heroFrame.word} className="paper-word hero-word-cycle">{heroFrame.word}</p><p key={`pronounce-${heroFrameIndex}`} className="paper-pronounce hero-copy-cycle">{heroFrame.pronounce}</p><div className="paper-divider" /><p key={`meaning-${heroFrameIndex}`} className="paper-meaning hero-copy-cycle">{heroFrame.meaning}</p><div key={`greeting-${heroFrameIndex}`} className="paper-scribble hero-copy-cycle">{heroFrame.greeting}</div></div>
-            <div className="hero-mini-card"><span>Bugünün hedefi</span><strong key={`goal-${heroFrameIndex}`} className="hero-copy-cycle">{heroFrame.goal}</strong><small>kullan · hatırla · konuş</small></div>
-            <div className="orbit orbit-one"><span className="orbit-dot" /><small key={`left-${heroFrameIndex}`} className="hero-copy-cycle">{heroFrame.orbitLeft}</small></div><div className="orbit orbit-two"><span className="orbit-dot" /><small key={`right-${heroFrameIndex}`} className="hero-copy-cycle">{heroFrame.orbitRight}</small></div><div className="hero-sun" /><div className="doodle-star">✦</div>
+          <div className={styles.heroVisual} aria-label="Example Turkish conversation">
+            <article className={styles.phraseCard}>
+              <div className={styles.phraseTop}><span>Real-life Turkish · 01</span><span className={styles.levelTag}>A1–A2</span></div>
+              <h2>Hoş geldin!</h2>
+              <p className={styles.pronunciation}>Welcome! · A warm way to greet someone</p>
+              <div className={styles.translation}><b>Try it in a conversation</b><p>“Hoş geldin. Çay ister misin?”</p><span>Welcome. Would you like some tea?</span></div>
+            </article>
+            <div className={styles.replyBubble}><small>At the family table</small>“Evet, teşekkür ederim.”</div>
+            <div className={styles.heroStamp} aria-hidden="true">ü</div>
           </div>
-          <div className="hero-scroll-cue"><span>İlk kelimeden akıcı sohbete</span><span className="scroll-line" /><span>keşfet</span><ArrowRight size={14} /></div>
-        </section>
+        </div>
+      </section>
 
-        <section className="trust-strip scroll-reveal"><div className="container trust-inner"><span>Türkçeye ücretsiz başla</span><span className="trust-rule" /><span><BookOpen size={16} /> A1 örnek ders ve açık notlar</span><span className="trust-rule" /><span><MessageCircle size={16} /> Günlük iletişim odaklı</span></div></section>
+      <section className={styles.trustStrip} aria-label="What you can expect"><div className={styles.container + " " + styles.trustItems}><span><BookOpen size={17} /> Practical lessons</span><span><Users size={17} /> Small groups</span><span><MessageCircle size={17} /> Teacher guidance</span><span><Globe2 size={17} /> Beginner friendly</span></div></section>
 
-        <section className="how-section scroll-reveal"><div className="container"><div className="how-heading"><div><p className="eyebrow">Nasıl ilerlersin?</p><h2>İlk kelimeden<br /><em>akıcı sohbete.</em></h2></div><p>Türkçe Akademi, seviyeni ölçmekten günlük pratik yapmaya kadar bütün öğrenme yolculuğunu tek bir akışta birleştirir.</p></div><div className="how-steps"><div className="how-step"><span className="how-number">01</span><span className="how-icon"><FileText size={19} /></span><h3>Seviyeni keşfet</h3><p>20 soruluk genel sınav veya beceri testleriyle nereden başlaman gerektiğini gör.</p><a href="/seviye-testi">Test merkezine git <ArrowRight size={14} /></a></div><div className="how-step"><span className="how-number">02</span><span className="how-icon"><Route size={19} /></span><h3>Rotanı seç</h3><p>A1’deki yayımlanmış dersleri dene; A2–C1 için müfredat hedeflerini ve hazırlanan rota planlarını incele.</p><a href="/mufredat">Müfredatı incele <ArrowRight size={14} /></a></div><div className="how-step"><span className="how-number">03</span><span className="how-icon"><Sparkles size={19} /></span><h3>Pratikle ilerle</h3><p>Dinleme, yazma ve konuşma alanlarında öğrendiğini gerçek görevlerle kullan.</p><a href="/ogrenme">Öğrenmeye başla <ArrowRight size={14} /></a></div></div></div></section><section className="section intro container scroll-reveal" id="dersler"><div className="section-heading"><p className="eyebrow">Ücretsizden ücretliye</p><h2>Önce dene.<br /><em>Sonra yolunu seç.</em></h2></div><div className="intro-copy"><p>Ücretsiz bir dersle öğrenme deneyimini gör. Sonra ihtiyacına göre seviye kursu, düzenli üyelik, küçük grup konuşma kulübü veya öğretmenle bire bir çalışmayı seç.</p><a className="arrow-link" href="/uyelik">Öğrenme seçeneklerini gör <ArrowRight size={16} /></a></div></section>
-        <section className="course-grid container scroll-reveal"><article className="course-card course-card-featured"><div className="card-icon"><Play size={22} /></div><p className="card-index">01 / Ücretsiz başlangıç</p><h3>İlk dersini<br />dene</h3><p>Örnek dersi aç, A1’deki yayımlanmış içeriklerle ilk günlük ifadelerini öğren.</p><a href={SAMPLE_LESSON_ROUTE}>Ücretsiz derse başla <ArrowRight size={15} /></a><div className="card-circle" /></article><article className="course-card"><div className="card-icon icon-saffron"><Users size={22} /></div><p className="card-index">02 / Seviye bazlı kurs</p><h3>A1’den C1’e<br />öğrenme rotası</h3><p>Her seviyeyi gerçek hayatta yapabileceğin iletişim hedefleriyle tamamla. Ücretli kurslar kalite incelemesi sonrası açılacak.</p><a href="/dersler">Seviyeleri incele <ArrowRight size={15} /></a></article><article className="course-card"><div className="card-icon icon-terracotta"><BookOpen size={22} /></div><p className="card-index">03 / Canlı destek</p><h3>Birlikte<br />konuş</h3><p>Küçük konuşma grupları ve öğretmenle bire bir dersler, takvim ve kapasite netleşince sunulacak.</p><a href="/uyelik">Kulüp ve ders modelleri <ArrowRight size={15} /></a></article></section>
+      <section className={styles.section} aria-labelledby="how-title">
+        <div className={styles.container}>
+          <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>A simple learning rhythm</p><h2 id="how-title">Learn a little.<br /><em>Use it out loud.</em></h2></div><p>Start with a real situation, practice the words you need, then use them with other learners in a supportive space.</p></div>
+          <div className={styles.steps}>
+            <article><span className={styles.stepNumber}>01</span><span className={styles.stepIcon}><Sparkles size={20} /></span><h3>Choose a moment</h3><p>Meet your partner’s family, order at a café, or make conversation with a neighbour.</p></article>
+            <article><span className={styles.stepNumber}>02</span><span className={styles.stepIcon}><BookOpen size={20} /></span><h3>Prepare with a guide</h3><p>Use a short dialogue, useful phrases, and one clear speaking goal before the club.</p></article>
+            <article><span className={styles.stepNumber}>03</span><span className={styles.stepIcon}><MessageCircle size={20} /></span><h3>Speak, then build</h3><p>Try the conversation in a small group and take away a few notes for next time.</p></article>
+          </div>
+        </div>
+      </section>
 
-        <section className="route-section scroll-reveal"><div className="container route-layout"><div className="route-copy"><p className="eyebrow light">Öğrenme rotası</p><h2>Her seviyede<br /><em>yeni bir kapı.</em></h2><p>Bir sonraki adımını bilmek, öğrenmeyi kolaylaştırır. Rotanı birlikte belirleyelim; sen ilerledikçe içeriklerin de seninle birlikte büyüsün.</p><button className="button button-light" onClick={() => setTestOpen(true)}>Rotanı bul <ArrowRight size={17} /></button></div><div className="level-list">{levels.map((level, index) => <div className={`level-row level-${level.tone}`} key={level.label}><div className="level-badge">{level.label}</div><div className="level-text"><h3>{level.title}</h3><p>{level.text}</p></div><span className="level-number">0{index + 1}</span></div>)}</div></div></section>
+      <section className={styles.clubSection} id="speaking-clubs" aria-labelledby="club-title">
+        <div className={styles.container}>
+          <div className={styles.sectionHeading + " " + styles.lightHeading}><div><p className={styles.eyebrow}>Practice together</p><h2 id="club-title">A speaking club<br />with room for <em>everyone.</em></h2></div><p>Small, guided sessions make it easier to take your turn, try a phrase, and learn without needing perfect Turkish.</p></div>
+          <div className={styles.clubGrid}>
+            <article className={styles.clubCard}>
+              <div className={styles.clubMeta}><span>A1–A2 · beginner friendly</span><span>4–6 learners</span><span>50 minutes</span></div>
+              <h3>Meeting your partner’s family</h3><p>Practice introductions, polite questions, and small replies that keep a conversation moving.</p>
+              <div className={styles.prompt}><small>Conversation prompt</small><p>“Ailenle hafta sonu ne yaparsınız?”</p><span>What do you usually do with your family at the weekend?</span></div>
+              <button className={styles.lightButton} type="button" onClick={() => setApplicationOpen(true)}>Ask about the pilot</button>
+            </article>
+            <aside className={styles.sessionCard}><p className={styles.eyebrow}>A guided session</p><h3>Practice at your pace.</h3><ol><li>A gentle warm-up</li><li>Useful phrases and a teacher example</li><li>Guided pair practice</li><li>Friendly feedback and one next step</li></ol><p className={styles.note}>Pilot dates and pricing are not open yet. We’ll share them before registration.</p></aside>
+          </div>
+        </div>
+      </section>
 
-        <section className="platform-section scroll-reveal"><div className="container"><div className="platform-heading"><div><p className="eyebrow">Türkçe Akademi platformu</p><h2>İhtiyacın olan her şey<br /><em>tek bir rotada.</em></h2></div><p>Önce seviyeni keşfet, sonra seviyene uygun derslerle ilerle. Her beceri için ayrı bir çalışma alanına istediğin zaman geç.</p></div><div className="platform-grid"><a className="platform-card platform-card-main" href="/seviye-testi"><span className="platform-icon"><FileText size={21} /></span><div><b>Test merkezi</b><p>Genel seviye ve beceri testleriyle nereden başlayacağını gör.</p></div><ArrowRight size={17} /></a><a className="platform-card" href="/ogrenme"><span className="platform-icon"><BookOpen size={21} /></span><div><b>Öğrenme alanı</b><p>A1’deki yayımlanmış dersler, dinleme etkinlikleri ve mini pratikler.</p></div><ArrowRight size={17} /></a><a className="platform-card" href="/yazma"><span className="platform-icon"><PenLine size={21} /></span><div><b>Yazma atölyesi</b><p>Seviyene uygun görevlerle metin üret ve taslağını sakla.</p></div><ArrowRight size={17} /></a><a className="platform-card" href="/konusma"><span className="platform-icon"><Mic size={21} /></span><div><b>Konuşma pratiği</b><p>Süreli görevlerle prova yap ve sesini tekrar dinle.</p></div><ArrowRight size={17} /></a><a className="platform-card" href="/mufredat"><span className="platform-icon"><Sparkles size={21} /></span><div><b>Müfredat</b><p>A1’den C1’e hedefleri, modülleri ve öğrenme yolunu incele.</p></div><ArrowRight size={17} /></a></div></div></section><section className="community-section scroll-reveal"><div className="container"><div className="community-heading"><div><p className="eyebrow light"><span className="eyebrow-line" /> Yakında: öğrenme topluluğu</p><h2>Dili yalnız değil,<br /><em>birlikte kullan.</em></h2></div><p>Türkçe Akademi yalnızca ders izlenen bir yer olmayacak. Seviyene uygun gruplar, soru-cevap alanları ve güvenli konuşma pratikleriyle dili hayatın içine taşıyacağız.</p></div><div className="community-grid"><article className="community-card"><span className="community-card-icon"><Users size={19} /></span><b>Seviye grupları</b><p>A1’den C1’e, aynı hedefteki öğrencilerle küçük öğrenme çevreleri.</p><span className="community-status">pilot hazırlığında</span></article><article className="community-card community-card-featured"><span className="community-card-icon"><MessageCircle size={19} /></span><b>Soru-cevap akışı</b><p>Bir kelimeyi, ifadeyi veya cümleyi bağlamıyla birlikte tartış.</p><span className="community-status">hazırlanıyor</span></article><article className="community-card"><span className="community-card-icon"><Mic size={19} /></span><b>Konuşma eşleşmeleri</b><p>Güvenli görevlerle konuş, dinle ve geri bildirim kültürünü geliştir.</p><span className="community-status">takvim açılmadı</span></article></div><div className="community-ticker" aria-hidden="true"><span>dinle</span><i>·</i><span>yaz</span><i>·</i><span>konuş</span><i>·</i><span>paylaş</span><i>·</i><span>öğren</span><i>·</i><span>dinle</span><i>·</i><span>yaz</span></div></div></section><section className="section notes-section container scroll-reveal" id="notlar"><div className="notes-header"><div><p className="eyebrow">Ücretsiz notlar</p><h2>Bugün biraz<br /><em>Türkçe okuyalım.</em></h2></div><a className="arrow-link" href="#notlar">Tüm notları gör <ArrowRight size={16} /></a></div><div className="notes-grid"><article className="note-card note-main"><div className="note-meta"><span>Günlük Türkçe</span><span>6 dk okuma</span></div><h3>“Elinize sağlık” ne zaman söylenir?</h3><p>Türkçenin en güzel tarafı: Bazen tek bir cümle, kocaman bir kültür taşır.</p><a href="#notlar">Okumaya başla <ArrowRight size={15} /></a></article><article className="note-card"><div className="note-meta"><span>A2 seviyesi</span><span><Clock3 size={13} /> 4 dk</span></div><h3>Gününü anlatmak için 12 kullanışlı fiil</h3><a href="#notlar">Oku <ArrowRight size={15} /></a></article><article className="note-card note-saffron"><div className="note-meta"><span>Kültür</span><span><Clock3 size={13} /> 5 dk</span></div><h3>Bir fincan kahvenin kırk yıllık hatırı</h3><a href="#notlar">Oku <ArrowRight size={15} /></a></article></div></section>
+      <section className={styles.section + " " + styles.lessonSection} id="mini-lesson" aria-labelledby="lesson-title">
+        <div className={styles.container + " " + styles.lessonGrid}>
+          <div className={styles.lessonCopy}><p className={styles.eyebrow}>Try a free mini lesson</p><h2 id="lesson-title">A first phrase<br />you can <em>use today.</em></h2><p>Choose a natural reply. This short practice connects a useful phrase with an everyday situation.</p><a className={styles.textLink} href={SAMPLE_LESSON_ROUTE}>Open the full A1 sample lesson</a></div>
+          <MiniPractice />
+        </div>
+      </section>
 
-        <section className="cta-section container scroll-reveal" id="apply"><div className="cta-inner"><div><p className="eyebrow">Hazırsan başlayalım</p><h2>Türkçede kendi<br /><em>sesini bul.</em></h2></div><div className="cta-action"><p>Başvurunu gönder; hedefini ve uygun çalışma biçimini konuşalım. Başvuru, kesin rezervasyon veya ödeme anlamına gelmez.</p><button className="button button-primary" onClick={() => setApplyOpen(true)}>Başvuru formunu aç <ArrowRight size={17} /></button></div><div className="cta-decor">ü</div></div></section>
-      </main>
+      <section className={styles.section} aria-labelledby="offers-title">
+        <div className={styles.container}>
+          <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Choose your next step</p><h2 id="offers-title">Free to begin.<br /><em>Support when you need it.</em></h2></div><p>Try a useful lesson first. If you want more structure, choose a teacher-led group or a focused one-to-one plan.</p></div>
+          <div className={styles.offerGrid}>
+            <article className={styles.offerCard}><span className={styles.offerEyebrow}>Start here</span><h3>Free learning</h3><p>Try the teaching style and build your first small habit.</p><ul><li>Free mini lesson</li><li>Sample learning materials</li><li>Beginner learning path</li></ul><a className={styles.secondaryButton} href={SAMPLE_LESSON_ROUTE}>Try a lesson</a></article>
+            <article className={styles.offerCard + " " + styles.offerFeatured}><span className={styles.offerEyebrow}>Pilot idea</span><h3>Speaking club</h3><p>Practice regularly with a small group and a teacher host.</p><ul><li>Weekly guided conversation</li><li>Theme card and preparation notes</li><li>Useful feedback after the session</li></ul><button className={styles.primaryButton} type="button" onClick={() => setApplicationOpen(true)}>Get pilot updates</button></article>
+            <article className={styles.offerCard}><span className={styles.offerEyebrow}>Personal support</span><h3>Private lessons</h3><p>Work on a specific goal that needs individual attention.</p><ul><li>A personal learning goal</li><li>Flexible lesson focus</li><li>Limited teacher availability</li></ul><button className={styles.darkButton} type="button" onClick={() => setApplicationOpen(true)}>Ask about lessons</button></article>
+          </div>
+          <p className={styles.priceNote}>Pilot prices, booking terms, and cancellation details will be shared before registration. No paid service is presented as available yet.</p>
+        </div>
+      </section>
 
+      <section className={styles.communitySection} aria-labelledby="community-title">
+        <div className={styles.container + " " + styles.communityBox}>
+          <div><p className={styles.eyebrow}>A kind place to keep going</p><h2 id="community-title">Learn alongside people who are figuring it out too.</h2><p>Ask a question, share a small win, or join a weekly practice prompt. The community is being planned with clear levels, helpful moderation, and room for beginners.</p><a className={styles.darkButton} href="/topluluk">See the community plan</a></div>
+          <div className={styles.communityArt} aria-hidden="true"><span>merhaba</span><span>sohbet</span><span>birlikte</span></div>
+        </div>
+      </section>
 
-      {applyOpen && <ApplyModal onClose={() => setApplyOpen(false)} />}{testOpen && <LevelTest onClose={() => setTestOpen(false)} />}
-    </div>
+      <section className={styles.finalCta} id="apply" aria-labelledby="final-title"><div className={styles.container + " " + styles.finalInner}><div><p className={styles.eyebrow}>Your next conversation starts here</p><h2 id="final-title">Let’s find your<br /><em>next Turkish step.</em></h2></div><div><p>Tell us about your level and what you want to practice. We’ll help you choose between a speaking club and private lessons.</p><button className={styles.primaryButton} type="button" onClick={() => setApplicationOpen(true)}>Tell us your goal</button></div></div></section>
+
+      {applicationOpen && <ApplicationModal onClose={() => setApplicationOpen(false)} />}
+    </main>
   );
 }

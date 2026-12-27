@@ -13,6 +13,7 @@
     { "path": "/yazma", "title": "Yazma Atölyesi" },
     { "path": "/konusma", "title": "Konuşma Pratiği" },
     { "path": "/profil", "title": "Profil Önizlemesi" },
-    { "path": "/soru-cevap", "title": "Soru-Cevap" }
+    { "path": "/soru-cevap", "title": "Soru-Cevap" },
+    { "path": "/moderasyon", "title": "Community moderation" }
   ]
 }

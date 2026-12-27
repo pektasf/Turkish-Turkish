@@ -57,3 +57,58 @@ export const a1LearningNotes: LearningNote[] = [
     sources: [{ label: "Türk Dil Kurumu: Soru eki mı/mi/mu/mü’nün yazılışı", url: "https://tdk.gov.tr/icerik/yazim-kurallari/soru-eki-mi-mi-mu-munun-yazilisi/", supports: "Soru ekinin ayrı yazımı, son ünlüye göre biçimi ve kişi eklerinin yazımı." }],
   },
 ];
+
+/** English guidance for learners; Turkish examples remain in the original lesson data. */
+export const a1LearningNotesEnglish: Record<string, {
+  title: string;
+  summary: string;
+  sections: { heading: string; paragraphs: string[] }[];
+  practicePrompt: string;
+  practiceFeedback: string;
+  sourceSupports: string[];
+}> = {
+  selamlasma: {
+    title: "Meeting and greeting",
+    summary: "Say hello, introduce yourself, and ask another person’s name.",
+    sections: [
+      { heading: "Say hello", paragraphs: ["When you meet someone for the first time, you can say “Merhaba”. “Selam” is also common in everyday conversation.", "To introduce yourself, say “Ben …” or “Benim adım …”."] },
+      { heading: "Ask a name and say goodbye", paragraphs: ["Ask “Adınız ne?” politely, or “Adın ne?” in a more informal conversation. After meeting someone, you can say “Memnun oldum”. When you leave, say “Hoşça kalın”."] },
+    ],
+    practicePrompt: "Complete the sentence: “Merhaba. Benim ___ Deniz.”",
+    practiceFeedback: "That’s right. Use “Benim adım Deniz” to say your own name.",
+    sourceSupports: ["A1 functions include meeting and greeting people and exchanging basic personal information.", "A1 interaction includes introducing yourself with simple phrases and asking basic questions."],
+  },
+  alfabe: {
+    title: "The Turkish alphabet: 29 letters",
+    summary: "Recognise the letters in the Turkish alphabet and notice letters that may be new to you.",
+    sections: [
+      { heading: "Meet the letters", paragraphs: ["The Turkish alphabet has 29 letters. Here they are in order:"] },
+      { heading: "Notice similar-looking letters", paragraphs: ["I and İ are different letters. O and Ö are different too. Writing and reading these letters accurately matters."] },
+    ],
+    practicePrompt: "How many letters are in the Turkish alphabet?",
+    practiceFeedback: "That’s right. The Turkish alphabet has 29 letters.",
+    sourceSupports: ["The 29 letters of the Turkish alphabet, their order, and letters not used in the alphabet."],
+  },
+  cogul: {
+    title: "Plural suffix: -lar / -ler",
+    summary: "Use the plural suffix to talk about more than one person or thing.",
+    sections: [
+      { heading: "More than one", paragraphs: ["A noun usually takes a plural suffix when it refers to more than one thing. The suffix is -lar or -ler, chosen according to the final vowel. Vowel harmony helps with most Turkish words, though there are exceptions."] },
+      { heading: "Listen for the vowels", paragraphs: ["If the final vowel is a, ı, o, or u, -lar is usually used. If it is e, i, ö, or ü, -ler is usually used."] },
+    ],
+    practicePrompt: "Make “ev” (house) plural.",
+    practiceFeedback: "That’s right. The final vowel in “ev” is e, so add -ler: evler.",
+    sourceSupports: ["Vowel groups, the harmony principle, and exceptions. This is why the note says “usually”.", "Academic background on vowel harmony and suffix choice; advanced details are left out of this A1 note."],
+  },
+  "soru-eki": {
+    title: "Yes/no question suffix: mı, mi, mu, mü",
+    summary: "Ask a yes/no question and write the question suffix separately.",
+    sections: [
+      { heading: "Write the suffix separately", paragraphs: ["Use mı/mi/mu/mü for questions that expect yes or no. Write the question suffix as a separate word. The preceding word’s final vowel determines which form to use."] },
+      { heading: "Add the person ending to the suffix", paragraphs: ["For “you”, attach the person ending to the question suffix: mi + sin → misin. Put the question mark at the end of the sentence."] },
+    ],
+    practicePrompt: "Choose the correct form: “Sen Türk ___?”",
+    practiceFeedback: "That’s right. The final vowel in “Türk” is ü, so use mü; add the person ending sün: müsün.",
+    sourceSupports: ["The separate spelling of the question suffix, its vowel-harmony forms, and person endings."],
+  },
+};

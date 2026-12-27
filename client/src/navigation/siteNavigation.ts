@@ -10,7 +10,7 @@ export type SiteRoute = {
   authRequired?: boolean;
 };
 
-export type AppRoute = { path: string; component: "Home" | "Courses" | "LevelTest" | "Notes" | "Curriculum" | "StudentDashboard" | "AdminDashboard" | "LearningLibrary" | "WritingPractice" | "SpeakingPractice" | "Profile" | "LearningFaq" | "Membership" | "CommunityPreview" };
+export type AppRoute = { path: string; component: "Home" | "Courses" | "LevelTest" | "Notes" | "Curriculum" | "StudentDashboard" | "AdminDashboard" | "LearningLibrary" | "WritingPractice" | "SpeakingPractice" | "Profile" | "LearningFaq" | "Membership" | "CommunityPreview" | "Moderation" };
 
 /** Canonical inventory of actual page routes. `/404` is an error route, not content. */
 export const APP_ROUTES: readonly AppRoute[] = [
@@ -23,6 +23,7 @@ export const APP_ROUTES: readonly AppRoute[] = [
   { path: "/mufredat", component: "Curriculum" },
   { path: "/ogrenci-paneli", component: "StudentDashboard" },
   { path: "/yonetim", component: "AdminDashboard" },
+  { path: "/moderasyon", component: "Moderation" },
   { path: "/ogrenme", component: "LearningLibrary" },
   { path: "/yazma", component: "WritingPractice" },
   { path: "/konusma", component: "SpeakingPractice" },
@@ -46,10 +47,11 @@ export const siteRoutes: SiteRoute[] = [
   { path: "/ogrenme", label: "Öğrenme alanı", audience: "member", phase: "live", primaryCta: "Kaldığın yerden devam et" },
   { path: "/yazma", label: "Yazma atölyesi", audience: "member", phase: "live", primaryCta: "Görev seç" },
   { path: "/konusma", label: "Konuşma pratiği", audience: "member", phase: "live", primaryCta: "Pratiğe başla" },
+  { path: "/profil", label: "Profil", audience: "member", phase: "live", primaryCta: "Tercihleri düzenle", authRequired: true },
   { path: "/ogrenci-paneli", label: "Öğrenci paneli", audience: "member", phase: "live", primaryCta: "Kaldığın yerden devam et", authRequired: true },
-  { path: "/profil", label: "Profil", audience: "member", phase: "planned", primaryCta: "Tercihleri düzenle", authRequired: true },
   { path: "/topluluk/sinif/:id", label: "Sınıf kanalı", audience: "member", phase: "planned", primaryCta: "Kanala dön", authRequired: true },
   { path: "/yonetim", label: "Yönetim", audience: "operations", phase: "live", authRequired: true },
+  { path: "/moderasyon", label: "Community moderation", audience: "operations", phase: "live", authRequired: true },
 ];
 
 export const publicNavigation = siteRoutes.filter((route) => route.audience === "public" && route.phase !== "planned" && isRouted(route.path));

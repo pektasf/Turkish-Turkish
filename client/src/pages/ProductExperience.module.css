@@ -599,6 +599,102 @@
   color: var(--color-action);
 }
 
+.interestPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: start;
+  padding: clamp(24px, 5vw, 52px);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.interestPanel h2 {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.interestPanel p:not(.eyebrow) {
+  max-width: 42rem;
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.interestForm {
+  display: grid;
+  gap: 14px;
+}
+
+.interestForm label {
+  display: grid;
+  gap: 6px;
+  color: var(--color-ink);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.interestForm input,
+.interestForm select,
+.interestForm textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 9px;
+  background: white;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.interestForm textarea { min-height: 92px; resize: vertical; }
+.interestForm input:focus-visible,
+.interestForm select:focus-visible,
+.interestForm textarea:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.interestForm button:disabled { cursor: wait; opacity: 0.65; }
+.formError { margin: 0; color: #a62e35 !important; font-weight: 650; }
+.memberCommunity { padding: 54px 0; background: #f4f7f6; }
+.memberCommunity .sectionHeading { margin-bottom: 26px; }
+.memberCommunityGrid { display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.channelList, .channelContent { min-width: 0; padding: 20px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
+.channelList h3 { margin: 0 0 12px; font-size: 1rem; }
+.channelList > button, .blockList button { display: flex; width: 100%; justify-content: space-between; gap: 8px; margin-top: 7px; padding: 10px 12px; border: 1px solid var(--color-line); border-radius: 8px; background: white; color: var(--color-ink); text-align: left; cursor: pointer; }
+.channelList > button[aria-pressed="true"], .channelList > .channelActive { border-color: var(--color-action); background: #eaf3f1; font-weight: 700; }
+.blockList { margin-top: 22px; border-top: 1px solid var(--color-line); padding-top: 14px; }
+.moderationLink { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 16px 0 6px; color: var(--color-primary); font-size: .82rem; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.blockList summary { cursor: pointer; font-size: .84rem; font-weight: 700; }
+.blockList p { color: var(--color-muted); font-size: .84rem; }
+.channelContent { display: grid; gap: 16px; }
+.postComposer { display: grid; gap: 10px; padding-bottom: 17px; border-bottom: 1px solid var(--color-line); }
+.postComposer label { font-weight: 700; }
+.postComposer textarea, .replyForm input, .reportForm select { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--color-line); border-radius: 9px; background: white; color: var(--color-ink); font: inherit; }
+.postComposer textarea { min-height: 90px; resize: vertical; }
+.postComposer > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.postComposer small { color: var(--color-muted); }
+.formNotice { margin: 0; padding: 10px 12px; border-radius: 8px; background: #eaf3f1; color: var(--color-primary); }
+.communityEmpty { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px dashed var(--color-line); border-radius: 10px; color: var(--color-muted); }
+.communityEmpty b { color: var(--color-primary); }
+.communityEmpty p { margin: 4px 0 0; font-size: .88rem; line-height: 1.55; }
+.postList { display: grid; gap: 13px; }
+.memberPost { padding: 16px; border: 1px solid var(--color-line); border-radius: 11px; background: white; }
+.postHeader { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 14px; justify-content: space-between; color: var(--color-muted); font-size: .8rem; }
+.postHeader button, .comment button { padding: 4px 8px; border: 0; background: transparent; color: var(--color-action); font: inherit; font-weight: 650; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.memberPost > p { margin: 12px 0; color: var(--color-ink); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.reportForm { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; padding: 12px; background: #fff7f2; border-radius: 8px; }
+.reportForm label { display: grid; gap: 5px; font-size: .82rem; font-weight: 650; }
+.reportForm button, .replyForm button { min-height: 42px; padding: 8px 13px; border: 0; border-radius: 8px; background: var(--color-primary); color: white; font-weight: 700; cursor: pointer; }
+.comment { margin: 10px 0 0 16px; padding: 10px 12px; border-left: 2px solid var(--color-action); background: #f7faf9; }
+.comment p { margin: 5px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.replyForm { display: flex; gap: 8px; margin-top: 12px; }
+.replyForm input { flex: 1; }
+.communitySafety { display: flex; gap: 8px; align-items: center; margin: 18px 0 0; color: var(--color-muted); font-size: .84rem; }
+
 @media (max-width: 900px) {
   .offerGrid,
   .levelCatalog {
@@ -614,6 +710,12 @@
     grid-template-columns: 1fr;
     gap: 30px;
   }
+
+  .interestPanel { grid-template-columns: 1fr; }
+  .memberCommunityGrid { grid-template-columns: 1fr; }
+  .reportForm { grid-template-columns: 1fr; }
+  .replyForm { flex-direction: column; }
+  .communitySafety { align-items: flex-start; }
 }
 
 @media (max-width: 620px) {

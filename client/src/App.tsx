@@ -1,3 +1,4 @@
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -6,34 +7,58 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import PublicShell from "./components/shell/PublicShell";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { APP_ROUTES, type AppRoute } from "./navigation/siteNavigation";
-import Home from "./pages/Home";
-import Courses from "./pages/Courses";
-import LevelTest from "./pages/LevelTest";
-import Notes from "./pages/Notes";
-import Curriculum from "./pages/Curriculum";
-import StudentDashboard from "./pages/StudentDashboard";
-import AdminDashboard from "./pages/AdminDashboard";
-import LearningLibrary from "./pages/LearningLibrary";
-import WritingPractice from "./pages/WritingPractice";
-import SpeakingPractice from "./pages/SpeakingPractice";
-import Profile from "./pages/Profile";
-import LearningFaq from "./pages/LearningFaq";
-import Membership from "./pages/Membership";
-import CommunityPreview from "./pages/CommunityPreview";
+const Home = lazy(() => import("./pages/Home"));
+const Courses = lazy(() => import("./pages/Courses"));
+const LevelTest = lazy(() => import("./pages/LevelTest"));
+const Notes = lazy(() => import("./pages/Notes"));
+const Curriculum = lazy(() => import("./pages/Curriculum"));
+const StudentDashboard = lazy(() => import("./pages/StudentDashboard"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const LearningLibrary = lazy(() => import("./pages/LearningLibrary"));
+const WritingPractice = lazy(() => import("./pages/WritingPractice"));
+const SpeakingPractice = lazy(() => import("./pages/SpeakingPractice"));
+const Profile = lazy(() => import("./pages/Profile"));
+const LearningFaq = lazy(() => import("./pages/LearningFaq"));
+const Membership = lazy(() => import("./pages/Membership"));
+const CommunityPreview = lazy(() => import("./pages/CommunityPreview"));
+const Moderation = lazy(() => import("./pages/Moderation"));
 
-const pages = { Home, Courses, LevelTest, Notes, Curriculum, StudentDashboard, AdminDashboard, LearningLibrary, WritingPractice, SpeakingPractice, Profile, LearningFaq, Membership, CommunityPreview };
+const pages = { Home, Courses, LevelTest, Notes, Curriculum, StudentDashboard, AdminDashboard, LearningLibrary, WritingPractice, SpeakingPractice, Profile, LearningFaq, Membership, CommunityPreview, Moderation };
+const routeTitles: Record<string, string> = {
+  "/": "Learn Turkish through real conversation",
+  "/dersler": "Courses and learning paths",
+  "/uyelik": "Ways to learn",
+  "/topluluk": "Community and speaking clubs",
+  "/seviye-testi": "Turkish level check",
+  "/mufredat": "Turkish curriculum",
+  "/notlar": "Learning notes",
+  "/ogrenme": "A1 learning path",
+  "/yazma": "Writing practice",
+  "/konusma": "Speaking practice",
+  "/profil": "Your profile",
+  "/soru-cevap": "Questions and answers",
+  "/ogrenci-paneli": "My learning",
+  "/yonetim": "Yönetim merkezi",
+  "/moderasyon": "Community moderation",
+};
 // /ogrenme is still a member-audience route; only its outer chrome is shared for the guest sample flow.
-const publicShellPaths = new Set(["/", "/dersler", "/uyelik", "/topluluk", "/seviye-testi", "/mufredat", "/notlar", "/ogrenme", "/yazma", "/konusma", "/soru-cevap"]);
+const publicShellPaths = new Set(["/", "/dersler", "/uyelik", "/topluluk", "/seviye-testi", "/mufredat", "/notlar", "/ogrenme", "/yazma", "/konusma", "/profil", "/soru-cevap"]);
 
 function RoutePage({ route }: { route: AppRoute }) {
   const Page = pages[route.component];
-  const page = <div data-route={route.path}><Page /></div>;
+  const page = <Suspense fallback={<main className="dashboard-loading" role="status">Opening this page…</main>}><div data-route={route.path}><Page /></div></Suspense>;
   if (!publicShellPaths.has(route.path)) return page;
   return <PublicShell variant={route.path === "/seviye-testi" ? "navy" : "default"}>{page}</PublicShell>;
 }
 
 function Router() {
   const [location] = useLocation();
+  useEffect(() => {
+    // The learner experience is English-first; Turkish is the language being taught.
+    // The teacher-only operations screen remains Turkish.
+    document.documentElement.lang = location === "/yonetim" ? "tr" : "en";
+    document.title = `${routeTitles[location] ?? "Page not found"} | Türkçe Akademi`;
+  }, [location]);
   return <div className="route-page-enter" key={location}>
     <Switch>
       {APP_ROUTES.map((route) => <Route key={route.path} path={route.path}>{() => <RoutePage route={route} />}</Route>)}
