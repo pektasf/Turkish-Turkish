@@ -1,0 +1,39 @@
+:root {
+  --color-ink: #1b2733;
+  --color-primary: #17324d;
+  --color-action: #0b6f6a;
+  --color-action-hover: #075a56;
+  --color-accent: #d99a25;
+  --color-canvas: #f5f6f3;
+  --color-surface: #ffffff;
+  --color-muted: #63717c;
+  --color-line: #dee4e7;
+  --color-danger: #a83e45;
+  --color-success: #24674e;
+  --color-focus: #0b6f6a;
+
+  /* Compatibility names used by current page styles while they migrate. */
+  --navy: var(--color-primary);
+  --ink: var(--color-ink);
+  --cream: var(--color-canvas);
+  --paper: var(--color-surface);
+  --saffron: var(--color-accent);
+  --terra: var(--color-action);
+  --olive: #55736c;
+  --plum: #465f78;
+  --line: var(--color-line);
+  --muted: var(--color-muted);
+
+  --radius: 1rem;
+  --radius-card: 1.25rem;
+  --shadow-card: 0 12px 32px rgb(23 50 77 / 8%);
+  --font-body: "DM Sans", sans-serif;
+  --font-display: "Fraunces", serif;
+  --container-max: 1280px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
