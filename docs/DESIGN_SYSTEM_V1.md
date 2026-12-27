@@ -3,6 +3,7 @@
 **Tarih:** 2026-12-27  
 **Durum:** İlk tasarım dilimi uygulandı; ekran sistemi aşamalı geliştiriliyor  
 **İlgili ürün planı:** [PROJECT_EXECUTION_PLAN.md](PROJECT_EXECUTION_PLAN.md)
+**Pazar/ürün kanıtı:** [MARKET_RESEARCH_AND_PRODUCT_BLUEPRINT.md](MARKET_RESEARCH_AND_PRODUCT_BLUEPRINT.md)
 
 ## 1. Mevcut tasarım denetimi
 
@@ -118,3 +119,15 @@ Notlar ve SSS footer veya ikincil navigasyonda tutulabilir. Ana navigasyon, mark
 - Mobil ve masaüstünde yatay taşma, kesilen CTA veya erişilemeyen navigasyon bulunmaz.
 - Birincil eylemler renk, metin ve focus göstergesiyle ayırt edilir.
 - Öğrenme ekranlarında dekorasyon içerik, okunabilirlik ve tamamlanma akışını gölgelemez.
+
+## 7. Pazar araştırmasından gelen güncellemeler
+
+- Landing sayfası, tek ücretsiz CTA ve gerçek bir örnek dersle başlar; kurs, üyelik, küçük grup kulübü ve özel ders ayrımını ürün akışında gösterir.
+- Seviye kataloğu A1–C1'i “yapabilirim” hedefleriyle açıklar. Ücretli içerik yayınlanıp incelenmeden satın alınabilir gibi gösterilmez.
+- Üyelik ve kurs ekranları ödeme modelini ve neyin dahil olduğunu anlatır. Fiyat, yenileme, iptal ve iade koşulu belirlenmeden ödeme fiyatı veya satın alma düğmesi gösterilmez.
+- Konuşma kulübü kartı seviye, konu, süre, host, kontenjan ve katılım biçimi gibi bilgileri tasarımda yer tutucu olarak tanımlar; gerçek takvim yoksa tarih üretmez.
+- Öğretmenli hizmet, ayrı bir ürün olarak tanıtılır; öğretmenin haftalık kapasitesi ve iptal koşulları netleşmeden sınırsız ders vaadi verilmez.
+- Pazar odağı yabancı öğrenci olduğundan arayüz dilinin İngilizce destekli tasarlanması gerekir. Türkçe metin, örnek ve öğrenme görevleri görsel olarak kolay ayırt edilmeli.
+- Dribbble konseptlerinden hiyerarşi, modüler bölümleme ve ürün gösterimi için ilham alınır; tasarım varlıkları, özgün kompozisyon ve olmayan sosyal kanıt alınmaz.
+
+Bu ilk uygulama içerik/ürün modeli görünürlüğünü artırır; WCAG 2.2 AA uygunluğu, gerçek mobil cihazlarda ekran okuyucu ve klavye deneyimi ayrıca doğrulanmalıdır.
