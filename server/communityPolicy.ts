@@ -23,7 +23,7 @@ export const communityBlockSchema = z.object({
 export const communityReportReviewSchema = z.object({
   reportId: z.number().int().positive(),
   decision: z.enum(["hide", "dismiss"]),
-});
+}).strict();
 
 export type CommunityRole = "owner" | "teacher" | "moderator" | "learner";
 
