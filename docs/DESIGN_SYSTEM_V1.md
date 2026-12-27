@@ -1,7 +1,7 @@
 # Türkçe Akademi — Görsel Sistem ve Bilgi Mimarisi v1
 
 **Tarih:** 2026-12-27  
-**Durum:** İlk tasarım dilimi; uygulama öncesi karar kaydı  
+**Durum:** İlk tasarım dilimi uygulandı; ekran sistemi aşamalı geliştiriliyor  
 **İlgili ürün planı:** [PROJECT_EXECUTION_PLAN.md](PROJECT_EXECUTION_PLAN.md)
 
 ## 1. Mevcut tasarım denetimi
@@ -12,8 +12,10 @@ Kod incelemesinde görülen mevcut temel:
 - Yazı karakterleri: başlıklarda Fraunces, gövde metninde DM Sans.
 - Ana sayfa sıcak, editoryal ve illüstratif bir görünüm taşıyor.
 - Global stil dosyası yaklaşık 116 KB; farklı sayfalara ait kurallar tek dosyada ve çok sayıda yinelenen responsive blokta tutuluyor.
-- Ziyaretçi navigasyonunda şu an Dersler, Müfredat, Notlar ve Soru-cevap öne çıkıyor; üyelik, kurs kataloğu, topluluk ve konuşma kulübü için belirgin ürün girişleri yok.
-- Kurs sayfası ve öğrenme alanı birbirinden ayrı ürün gibi görünüyor; kullanıcı için ücretsiz deneme → abonelik → kurs/etkinlik ilişkisi görsel olarak kurulmamış.
+- Ziyaretçi navigasyonunda ürün girişleri artık Kurslar, Üyelik, Topluluk ve Seviye testi olarak sıralandı; Notlar, Müfredat ve Soru-cevap footer’da bulunuyor.
+- Üyelik ve topluluk sayfaları yeni tokenlarla oluşturuldu ve kamu rotalarına bağlandı. Satın alma, canlı akış ve kulüp kaydı henüz mevcut değil; ekranlar bunları açıkça önizleme olarak işaretliyor.
+- Renk tokenları `client/src/styles/tokens.css` içine alındı. Büyük global stil dosyasında eski kuralların bir kısmı geriye dönük uyumluluk için tutuluyor; bu nedenle renk dönüşümü henüz tamamlanmış sayılmaz.
+- Kurs sayfası ve öğrenme alanı birbirinden ayrı ürün gibi görünüyor; ücretsiz deneme → abonelik → kurs/etkinlik ilişkisi ürün ekranlarında kademeli olarak kuruluyor.
 
 Bu denetim görsel kalite puanı değil; kaynak kodu ve bilgi mimarisinden çıkan başlangıç bulgularıdır. Canlı ekranın görsel kontrolü, önizleme kurulunca yapılacaktır.
 
@@ -21,9 +23,9 @@ Bu denetim görsel kalite puanı değil; kaynak kodu ve bilgi mimarisinden çık
 
 Yön: **çağdaş, güvenilir, uluslararası ve sıcak bir dijital akademi**. Mevcut kültürel sıcaklığı korurken kâğıt/rozet/çok renkli süslemeyi azalt; gerçek ders, kurs ve konuşma deneyimini daha görünür kıl.
 
-### Önerilen ilk palet
+### Uygulanan ilk palet
 
-| Token | İlk değer | Kullanım |
+| Token | Değer | Kullanım |
 |---|---|---|
 | `--color-ink` | `#1B2733` | Ana metin |
 | `--color-primary` | `#17324D` | Başlıklar, ana marka alanı |
@@ -35,7 +37,7 @@ Yön: **çağdaş, güvenilir, uluslararası ve sıcak bir dijital akademi**. Me
 | `--color-muted` | `#63717C` | İkincil metin |
 | `--color-line` | `#DEE4E7` | Kenarlık ve ayırıcı |
 
-Renk kullanımında tek eylem rengi ve sınırlı vurgu tercih edilecek. A1–C1 rozetleri ve hata/başarı durumları renk dışında metin veya ikonla da ayırt edilecek. Metin kontrastı ve renk körlüğü erişilebilirliği gerçek ekranlarda kontrol edilecek; gerekli değerler revize edilecek.
+Palet bir ilk uygulamadır; kontrast ve gerçek ekran ölçümleri doğrulama sırasında kontrol edilecek. Metin kontrastı ve renk körlüğü erişilebilirliği gerçek ekranlarda kontrol edilecek; gerekli değerler revize edilecek.
 
 ### Tipografi ve bileşen yaklaşımı
 
@@ -49,7 +51,7 @@ Renk kullanımında tek eylem rengi ve sınırlı vurgu tercih edilecek. A1–C1
 
 ### Ziyaretçi
 
-- **Dersler:** öğrenme rotaları ve kurs kataloğu
+- **Kurslar:** öğrenme rotaları ve kurs kataloğu
 - **Üyelik:** plan kapsamı, kimlere uygun olduğu, kulüp/topluluk erişimi, koşullar
 - **Topluluk:** nasıl çalıştığı, güvenlik/moderasyon ve örnek alanlar
 - **Seviye testi:** ücretsiz başlangıç önerisi
@@ -81,17 +83,19 @@ Notlar ve SSS footer veya ikincil navigasyonda tutulabilir. Ana navigasyon, mark
 
 ## 4. Sayfa kapsamı
 
-### İlk görsel dilim
+### Uygulanan ilk görsel dilim
 
-- Ana site kabuğu: logo, ziyaretçi/üye navigasyonu, mobil menü, footer
-- Ana sayfa
-- Kurs kataloğu ve kurs kartları
-- Üyelik planı sayfası için yapısal yer
-- Öğrenme alanı ve öğrenci panelinin ortak görsel kuralları
+- Semantik renk tokenları ve focus görünürlüğü
+- Ücretsiz deneme → üyelik → tekil kursu ayıran üyelik sayfası
+- Topluluk ve konuşma kulübü önizleme sayfası
+- Ürün odaklı ziyaretçi navigasyonu ve footer bağlantıları
+- Yeni kamu rotalarının uygulama ve E2E route manifestine eklenmesi
 
 ### Sonraki dilim
 
-- Topluluk akışı, sınıf/üyelik alanları, moderasyon durumları
+- Ana sayfa ve kurs kataloğunun aynı dönüşüm akışı içinde görsel yenilenmesi
+- Öğrenme alanı ve öğrenci panelinin ortak görsel kurallara taşınması
+- Topluluk akışı, sınıf/üyelik alanları ve moderasyon ekranları
 - Konuşma kulübü keşif, takvim ve etkinlik detayları
 - Kurs satın alma, üyelik checkout, iptal ve faturalama ekranları
 
@@ -100,10 +104,10 @@ Notlar ve SSS footer veya ikincil navigasyonda tutulabilir. Ana navigasyon, mark
 ## 5. Uygulama ve doğrulama sırası
 
 1. Tokenları ve bileşen temelini kur; mevcut stilleri aynı anda baştan yazma.
-2. Önce site kabuğu ve navigasyonu yeni ürün mimarisine uyarla.
-3. Ana sayfa ve kurs kataloğunu bir uçtan uca akış olarak güncelle.
-4. Öğrenme alanını yeni sistemle uyumlu hale getir; mevcut ders davranışını koru.
-5. Sonra üyelik/topluluk/kulüp sayfalarını kendi işlev fazlarıyla ekle.
+2. Site kabuğu ve navigasyonu yeni ürün mimarisine uyarla.
+3. Üyelik/topluluk önizlemesini route manifestiyle bağla.
+4. Ana sayfa ve kurs kataloğunu bir uçtan uca akış olarak güncelle.
+5. Öğrenme alanını yeni sistemle uyumlu hale getir; mevcut ders davranışını koru.
 6. Her dilimde 320, 390, 768, 1440 ve geniş masaüstü ekranlarını; klavye, focus, kontrast ve reduced-motion davranışını kontrol et.
 
 ## 6. Tasarım kabul ölçütleri
