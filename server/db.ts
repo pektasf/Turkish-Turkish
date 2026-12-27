@@ -1,7 +1,8 @@
 import { and, desc, eq, isNull, lte } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { academyPlans, applications, classChannels, classComments, classMemberships, classPosts, InsertApplication, InsertClassComment, InsertClassPost, InsertLearnerProgress, InsertLessonProgress, InsertProfile, InsertSkillEvidence, InsertTeacherFeedback, InsertTestAttempt, InsertUser, learnerProgress, learningEvents, lessonProgress, paymentWebhookEvents, profiles, skillEvidence, teacherAssignments, teacherAuditEvents, teacherFeedback, testAttempts, userEntitlements, users } from "../drizzle/schema";
+import { academyPlans, applications, classChannels, classComments, classMemberships, classPosts, communityAuditEvents, communityBlocks, communityReports, InsertApplication, InsertClassComment, InsertClassPost, InsertLearnerProgress, InsertLessonProgress, InsertProfile, InsertSkillEvidence, InsertTeacherFeedback, InsertTestAttempt, InsertUser, learnerProgress, learningEvents, lessonProgress, paymentWebhookEvents, profiles, skillEvidence, teacherAssignments, teacherAuditEvents, teacherFeedback, testAttempts, userEntitlements, users } from "../drizzle/schema";
+import { canModerateCommunity } from "./communityPolicy";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -269,17 +270,68 @@ async function canUserAccessChannel(userId: number, channelId: number) {
   return Boolean(result[0]);
 }
 
+async function canUserModerateChannel(userId: number, channelId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const result = await db.select({ role: classMemberships.role }).from(classChannels)
+    .innerJoin(classMemberships, eq(classMemberships.classId, classChannels.classId))
+    .where(and(eq(classChannels.id, channelId), eq(classChannels.status, "active"), eq(classMemberships.userId, userId), eq(classMemberships.status, "active"))).limit(1);
+  return Boolean(result[0] && canModerateCommunity(result[0].role));
+}
+
+async function getCommunityTarget(targetType: "post" | "comment", targetId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  if (targetType === "post") {
+    const rows = await db.select({ channelId: classPosts.channelId, authorId: classPosts.authorId, status: classPosts.status })
+      .from(classPosts).where(eq(classPosts.id, targetId)).limit(1);
+    return rows[0] ? { ...rows[0], parentVisible: true } : null;
+  }
+  const rows = await db.select({
+    channelId: classPosts.channelId,
+    authorId: classComments.authorId,
+    status: classComments.status,
+    parentVisible: classPosts.status,
+  }).from(classComments).innerJoin(classPosts, eq(classPosts.id, classComments.postId))
+    .where(eq(classComments.id, targetId)).limit(1);
+  return rows[0] ? { ...rows[0], parentVisible: rows[0].parentVisible === "visible" } : null;
+}
+
+async function isCommunityPairBlocked(userId: number, targetUserId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const [outgoing, incoming] = await Promise.all([
+    db.select({ id: communityBlocks.id }).from(communityBlocks)
+      .where(and(eq(communityBlocks.userId, userId), eq(communityBlocks.targetUserId, targetUserId))).limit(1),
+    db.select({ id: communityBlocks.id }).from(communityBlocks)
+      .where(and(eq(communityBlocks.userId, targetUserId), eq(communityBlocks.targetUserId, userId))).limit(1),
+  ]);
+  return Boolean(outgoing[0] || incoming[0]);
+}
+
 export async function listCommunityPostsForUser(userId: number, channelId: number) {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
   if (!await canUserAccessChannel(userId, channelId)) return null;
-  return db.select().from(classPosts).where(and(eq(classPosts.channelId, channelId), eq(classPosts.status, "visible"))).orderBy(desc(classPosts.createdAt)).limit(100);
+  const [posts, outgoing, incoming] = await Promise.all([
+    db.select().from(classPosts).where(and(eq(classPosts.channelId, channelId), eq(classPosts.status, "visible"))).orderBy(desc(classPosts.createdAt)).limit(100),
+    db.select({ targetUserId: communityBlocks.targetUserId }).from(communityBlocks).where(eq(communityBlocks.userId, userId)),
+    db.select({ userId: communityBlocks.userId }).from(communityBlocks).where(eq(communityBlocks.targetUserId, userId)),
+  ]);
+  const hiddenAuthors = new Set([...outgoing.map((row) => row.targetUserId), ...incoming.map((row) => row.userId)]);
+  return posts.filter((post) => !hiddenAuthors.has(post.authorId));
 }
 
 export async function createCommunityPostForUser(post: InsertClassPost) {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
   if (!await canUserAccessChannel(post.authorId, post.channelId)) return null;
+  const members = await db.select({ userId: classMemberships.userId }).from(classMemberships)
+    .innerJoin(classChannels, eq(classChannels.classId, classMemberships.classId))
+    .where(and(eq(classChannels.id, post.channelId), eq(classMemberships.status, "active")));
+  for (const member of members) {
+    if (member.userId !== post.authorId && await isCommunityPairBlocked(post.authorId, member.userId)) return null;
+  }
   const result = await db.insert(classPosts).values(post);
   return { id: Number(result[0].insertId) };
 }
@@ -287,10 +339,112 @@ export async function createCommunityPostForUser(post: InsertClassPost) {
 export async function createCommunityCommentForUser(comment: InsertClassComment) {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
-  const post = await db.select({ channelId: classPosts.channelId }).from(classPosts).where(and(eq(classPosts.id, comment.postId), eq(classPosts.status, "visible"))).limit(1);
+  const post = await db.select({ channelId: classPosts.channelId, authorId: classPosts.authorId }).from(classPosts)
+    .where(and(eq(classPosts.id, comment.postId), eq(classPosts.status, "visible"))).limit(1);
   if (!post[0] || !await canUserAccessChannel(comment.authorId, post[0].channelId)) return null;
+  if (await isCommunityPairBlocked(comment.authorId, post[0].authorId)) return null;
   const result = await db.insert(classComments).values(comment);
   return { id: Number(result[0].insertId) };
+}
+
+export async function listCommunityBlocksForUser(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  return db.select({ targetUserId: communityBlocks.targetUserId, createdAt: communityBlocks.createdAt })
+    .from(communityBlocks).where(eq(communityBlocks.userId, userId)).orderBy(desc(communityBlocks.createdAt));
+}
+
+export async function createCommunityBlockForUser(userId: number, targetUserId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  if (userId === targetUserId) return null;
+  const target = await db.select({ id: users.id }).from(users).where(eq(users.id, targetUserId)).limit(1);
+  if (!target[0]) return null;
+  const existing = await db.select({ id: communityBlocks.id }).from(communityBlocks)
+    .where(and(eq(communityBlocks.userId, userId), eq(communityBlocks.targetUserId, targetUserId))).limit(1);
+  if (existing[0]) return { id: existing[0].id, alreadyBlocked: true };
+  const result = await db.insert(communityBlocks).values({ userId, targetUserId });
+  return { id: Number(result[0].insertId), alreadyBlocked: false };
+}
+
+export async function removeCommunityBlockForUser(userId: number, targetUserId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const result = await db.delete(communityBlocks).where(and(eq(communityBlocks.userId, userId), eq(communityBlocks.targetUserId, targetUserId)));
+  return { unblocked: Number(result[0].affectedRows) > 0 };
+}
+
+export async function createCommunityReportForUser(input: {
+  reporterId: number;
+  targetType: "post" | "comment";
+  targetId: number;
+  reason: "spam" | "harassment" | "hate_or_abuse" | "sexual_content" | "other";
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const target = await getCommunityTarget(input.targetType, input.targetId);
+  if (!target || target.status !== "visible" || !target.parentVisible || target.authorId === input.reporterId) return null;
+  if (!await canUserAccessChannel(input.reporterId, target.channelId)) return null;
+  const existing = await db.select({ id: communityReports.id }).from(communityReports).where(and(
+    eq(communityReports.reporterId, input.reporterId),
+    eq(communityReports.targetType, input.targetType),
+    eq(communityReports.targetId, input.targetId),
+    eq(communityReports.status, "open"),
+  )).limit(1);
+  if (existing[0]) return { id: existing[0].id, alreadyReported: true };
+  const result = await db.insert(communityReports).values({
+    reporterId: input.reporterId,
+    targetType: input.targetType,
+    targetId: input.targetId,
+    reason: input.reason,
+    status: "open",
+  });
+  return { id: Number(result[0].insertId), alreadyReported: false };
+}
+
+export async function listCommunityReportsForModerator(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const reports = await db.select().from(communityReports).where(eq(communityReports.status, "open"))
+    .orderBy(desc(communityReports.createdAt)).limit(100);
+  const visible = await Promise.all(reports.map(async (report) => {
+    const target = await getCommunityTarget(report.targetType as "post" | "comment", report.targetId);
+    if (!target || !await canUserModerateChannel(userId, target.channelId)) return null;
+    return { report, target };
+  }));
+  return visible.filter((item): item is NonNullable<typeof item> => item !== null);
+}
+
+export async function resolveCommunityReportForModerator(input: {
+  moderatorId: number;
+  reportId: number;
+  decision: "hide" | "dismiss";
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const reports = await db.select().from(communityReports)
+    .where(and(eq(communityReports.id, input.reportId), eq(communityReports.status, "open"))).limit(1);
+  const report = reports[0];
+  if (!report) return null;
+  const targetType = report.targetType as "post" | "comment";
+  const target = await getCommunityTarget(targetType, report.targetId);
+  if (!target || !await canUserModerateChannel(input.moderatorId, target.channelId)) return null;
+  const nextStatus = input.decision === "hide" ? "action_taken" : "dismissed";
+  await db.transaction(async (tx) => {
+    if (input.decision === "hide") {
+      if (targetType === "post") await tx.update(classPosts).set({ status: "hidden" }).where(eq(classPosts.id, report.targetId));
+      else await tx.update(classComments).set({ status: "hidden" }).where(eq(classComments.id, report.targetId));
+    }
+    await tx.update(communityReports).set({ status: nextStatus }).where(eq(communityReports.id, report.id));
+    await tx.insert(communityAuditEvents).values({
+      actorId: input.moderatorId,
+      action: input.decision === "hide" ? "report_content_hidden" : "report_dismissed",
+      entityType: targetType,
+      entityId: report.targetId,
+      metadata: JSON.stringify({ reportId: report.id, reason: report.reason }),
+    });
+  });
+  return { id: report.id, status: nextStatus };
 }
 
 export async function listTeacherAssignmentsForUser(teacherId: number) {
