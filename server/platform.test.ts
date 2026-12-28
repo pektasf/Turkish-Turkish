@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { jwtVerify } from "jose";
+import { missingLoginSettings } from "./_core/env";
 import { publicPlatformConfig, publicPlatformScript } from "./_core/publicConfig";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { sdk } from "./_core/sdk";
@@ -10,6 +11,28 @@ import { COOKIE_NAME } from "../shared/const";
 
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 describe("current platform integration", () => {
+  it("reports only missing setting names to the server and login availability to the browser", () => {
+    const env = {
+      MANUS_PROJECT_ID: "project-test",
+      MANUS_OAUTH_PORTAL_URL: "https://login.example.test",
+      MANUS_OAUTH_API_URL: "https://oauth.example.test",
+      MANUS_JWT_SECRET: "signing-only-test",
+      DATABASE_URL: "db-only-test",
+    };
+    expect(missingLoginSettings(env)).toEqual([]);
+    expect(publicPlatformConfig(env).loginAvailable).toBe(true);
+    for (const key of Object.keys(env)) {
+      const incomplete = { ...env, [key]: "   " };
+      expect(missingLoginSettings(incomplete)).toEqual([key]);
+      expect(publicPlatformConfig(incomplete).loginAvailable).toBe(false);
+      expect(publicPlatformScript(incomplete)).not.toContain(key);
+    }
+    expect(publicPlatformConfig({}).loginAvailable).toBe(false);
+    const script = publicPlatformScript(env);
+    for (const value of [env.MANUS_OAUTH_API_URL, env.MANUS_JWT_SECRET, env.DATABASE_URL]) {
+      expect(script).not.toContain(value);
+    }
+  });
   it("exposes only named public runtime configuration", () => {
     const env = { MANUS_PROJECT_ID: "project-test", MANUS_API_KEY: "server-only-test", MANUS_JWT_SECRET: "signing-only-test", DATABASE_URL: "db-only-test", MANUS_API_BROWSER_KEY: "public-browser-test", MANUS_ANALYTICS_ENDPOINT: "https://analytics.example", MANUS_ANALYTICS_WEBSITE_ID: "site-test" };
     expect(publicPlatformConfig(env)).toMatchObject({ projectId: "project-test", apiBrowserKey: "public-browser-test" });

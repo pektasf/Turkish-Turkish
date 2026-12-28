@@ -1,3 +1,4 @@
+import { GUEST_ACCOUNT_COOKIE, GUEST_LOGIN_COOKIE, guestAccountBinding, guestCookieOptions } from "../guestLesson";
 import { COOKIE_NAME, ONE_YEAR_MS, OAUTH_STATE_COOKIE, decodeOAuthState } from "@shared/const";
 import { parse as parseCookieHeader } from "cookie";
 import type { Express, Request, Response } from "express";
@@ -24,7 +25,8 @@ export function registerOAuthRoutes(app: Express) {
     // startLogin set in the browser that began this login. An attacker can
     // forge `state`, but cannot plant this cookie in the victim's browser.
     const { nonce, returnPath } = decodeOAuthState(state);
-    const expectedNonce = parseCookieHeader(req.headers.cookie ?? "")[OAUTH_STATE_COOKIE];
+    const cookies = parseCookieHeader(req.headers.cookie ?? "");
+    const expectedNonce = cookies[OAUTH_STATE_COOKIE];
     if (!nonce || nonce !== expectedNonce) {
       res.status(403).json({ error: "invalid oauth state" });
       return;
@@ -53,6 +55,12 @@ export function registerOAuthRoutes(app: Express) {
         expiresInMs: ONE_YEAR_MS,
       });
 
+      // Only a transfer started by this login may be confirmed in this session.
+      if (cookies[GUEST_LOGIN_COOKIE] === nonce && returnPath === "/ogrenci-paneli?sample=save") {
+        const account = await db.getUserByOpenId(userInfo.openId);
+        if (!account) throw new Error("Account unavailable");
+        res.cookie(GUEST_ACCOUNT_COOKIE, guestAccountBinding(nonce, account.id, sessionToken), guestCookieOptions);
+      }
       const cookieOptions = getSessionCookieOptions(req);
       res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
 
@@ -60,8 +68,8 @@ export function registerOAuthRoutes(app: Express) {
         ? returnPath
         : '/';
       res.redirect(302, safeReturnPath);
-    } catch (error) {
-      console.error("[OAuth] Callback failed", error instanceof Error ? error.message : "unknown error");
+    } catch {
+      console.error("[OAuth] Callback failed");
       res.status(500).json({ error: "OAuth callback failed" });
     }
   });

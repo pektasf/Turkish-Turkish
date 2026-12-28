@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertCircle, ArrowRight, BookOpen, Check, CheckCircle2, ChevronRight, Clock3, Headphones, Lightbulb, Lock, LockKeyhole, MessageCircle, Pause, PlayCircle, RotateCcw, Sparkles, Square, Volume2 } from "lucide-react";
 import { lessonLevels, lessons, type Lesson } from "@/data/lessonContent";
 import { a1UnitById, a1UnitMaterials, a1UnitReadingChecks, a1UnitWritingCriteria, a1Units } from "@/data/a1Curriculum";
@@ -7,6 +7,7 @@ import { getA1LessonDesign, a1LessonDesigns } from "@/data/a1LessonDesigns";
 import { trpc } from "@/lib/trpc";
 import { startLogin } from "@/const";
 import { getNextAvailableLesson, getUnitTaskLesson } from "../features/learning/learningNavigation";
+import { clearLegacyGuestSample, hasLegacyGuestSample, useGuestTransfer } from "@/features/learning/guestTransfer";
 import { parseLearningRoute, serializeLearningRoute } from "../features/learning/learningUrl";
 import { useAuth } from "../_core/hooks/useAuth";
 import { readLocalLearningProgress, writeVisitedLesson } from "../features/learning/localProgress";
@@ -38,6 +39,7 @@ function A1StarterLesson({ completed, guestCompleted, isAuthenticated, onComplet
   const [finalAnswer, setFinalAnswer] = useState<string | null>(null);
   const [roleRound, setRoleRound] = useState(0);
   const [roleChoice, setRoleChoice] = useState<string | null>(null);
+  const [roleAnswers, setRoleAnswers] = useState<string[]>([]);
   const [roleFeedback, setRoleFeedback] = useState("");
   const [canDoChecked, setCanDoChecked] = useState(false);
   const [productionChecked, setProductionChecked] = useState(false);
@@ -45,6 +47,7 @@ function A1StarterLesson({ completed, guestCompleted, isAuthenticated, onComplet
   const [writing, setWriting] = useState("");
   const [speechStatus, setSpeechStatus] = useState<"idle" | "speaking" | "paused" | "unsupported">("idle");
   const lessonCompleted = completed || guestCompleted;
+  const needsFreshCheck = !isAuthenticated && hasLegacyGuestSample();
   const dialogueText = "Deniz: Merhaba! Lina: Merhaba, ben Lina. Senin adın ne? Deniz: Ben Deniz. Memnun oldum. Lina: Ben de memnun oldum.";
   const speakDialogue = () => {
     if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) { setSpeechStatus("unsupported"); return; }
@@ -76,6 +79,7 @@ function A1StarterLesson({ completed, guestCompleted, isAuthenticated, onComplet
   const chooseRole = (option: string) => {
     setRoleChoice(option);
     if (option === roleStep.correct) {
+      setRoleAnswers(current => [...current.slice(0, roleRound), option]);
       setRoleFeedback(roleRound === roleSteps.length - 1 ? "Great! You completed all three rounds." : "That’s right. Let’s continue the conversation in the next round.");
       if (roleRound < roleSteps.length - 1) {
         if (roleAdvanceTimer.current !== null) window.clearTimeout(roleAdvanceTimer.current);
@@ -202,10 +206,10 @@ export default function LearningLibrary() {
   useEffect(() => { if (!activeLesson) return; const frame = window.requestAnimationFrame(() => document.querySelector<HTMLElement>(".lesson-page h1")?.focus()); return () => window.cancelAnimationFrame(frame); }, [activeLesson?.id]);
   const completedIds = useMemo(() => new Set((progress.data ?? []).map(item => item.lessonId)), [progress.data]);
   useEffect(() => {
-    if (!isAuthenticated || !guestSampleCompleted || completedIds.has("a1-tanisma") || completeLesson.isPending) return;
-    completeLesson.mutate({ lessonId: "a1-tanisma" }, { onSuccess: () => { window.localStorage.removeItem("turkce-akademi-a1-sample-complete"); setGuestSampleCompleted(false); } });
-  }, [isAuthenticated, guestSampleCompleted, completedIds, completeLesson]);
-  const isUnitCompleted = (unit: typeof a1Units[number]) => completedIds.has(unit.id) || unit.lessonIds.some((lessonId) => completedIds.has(lessonId) || guestCompletedIds.has(lessonId)) || (unit.id === "a1-1" && guestSampleCompleted);
+    if (!isAuthenticated || !hasLegacyGuestSample()) return;
+    setGuestSampleCompleted(true);
+  }, [isAuthenticated, completedIds]);
+  const isUnitCompleted = (unit: typeof a1Units[number]) => completedIds.has(unit.id) || unit.lessonIds.some((lessonId) => completedIds.has(lessonId) || guestCompletedIds.has(lessonId)) || (unit.id === "a1-1" && guestSampleCompleted && !isAuthenticated);
   const completedUnitCount = a1Units.filter(isUnitCompleted).length;
   const lastVisitedUnit = localProgress.lastLessonId ? a1Units.find(unit => unit.id === localProgress.lastLessonId || unit.lessonIds.includes(localProgress.lastLessonId!)) : undefined;
   const currentUnit = (lastVisitedUnit && !isUnitCompleted(lastVisitedUnit) ? lastVisitedUnit : undefined) ?? a1Units.find(unit => !isUnitCompleted(unit)) ?? a1Units[a1Units.length - 1];

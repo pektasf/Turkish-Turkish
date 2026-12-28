@@ -4,7 +4,8 @@ import { trpc } from "@/lib/trpc";
 import { curriculum, curriculumEnglish } from "@/data/curriculum";
 import { lessons } from "@/data/lessonContent";
 import { a1Units } from "@/data/a1Curriculum";
-import { readLocalLearningProgress } from "@/features/learning/localProgress";
+import { getNextA1Unit } from "@/features/learning/learningNavigation";
+import { GuestTransferPrompt } from "@/features/learning/guestTransfer";
 
 const testNames: Record<string, string> = { placement: "General level check", grammar: "Grammar", vocabulary: "Vocabulary", reading: "Reading", conversation: "Communication", listening: "Listening" };
 const levelOrder = ["A1", "A2", "B1", "B2", "C1"] as const;
@@ -35,9 +36,7 @@ export default function StudentDashboard() {
   const isUnitComplete = (unit: (typeof a1Units)[number]) => completedLessonIds.has(unit.id) || unit.lessonIds.some((id) => completedLessonIds.has(id));
   const completedLessons = a1Units.filter(isUnitComplete).length;
   const completionPercent = Math.round((completedLessons / a1Units.length) * 100);
-  const localProgress = readLocalLearningProgress();
-  const lastVisitedUnit = localProgress.lastLessonId ? a1Units.find((unit) => unit.id === localProgress.lastLessonId || unit.lessonIds.includes(localProgress.lastLessonId!)) : undefined;
-  const resumeUnit = (lastVisitedUnit && !isUnitComplete(lastVisitedUnit) ? lastVisitedUnit : undefined) ?? a1Units.find((unit) => !isUnitComplete(unit)) ?? a1Units[a1Units.length - 1];
+  const resumeUnit = getNextA1Unit(completedLessonIds) ?? a1Units[a1Units.length - 1];
   const resumeLessonId = resumeUnit.lessonIds[0] ?? resumeUnit.id;
   const repeatLessons = lessons.filter((lesson) => completedLessonIds.has(lesson.id)).slice(0, 3);
   const skillSummary = skillNames.map((skill) => {
@@ -49,9 +48,10 @@ export default function StudentDashboard() {
     <header className="dashboard-header"><div className="container dashboard-nav"><a className="brand" href="/" aria-label="Turkish Akademi home"><span className="brand-mark">ü</span><span className="brand-name">Türkçe <b>Akademi</b></span></a><nav aria-label="Student navigation"><a href="/ogrenme">Learn</a><a href="/uyelik">Membership</a><a href="/topluluk">Community</a><a href="/profil">Profile</a></nav><div className="dashboard-user"><span className="user-avatar"><UserRound size={16} /></span><span>{user?.name || user?.email || "Learner"}</span><button onClick={() => logout()} aria-label="Sign out"><LogOut size={16} /></button></div></div></header>
     <main className="container dashboard-main">
       <div className="dashboard-welcome"><div><p className="eyebrow">Your learning space</p><h1>A small step in<br /><em>Turkish today.</em></h1><p>Pick up where you left off, revisit a phrase, or choose your next practice.</p></div><div className="progress-ring"><strong>{completionPercent}%</strong><span>of the A1 path</span></div></div>
+      {user && <GuestTransferPrompt key={user.id} account={user} />}
       {progress.isError && <p className="learning-status learning-status-error" role="alert">We couldn’t load saved progress. Your learning path is still available; try refreshing later.</p>}
       <section className="dashboard-grid" aria-label="Learning overview">
-        <article className="dash-card dash-progress"><div className="dash-card-head"><span>Your learning path</span><a href="/ogrenme">Open lessons <ArrowRight size={14} /></a></div><h2>{completedLessons ? "Keep your rhythm" : "Start your first lesson"}</h2><p>{completedLessons} of {a1Units.length} units complete</p><div className="dash-progress-bar"><span style={{ width: `${completionPercent}%` }} /></div><a className="dash-next" href={`/ogrenme?level=A1&unit=${resumeUnit.id}&lesson=${resumeLessonId}`}><CheckCircle2 size={18} /><div><b>Continue: Unit {resumeUnit.number} · {resumeUnit.title}</b><small>{resumeUnit.target}</small></div><ArrowRight size={17} /></a></article>
+        <article className="dash-card dash-progress"><div className="dash-card-head"><span>Your learning path</span><a href="/ogrenme">Open lessons <ArrowRight size={14} /></a></div><h2>{completedLessons ? "Keep your rhythm" : "Start your first lesson"}</h2><p>{completedLessons} of {a1Units.length} units complete</p><div className="dash-progress-bar"><span style={{ width: `${completionPercent}%` }} /></div><a className="dash-next" href={`/ogrenme?level=A1&unit=${resumeUnit.id}&lesson=${resumeLessonId}`}><CheckCircle2 size={18} /><div><b>{completionPercent === 100 ? "Review" : "Continue"}: Unit {resumeUnit.number} · {resumeUnit.title}</b><small>{resumeUnit.target}</small></div><ArrowRight size={17} /></a></article>
         <article className="dash-card dash-stat"><Clock3 size={20} /><strong>{completedLessons}</strong><span>units completed</span><small>12-unit A1 path</small></article>
         <article className="dash-card dash-stat dash-production"><PenLine size={20} /><strong>2</strong><span>ways to practise</span><small><a href="/yazma">Writing</a> · <a href="/konusma">Speaking</a></small></article>
       </section>

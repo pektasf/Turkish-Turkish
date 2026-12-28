@@ -1,4 +1,6 @@
-import { and, desc, eq, isNull, lte } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, lte, sql } from "drizzle-orm";
+import { STARTER_LESSON_ID } from "@shared/starterLesson";
+import { guestLessonTransfers } from "../drizzle/schema";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
 import { academyPlans, applications, classChannels, classComments, classMemberships, classPosts, communityAuditEvents, communityBlocks, communityReports, InsertApplication, InsertClassComment, InsertClassPost, InsertLearnerProgress, InsertLessonProgress, InsertProfile, InsertSkillEvidence, InsertTeacherFeedback, InsertTestAttempt, InsertUser, learnerProgress, learningEvents, lessonProgress, paymentWebhookEvents, profiles, skillEvidence, teacherAssignments, teacherAuditEvents, teacherFeedback, testAttempts, userEntitlements, users } from "../drizzle/schema";
@@ -181,20 +183,53 @@ export async function listLessonProgressForUser(userId: number) {
 export async function completeLessonForUser(progress: InsertLessonProgress) {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
-  const existing = await db.select({ id: lessonProgress.id }).from(lessonProgress).where(and(
+  return db.transaction(tx => recordLessonCompletion(tx, progress));
+}
+
+type LessonTransaction = Parameters<Parameters<ReturnType<typeof createDb>["transaction"]>[0]>[0];
+
+async function recordLessonCompletion(tx: LessonTransaction, progress: InsertLessonProgress) {
+  // Serialize direct and guest completions for one learner, including first insert.
+  const [account] = await tx.select({ id: users.id }).from(users)
+    .where(eq(users.id, progress.userId)).for("update");
+  if (!account) throw new Error("Learner account unavailable");
+  const [existing] = await tx.select({ id: lessonProgress.id }).from(lessonProgress).where(and(
     eq(lessonProgress.userId, progress.userId),
     eq(lessonProgress.lessonId, progress.lessonId),
-  )).limit(1);
-  if (existing[0]) return { id: existing[0].id, alreadyCompleted: true };
-  const result = await db.insert(lessonProgress).values(progress).onDuplicateKeyUpdate({
-    set: { completedAt: new Date() },
+  )).limit(1).for("update");
+  if (existing) return { id: existing.id, alreadyCompleted: true };
+  const [result] = await tx.insert(lessonProgress).values(progress);
+  return { id: Number(result.insertId), alreadyCompleted: false };
+}
+
+export async function prepareGuestLesson(transferHash: string, nonceHash: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.delete(guestLessonTransfers).where(lte(guestLessonTransfers.expiresAt, sql`CURRENT_TIMESTAMP`));
+  await db.insert(guestLessonTransfers).values({
+    transferHash,
+    nonceHash,
+    expiresAt: sql`DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 10 MINUTE)`,
   });
-  if (Number(result[0].insertId) > 0) return { id: Number(result[0].insertId), alreadyCompleted: false };
-  const inserted = await db.select({ id: lessonProgress.id }).from(lessonProgress).where(and(
-    eq(lessonProgress.userId, progress.userId),
-    eq(lessonProgress.lessonId, progress.lessonId),
-  )).limit(1);
-  return { id: inserted[0]?.id ?? 0, alreadyCompleted: true };
+}
+
+export async function claimGuestLesson(transferHash: string, nonceHash: string, userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  return db.transaction(async tx => {
+    const [transfer] = await tx.select({ claimedBy: guestLessonTransfers.claimedBy })
+      .from(guestLessonTransfers).where(and(
+        eq(guestLessonTransfers.transferHash, transferHash),
+        eq(guestLessonTransfers.nonceHash, nonceHash),
+        gt(guestLessonTransfers.expiresAt, sql`CURRENT_TIMESTAMP`),
+      )).for("update");
+    if (!transfer || (transfer.claimedBy !== null && transfer.claimedBy !== userId)) return null;
+    if (transfer.claimedBy === null) {
+      await tx.update(guestLessonTransfers).set({ claimedBy: userId, claimedAt: sql`CURRENT_TIMESTAMP` })
+        .where(eq(guestLessonTransfers.transferHash, transferHash));
+    }
+    return recordLessonCompletion(tx, { userId, lessonId: STARTER_LESSON_ID });
+  });
 }
 
 export async function getProfileForUser(userId: number) {

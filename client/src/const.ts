@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import { OAUTH_STATE_COOKIE, encodeOAuthState } from "@shared/const";
 
 export { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
@@ -12,17 +13,21 @@ export { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
 // call would desync it from an in-flight login and the callback would reject it
 // with "invalid oauth state". It returns void by design, so there is no URL to
 // stash across renders.
-export const startLogin = (requestedReturnPath?: string) => {
+export const startLogin = (requestedReturnPath?: string, nonce = crypto.randomUUID()) => {
   const oauthPortalUrl = window.__MANUS_CONFIG__?.oauthPortalUrl;
   const appId = window.__MANUS_CONFIG__?.projectId;
-  if (!oauthPortalUrl || !appId) throw new Error("Manus login is not configured");
+  if (window.__MANUS_CONFIG__?.loginAvailable === false || !oauthPortalUrl || !appId) {
+    toast.error("Sign-in is unavailable right now. You can still try the free lesson.", {
+      id: "login-unavailable",
+    });
+    return;
+  }
   const redirectUri = `${window.location.origin}/api/oauth/callback`;
   const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   const returnPath = requestedReturnPath && requestedReturnPath.startsWith('/') && !requestedReturnPath.startsWith('//')
     ? requestedReturnPath
     : currentPath;
 
-  const nonce = crypto.randomUUID();
   document.cookie = `${OAUTH_STATE_COOKIE}=${nonce}; Path=/; Max-Age=600; SameSite=None; Secure`;
   const state = encodeOAuthState({ redirectUri, nonce, returnPath });
 
@@ -33,4 +38,5 @@ export const startLogin = (requestedReturnPath?: string) => {
   url.searchParams.set("responseType", "code");
 
   window.location.href = url.toString();
+  return true;
 };

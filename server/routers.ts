@@ -8,6 +8,7 @@ import { appendLearningEventForUser, completeLessonForUser, createApplication, c
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { canCompleteLesson, getLearningLesson } from "./learningCatalog";
+import { claimGuest, claimGuestInput, completeLessonInput, prepareGuest, prepareGuestInput, validateStarterLessonProof } from "./guestLesson";
 import { deleteProfileSchema, guestMergeSchema, learnerProgressSchema, learningEventSchema, profileUpdateSchema, skillEvidenceSchema, teacherFeedbackSchema } from "./academyDomain";
 import { reviewScheduleSchema } from "./academyDomain";
 import { A1_SKILLS, A1_SKILL_PILOT_LESSONS, getMissingA1Skills, isA1SkillPilotLesson } from "./a1SkillRoute";
@@ -71,8 +72,10 @@ export const appRouter = router({
 
   lessonProgress: router({
     mine: protectedProcedure.query(({ ctx }) => listLessonProgressForUser(ctx.user.id)),
+    prepareGuest: publicProcedure.input(prepareGuestInput).mutation(({ ctx, input }) => prepareGuest(ctx, input)),
+    claimGuest: protectedProcedure.input(claimGuestInput).mutation(({ ctx, input }) => claimGuest(ctx, input)),
     complete: protectedProcedure
-      .input(z.object({ lessonId: z.string().trim().min(1).max(80) }))
+      .input(completeLessonInput)
       .mutation(async ({ ctx, input }) => {
         const lesson = getLearningLesson(input.lessonId);
         if (!lesson) {
@@ -82,6 +85,7 @@ export const appRouter = router({
         if (!canCompleteLesson(input.lessonId, currentProgress.map((item) => item.lessonId))) {
           throw new TRPCError({ code: "FORBIDDEN", message: "Bu ders için önceki öğrenme adımlarını tamamlamalısın." });
         }
+        if (input.lessonId === "a1-tanisma" && !validateStarterLessonProof(input.proof)) throw new TRPCError({ code: "BAD_REQUEST" });
         return completeLessonForUser({ userId: ctx.user.id, lessonId: lesson.id });
       }),
   }),

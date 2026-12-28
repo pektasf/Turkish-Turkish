@@ -78,6 +78,13 @@
       "when": 1796381940000,
       "tag": "0010_commerce_live_lessons",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "5",
+      "when": 1796382660000,
+      "tag": "0011_guest_lesson_transfers",
+      "breakpoints": true
     }
   ]
 }

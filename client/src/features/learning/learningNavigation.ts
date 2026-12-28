@@ -1,6 +1,14 @@
 import { a1Units } from "@/data/a1Curriculum";
 import type { Lesson } from "@/data/lessonContent";
 
+export function isA1UnitCompleted(unit: typeof a1Units[number], completedIds: ReadonlySet<string>) {
+  return completedIds.has(unit.id) || unit.lessonIds.some((lessonId) => completedIds.has(lessonId));
+}
+
+export function getNextA1Unit(completedIds: ReadonlySet<string>) {
+  return a1Units.find((unit) => !isA1UnitCompleted(unit, completedIds));
+}
+
 /**
  * A1 route order is derived from the curriculum, not from the visual card order.
  * a1-rutin is intentionally represented by the A1-3 task id because the old

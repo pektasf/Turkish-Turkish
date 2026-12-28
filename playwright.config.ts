@@ -19,10 +19,10 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   webServer: {
-    command: `PORT=${port} pnpm dev`,
+    command: "node --import tsx scripts/server.mjs development",
     url: `${baseURL}/api/health`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    env: { PORT: String(port), NODE_ENV: "development" },
+    env: { PORT: String(port) },
   },
 });

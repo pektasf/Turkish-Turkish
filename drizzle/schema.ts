@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -64,6 +64,16 @@ export const lessonProgress = mysqlTable("lesson_progress", {
 
 export type LessonProgress = typeof lessonProgress.$inferSelect;
 export type InsertLessonProgress = typeof lessonProgress.$inferInsert;
+
+export const guestLessonTransfers = mysqlTable("guest_lesson_transfers", {
+  transferHash: varchar("transferHash", { length: 64 }).primaryKey(),
+  nonceHash: varchar("nonceHash", { length: 64 }).notNull().unique(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  claimedBy: int("claimedBy").references(() => users.id, { onDelete: "cascade" }),
+  claimedAt: timestamp("claimedAt"),
+}, table => ({
+  expiration: index("guest_lesson_transfers_expiration").on(table.expiresAt),
+}));
 
 export const profiles = mysqlTable("profiles", {
   id: int("id").autoincrement().primaryKey(),
